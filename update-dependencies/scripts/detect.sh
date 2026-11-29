@@ -21,31 +21,50 @@ project() {
   echo "project: $(pwd)"
   git rev-parse --show-toplevel >/dev/null 2>&1 && echo "git: $(git branch --show-current 2>/dev/null) — $(git status --porcelain | wc -l | tr -d ' ') uncommitted change(s)"
 
-  hdr "manifests & lockfiles"
-  for f in package.json pnpm-workspace.yaml pnpm-lock.yaml bun.lock bun.lockb bunfig.toml yarn.lock .yarnrc.yml .yarnrc package-lock.json npm-shrinkwrap.json .npmrc \
-           deno.json deno.jsonc deno.lock Cargo.toml Cargo.lock rust-toolchain.toml rust-toolchain \
-           pyproject.toml uv.lock poetry.lock requirements.txt go.mod go.sum Gemfile Gemfile.lock composer.json \
-           mise.toml .mise.toml mise.local.toml .tool-versions .nvmrc .node-version .python-version \
-           renovate.json .renovaterc .renovaterc.json .github/renovate.json .github/dependabot.yml .github/dependabot.yaml; do
-    show "$f"
-  done
-  local nested
-  nested=$(find . -name node_modules -prune -o -name target -prune -o -name .git -prune -o \
-           \( -name package.json -o -name Cargo.toml -o -name pyproject.toml -o -name go.mod \) -mindepth 2 -print 2>/dev/null | wc -l | tr -d ' ')
-  echo "  nested manifests (workspace members): $nested"
+  hdr "manifests & lockfiles (known)"
+  # Examples of common ecosystems, not an exhaustive list: see "other" below.
+  local KNOWN="package.json pnpm-workspace.yaml pnpm-lock.yaml bun.lock bun.lockb bunfig.toml yarn.lock .yarnrc.yml .yarnrc package-lock.json npm-shrinkwrap.json .npmrc
+    deno.json deno.jsonc deno.lock Cargo.toml Cargo.lock rust-toolchain.toml rust-toolchain
+    pyproject.toml uv.lock poetry.lock Pipfile Pipfile.lock requirements.txt requirements-dev.txt constraints.txt setup.py setup.cfg environment.yml pixi.toml pixi.lock
+    go.mod go.sum go.work Gemfile Gemfile.lock composer.json composer.lock
+    pom.xml build.gradle build.gradle.kts settings.gradle.kts gradle/libs.versions.toml gradle/wrapper/gradle-wrapper.properties
+    global.json Directory.Packages.props packages.lock.json Package.swift Package.resolved Podfile Podfile.lock pubspec.yaml pubspec.lock
+    mix.exs mix.lock flake.nix flake.lock devbox.json .terraform.lock.hcl Chart.yaml Dockerfile docker-compose.yml compose.yaml .devcontainer/devcontainer.json .pre-commit-config.yaml
+    mise.toml .mise.toml mise.local.toml .tool-versions .nvmrc .node-version .python-version .ruby-version
+    renovate.json .renovaterc .renovaterc.json .github/renovate.json .github/dependabot.yml .github/dependabot.yaml"
+  for f in $KNOWN; do show "$f"; done
+  ls *.csproj *.fsproj *.sln 2>/dev/null | sed 's/^/  /'
+
+  hdr "other lock/manifest-like files (unrecognized ecosystems: handle them too)"
+  local PRUNE='-name node_modules -o -name target -o -name .git -o -name vendor -o -name dist -o -name build -o -name .venv -o -name venv -o -name __pycache__ -o -name .next -o -name .turbo -o -name Pods -o -name .gradle'
+  # shellcheck disable=SC2086
+  find . -maxdepth 4 \( $PRUNE \) -prune -o -type f \( -iname '*lock*' -o -iname '*.lock' -o -iname '*requirements*.txt' -o -iname '*.toml' -o -iname 'Dockerfile*' -o -iname '*.nix' \) -print 2>/dev/null \
+    | sed 's|^\./||' | while IFS= read -r f; do
+        case " $(echo $KNOWN) " in *" $f "*) continue ;; esac
+        case "$f" in */*) b=${f##*/}; case " $(echo $KNOWN) " in *" $b "*) continue ;; esac ;; esac   # nested copy of a known file
+        echo "  $f"
+      done | head -30
+
+  hdr "nested manifests & lockfiles (workspace members, sub-projects)"
+  # shellcheck disable=SC2086
+  find . -maxdepth 5 \( $PRUNE \) -prune -o -type f -path "./*/*" -print 2>/dev/null | sed 's|^\./||' \
+    | while IFS= read -r f; do case " $(echo $KNOWN) " in *" ${f##*/} "*) echo "  $f" ;; esac; done \
+    | awk '{print} NR==40{print "  … (truncated)"; exit}'
 
   hdr "package manager pins"
-  for t in pnpm npm yarn bun deno mise uv cargo; do have "$t" && printf '  installed %-6s %s\n' "$t" "$("$t" --version 2>/dev/null | head -1)"; done
-  have go && printf '  installed %-6s %s\n' go "$(go version 2>/dev/null)"
   keys package.json '"(packageManager|engines|devEngines|volta)"' -A3
   keys mise.toml '.'; keys .mise.toml '.'; keys .tool-versions '.'
-  for f in .nvmrc .node-version .python-version rust-toolchain; do [ -f "$f" ] && echo "  $f: $(head -1 "$f")"; done
+  for f in .nvmrc .node-version .python-version .ruby-version rust-toolchain; do [ -f "$f" ] && echo "  $f: $(head -1 "$f")"; done
   keys rust-toolchain.toml 'channel'
   keys .yarnrc.yml 'yarnPath'
   keys go.mod '^(go|toolchain) '
+  keys global.json '"version"'
+  keys gradle/wrapper/gradle-wrapper.properties 'distributionUrl'
+  keys Gemfile.lock -A1 'BUNDLED WITH'
+  for f in Dockerfile*; do [ -f "$f" ] && grep -nE '^FROM ' "$f" | sed "s|^|  $f:|"; done
 
   hdr "release-age cutoffs (supply-chain cooldown) — project files"
-  for f in pnpm-workspace.yaml .npmrc bunfig.toml .yarnrc.yml pyproject.toml uv.toml mise.toml .mise.toml deno.json deno.jsonc \
+  for f in pnpm-workspace.yaml .npmrc bunfig.toml .yarnrc.yml pyproject.toml uv.toml pixi.toml mise.toml .mise.toml deno.json deno.jsonc .bundle/config \
            renovate.json .renovaterc .renovaterc.json .github/renovate.json .github/dependabot.yml .github/dependabot.yaml; do
     keys "$f" -i "$AGE_RE"
   done
@@ -61,8 +80,9 @@ project() {
 
   hdr "verification scripts"
   [ -f package.json ] && have node && node -e 'const s=require("./package.json").scripts||{};for(const k of Object.keys(s))if(/^(lint|typecheck|check|test|build|format)/.test(k))console.log("  "+k+": "+s[k])' 2>/dev/null
-  [ -f Cargo.toml ] && echo "  cargo check / cargo test"
-  [ -f Makefile ] && grep -oE '^(test|lint|check|build)[a-z-]*:' Makefile | sed 's/^/  make /'
+  [ -f Makefile ] && grep -oE '^(test|lint|check|build|typecheck)[a-z-]*:' Makefile | sed 's/^/  make /'
+  [ -f justfile ] || [ -f Justfile ] && grep -hoE '^(test|lint|check|build|typecheck)[a-z-]*' [Jj]ustfile | sed 's/^/  just /'
+  [ -d .github/workflows ] && grep -rhE '^\s*run:' .github/workflows | sed -E 's/^\s*run:\s*/  ci: /' | sort -u | head -15
 }
 
 cutoffs_user() {

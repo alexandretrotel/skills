@@ -1,5 +1,7 @@
 # Package manager reference
 
+These are worked examples for common ecosystems, not the full list of what the skill handles. For anything not here, use the [generic recipe](#any-other-ecosystem) at the end, and the short notes under [other ecosystems](#other-ecosystems) when they apply.
+
 Read only the sections for the managers you detected. Flags and setting names change from release to release. If a command fails or a flag is unknown, check `<tool> <cmd> --help` or the changelog of the installed version. Don't guess.
 
 Each section gives: **cutoff** (the release-age / cooldown setting you must respect), **project** commands, and **self** (bumping the project's pin of the manager). Machine-wide updates (global packages, manager binaries, toolchains) are out of scope. Recommend topgrade for those.
@@ -7,6 +9,7 @@ Each section gives: **cutoff** (the release-age / cooldown setting you must resp
 ## Contents
 - [pnpm](#pnpm) · [npm](#npm) · [yarn](#yarn) · [bun](#bun) · [deno](#deno)
 - [mise](#mise) · [cargo / rustup](#cargo--rustup) · [uv / Python](#uv--python) · [go](#go)
+- [other ecosystems](#other-ecosystems) · [any other ecosystem](#any-other-ecosystem)
 
 ---
 
@@ -140,3 +143,36 @@ go get -u ./... && go mod tidy   # minor/patch; majors are new import paths (/v2
 go get -u=patch ./...            # patch only
 ```
 **Toolchain.** `go` / `toolchain` lines in go.mod: bump `toolchain` freely, bump `go` (the minimum) only deliberately.
+
+## Other ecosystems
+
+Short starting points. Check `--help` for the installed version.
+
+| Ecosystem | Outdated | In-constraint update | Cross a major / pin | Cutoff / notes |
+|---|---|---|---|---|
+| Ruby (Bundler) | `bundle outdated` | `bundle update --conservative` (or `--patch`/`--minor`) | edit the `Gemfile` constraint, `bundle update <gem>` | no built-in gate. `bundle update --bundler` bumps `BUNDLED WITH`; `.ruby-version` is the runtime pin |
+| PHP (Composer) | `composer outdated --direct` | `composer update` | `composer require <pkg>:^N` | no built-in gate. `composer bump` tightens constraints to installed versions; check `config.platform.php` |
+| JVM (Gradle) | `./gradlew dependencyUpdates` (ben-manes plugin) or Renovate/Dependabot output | version catalog `gradle/libs.versions.toml` holds the pins | edit the catalog | wrapper: `./gradlew wrapper --gradle-version <v>` (run twice to refresh the jar) |
+| JVM (Maven) | `mvn versions:display-dependency-updates` / `display-plugin-updates` | `mvn versions:use-latest-releases -DallowMajorUpdates=false` | `mvn versions:use-latest-releases` | exact pins everywhere, so everything goes through triage. Maven wrapper: `mvn wrapper:wrapper` |
+| .NET | `dotnet list package --outdated` | `dotnet outdated -u` (tool) or edit `Directory.Packages.props` | same, with majors allowed | `global.json` pins the SDK; `packages.lock.json` if locked mode is on |
+| Swift (SPM) | `swift package show-dependencies` + compare tags | `swift package update` | edit `Package.swift` `from:` / `.upToNextMajor` | `Package.resolved` is the lockfile |
+| CocoaPods | `pod outdated` | `pod update` | edit `Podfile` | |
+| Dart / Flutter | `dart pub outdated` / `flutter pub outdated` | `dart pub upgrade` | `dart pub upgrade --major-versions` | Flutter SDK pin in `pubspec.yaml` `environment:` or `.fvmrc` |
+| Elixir (Mix) | `mix hex.outdated` | `mix deps.update --all` | edit `mix.exs` | |
+| Nix flakes | `nix flake metadata` (input dates) | `nix flake update` (or `nix flake update <input>`) | switch `nixpkgs` branch in `flake.nix` | input timestamps are commit dates, so the cutoff can be checked directly |
+| Docker | base image tags in `Dockerfile` / compose | a floating tag (`node:22-alpine`) already tracks the line; an exact tag (`node:22.11.0-alpine`) moves to the newest one in that line | new major tag, vetted like any major | keep digest pinning if used (`image:tag@sha256:…`) and update tag and digest together |
+| pre-commit | compare each `rev:` with the hook repo's latest tag | none (no ranges) | `pre-commit autoupdate --repo <url>` per hook (`--freeze` keeps SHA pinning) | `autoupdate` ignores any cutoff and takes the newest tag, so check tag dates first and update repo by repo. Hooks are code that runs on every commit |
+| Terraform / OpenTofu | `terraform init -upgrade` shows provider changes | `terraform init -upgrade` within `required_providers` constraints | edit the constraint | `.terraform.lock.hcl` hashes for all platforms: `terraform providers lock -platform=…` |
+| Helm | `helm dependency list` | `helm dependency update` | edit `Chart.yaml` versions | |
+
+## Any other ecosystem
+
+If the project uses something not covered above (a niche language, a custom vendoring script, git submodules, a `vendor/` directory, a version file read by a build script):
+
+1. **Find the source of truth**: the file humans edit (manifest/constraints) and the file the tool writes (lockfile), if any. `README`/`CONTRIBUTING`, CI steps and Renovate/Dependabot config usually say how the project updates them.
+2. **Find the tool's commands** for "list outdated" and "update within constraints" (`<tool> --help`, its docs). If there's no outdated command, compare the locked versions against the registry's latest yourself.
+3. **Find its cutoff setting**, if any. If it has none, apply the project's strictest declared cutoff by checking publish dates on the registry or the release/tag dates in git (`git ls-remote --tags`, `gh api repos/O/R/releases`).
+4. **Run the same workflow**: in-constraint update, then triage leftovers, vet majors, verify with the project's checks.
+5. If you can't update it safely (no tooling, no way to verify), don't guess. List it in the report as "not updated" with what you found (current vs latest version) and what's needed.
+
+Git submodules: `git submodule foreach 'git fetch --tags && git describe --tags'` shows where each one is. Moving a submodule to a newer tag is a dependency bump like any other, so it gets the same triage.
