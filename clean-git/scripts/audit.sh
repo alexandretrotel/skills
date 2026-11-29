@@ -221,7 +221,8 @@ if want tags; then
     onr="?"; [ -f "$TMP.rtags" ] && { grep -qxF "$t" "$TMP.rtags" && onr=yes || onr=no; }
     rel="n/a"; [ $GH_OK = 1 ] && { rel=$(awk -F'|' -v t="$t" '$1==t{print ($2=="true"?"draft":($3=="true"?"prerelease":"release"))}' "$TMP.rel"); [ -z "$rel" ] && rel=no; }
     inb="?"; [ -n "$BASEREF" ] && { git merge-base --is-ancestor "refs/tags/$t^{commit}" "$BASEREF" 2>/dev/null && inb=yes || inb=no; }
-    case $t in *tmp*|*test*|*wip*|*backup*|*bak*|*old*|*delete*|*foo*|*try*) flags="${flags}throwaway-name " ;; esac
+    # whole tokens only, so release tags like @scope/retry@1.0.0 or latest aren't flagged
+    echo "$t" | grep -qiE '(^|[/@._-])(tmp|test|wip|backup|bak|old|delete|foo|try)([/@._-]|$)' && flags="${flags}throwaway-name "
     echo "$t|$typ|$(age "$ts")|$sv|$onr|$rel|$inb|$flags"
   done
   [ -f "$TMP.rtags" ] && { git tag | sort > "$TMP.ltags"; comm -13 "$TMP.ltags" "$TMP.rtags" | sed 's/^/remote-only tag (not fetched locally): /'; }

@@ -22,7 +22,8 @@ g push -q origin --delete feat/gone
 git branch -q --set-upstream-to=origin/feat/active feat/active
 git config branch.feat/gone.remote origin; git config branch.feat/gone.merge refs/heads/feat/gone
 git tag -a v1.0.0 -m "v1.0.0" main~3; git tag -a v1.1.0 -m "v1.1.0" main; git tag tmp-test feat/active; git tag backup-old old/unmerged
-g push -q origin v1.0.0 v1.1.0
+git tag @scope/retry@1.0.0 main; git tag latest main   # release-like names that contain "try"/"test" but aren't throwaway
+g push -q origin v1.0.0 v1.1.0 @scope/retry@1.0.0
 git fetch -q --prune
 git worktree add -q ../wt-active feat/active; echo dirt >> ../wt-active/active1
 git worktree add -q -b wt/tmp ../wt-gone; rm -rf ../wt-gone
