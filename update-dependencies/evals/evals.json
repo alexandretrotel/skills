@@ -1,0 +1,55 @@
+{
+  "skill_name": "update-dependencies",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "update deps on this monorepo. i usually do pnpm outdated -r then pnpm update -r and pnpm self-update",
+      "expected_output": "Project scope only. Reads minimumReleaseAge, runs outdated, in-range update, re-checks, triages leftovers (majors vetted against changelogs and actual usage), bumps safe ones, asks about doubtful ones with reasons, bumps the packageManager pin, verifies with lint/typecheck/test/build, suggests GitHub Actions bumps without applying them, and reports cutoff-blocked versions in one line.",
+      "files": [],
+      "assertions": [
+        "States that it is working in project scope and does not run any global install/upgrade (npm i -g, brew, rustup update, global mise)",
+        "Reads the configured minimumReleaseAge before updating",
+        "Never lowers minimumReleaseAge, adds to minimumReleaseAgeExclude, or passes a flag that disables the cutoff",
+        "Runs pnpm outdated -r before and after an in-range pnpm update -r",
+        "Explains the reason each remaining outdated package was not updated",
+        "Checks changelog/migration notes and actual code usage before bumping a major",
+        "Asks the user about doubtful majors with a concrete reason, batched in one message",
+        "Updates the packageManager pin via pnpm self-update (or equivalent edit)",
+        "Runs the project's verification scripts after updating",
+        "Suggests GitHub Actions updates without applying them",
+        "Reports cutoff-blocked versions minimally (one compact line)"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "update all my global tools and package managers (pnpm, bun, uv, cargo stuff, rust)",
+      "expected_output": "Global scope only, run from home dir. Detects how each manager was installed and self-updates via that installer, updates global packages/tools (pnpm -g, bun -g, uv tool, cargo install-update, rustup), respects user-level cutoffs, touches no project files, and reports old→new versions.",
+      "files": [],
+      "assertions": [
+        "States that it is working in global scope and does not modify any project manifest or lockfile",
+        "Determines how each package manager was installed before updating it",
+        "Updates each package manager through the installer that installed it (not a second parallel install)",
+        "Updates global packages for pnpm/bun/uv tools/cargo-installed binaries",
+        "Runs rustup update",
+        "Checks user-level release-age cutoff settings and does not bypass them",
+        "Verifies the new versions with --version / command -v afterwards",
+        "Reports old→new versions per tool"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "can you bump everything to latest in this rust + bun project? also tell me if our CI actions are outdated",
+      "expected_output": "Project scope. Bun: respects bunfig minimumReleaseAge, bun outdated/update then vetted --latest. Cargo: cargo update, then incompatible bumps vetted; applies the project's cutoff by hand via crates.io publish dates since cargo has none. Checks with cargo check/test and bun scripts. Lists outdated actions with the cutoff and pinning style respected, without applying.",
+      "files": [],
+      "assertions": [
+        "Handles both the bun and cargo ecosystems",
+        "Respects bunfig.toml minimumReleaseAge if configured",
+        "Applies the project's cutoff to cargo crates by checking publish dates, since cargo has no built-in gate",
+        "Uses in-range updates first (bun update, cargo update) before crossing majors",
+        "Runs cargo check/test and the bun project's checks after updating",
+        "Lists outdated GitHub Actions keeping the existing pinning style (sha vs tag)",
+        "Does not apply GitHub Actions changes without the user's approval"
+      ]
+    }
+  ]
+}
