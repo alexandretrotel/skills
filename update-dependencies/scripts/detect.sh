@@ -51,17 +51,29 @@ project() {
     | while IFS= read -r f; do case " $(echo $KNOWN) " in *" ${f##*/} "*) echo "  $f" ;; esac; done \
     | awk '{print} NR==40{print "  … (truncated)"; exit}'
 
-  hdr "package manager pins"
-  keys package.json '"(packageManager|engines|devEngines|volta)"' -A3
-  keys mise.toml '.'; keys .mise.toml '.'; keys .tool-versions '.'
-  for f in .nvmrc .node-version .python-version .ruby-version rust-toolchain; do [ -f "$f" ] && echo "  $f: $(head -1 "$f")"; done
-  keys rust-toolchain.toml 'channel'
+  hdr "package manager / build tool pins (dependency pass)"
+  [ -f package.json ] && have node && node -e 'const p=require("./package.json");const o={packageManager:p.packageManager,"devEngines.packageManager":p.devEngines&&p.devEngines.packageManager};for(const k of ["pnpm","npm","yarn"])if(p.engines&&p.engines[k])o["engines."+k]=p.engines[k];for(const[k,v]of Object.entries(o))if(v)console.log("  package.json "+k+": "+JSON.stringify(v))' 2>/dev/null
   keys .yarnrc.yml 'yarnPath'
+  keys gradle/wrapper/gradle-wrapper.properties 'distributionUrl'
+  keys .mvn/wrapper/maven-wrapper.properties 'distributionUrl'
+  keys Gemfile.lock -A1 'BUNDLED WITH'
+  keys mise.toml -iE '^\s*"?(pnpm|npm|yarn|bun|uv|poetry|gradle|maven)"?\s*='
+  keys .tool-versions -iE '^(pnpm|npm|yarn|uv|poetry|gradle|maven) '
+
+  hdr "runtime pins (ask the user before changing any of these)"
+  [ -f package.json ] && have node && node -e 'const p=require("./package.json");const o={};for(const k of ["node","bun","deno"])if(p.engines&&p.engines[k])o["engines."+k]=p.engines[k];if(p.devEngines&&p.devEngines.runtime)o["devEngines.runtime"]=p.devEngines.runtime;if(p.volta)o.volta=p.volta;const d={...p.dependencies,...p.devDependencies};for(const k of ["@types/node","@types/bun","bun-types"])if(d[k])o[k]=d[k];for(const[k,v]of Object.entries(o))console.log("  package.json "+k+": "+JSON.stringify(v))' 2>/dev/null
+  keys mise.toml -iE '^\s*"?(node|python|rust|go|golang|ruby|java|bun|deno|erlang|elixir|dotnet|swift|dart|flutter|zig|php)"?\s*='
+  keys .tool-versions -iE '^(node|nodejs|python|rust|go|golang|ruby|java|bun|deno|erlang|elixir|dotnet|swift|dart|flutter|zig|php) '
+  for f in .nvmrc .node-version .python-version .ruby-version .bun-version .java-version .fvmrc rust-toolchain; do [ -f "$f" ] && echo "  $f: $(head -1 "$f")"; done
+  keys rust-toolchain.toml 'channel'
+  keys Cargo.toml '^rust-version'
+  keys pyproject.toml -E '^(requires-python|python) *='
   keys go.mod '^(go|toolchain) '
   keys global.json '"version"'
-  keys gradle/wrapper/gradle-wrapper.properties 'distributionUrl'
-  keys Gemfile.lock -A1 'BUNDLED WITH'
-  for f in Dockerfile*; do [ -f "$f" ] && grep -nE '^FROM ' "$f" | sed "s|^|  $f:|"; done
+  keys Gemfile '^ruby '
+  keys pubspec.yaml -A2 '^environment:'
+  for f in Dockerfile* */Dockerfile*; do [ -f "$f" ] && grep -nE '^FROM ' "$f" | sed "s|^|  $f:|"; done
+  [ -d .github/workflows ] && grep -rnE '(node|python|go|java|ruby|dotnet|bun|deno)-version:|toolchain:' .github/workflows | sed 's/^/  /' | head -15
 
   hdr "release-age cutoffs (supply-chain cooldown) — project files"
   for f in pnpm-workspace.yaml .npmrc bunfig.toml .yarnrc.yml pyproject.toml uv.toml pixi.toml mise.toml .mise.toml deno.json deno.jsonc .bundle/config \

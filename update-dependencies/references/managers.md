@@ -46,7 +46,7 @@ npm install <pkg>@latest    # cross a major after vetting; use -w <ws> for works
 ```
 npm has no `--latest` for update. For bulk major bumps, edit the ranges or install each package `@latest`. Don't reach for `npx npm-check-updates -u`, because it ignores the cutoff.
 
-**Self.** Bump `packageManager: npm@x` / `engines.npm` / `devEngines` only if they're already there.
+**Self.** Bump `packageManager: npm@x` / `engines.npm` / `devEngines.packageManager` only if they're already there. npm comes bundled with Node, so a new npm major may expect a newer Node. If it does, that's a runtime question.
 
 ## yarn
 
@@ -78,7 +78,7 @@ bun update --latest <pkg...>
 bun update -i           # interactive, so avoid in automation
 ```
 
-**Self.** Bump `packageManager: bun@x` / `engines.bun` / `.bun-version` / the mise pin only if present. `bun upgrade` replaces the machine's binary, which is out of scope.
+**Self.** If the project uses bun only as a package manager, bump `packageManager: bun@x` like any manager pin. If the code also runs on bun (`.bun-version`, `engines.bun`, a `FROM oven/bun` image), bun is a runtime: ask (SKILL.md step 7). `bun upgrade` replaces the machine's binary, which is out of scope.
 
 ## deno
 
@@ -86,11 +86,11 @@ bun update -i           # interactive, so avoid in automation
 
 **Project.** `deno outdated`, `deno outdated --update` (in range), `deno outdated --update --latest [pkg]`.
 
-**Self.** Bump the deno version in mise/CI only if pinned.
+**Self.** Deno is the runtime: a pinned deno version (mise, CI, Docker) is a runtime question (SKILL.md step 7).
 
 ## mise
 
-mise manages runtimes and CLI tools. Here it means the repo's `mise.toml` / `.tool-versions` only, never `~/.config/mise/config.toml`.
+mise manages runtimes and CLI tools. Here it means the repo's `mise.toml` / `.tool-versions` only, never `~/.config/mise/config.toml`. Split its entries: runtimes (node, python, rust, go, java, ruby, bun, deno…) go through SKILL.md step 7 and are only changed after asking. CLI tools and package managers (pnpm, terraform, jq…) are dependencies.
 
 **Cutoff.** Check `mise settings ls 2>/dev/null | grep -iE 'before|age'`. Recent mise has an `install_before` setting (e.g. `"7d"`, also `--before` on install/upgrade). Respect it, and if it's absent, still apply any cutoff the user's other tools declare when choosing a version by hand.
 
@@ -100,7 +100,7 @@ mise outdated               # tools in this project
 mise outdated --bump        # also shows what a pin bump would look like
 mise upgrade --bump         # upgrades and rewrites the version in mise.toml
 ```
-Pins like `node = "22"` already float within the major. `--bump` turns that into the new major, which counts as a major update to vet: a node major can break native modules, engines fields, CI images.
+Pins like `node = "22"` already float within the major. `--bump` turns that into the new major. Run it only for the non-runtime tools you're updating, or for runtimes the user approved.
 
 Run mise commands from the project directory, and pass the tool names from the project's config (`mise outdated node pnpm`, `mise upgrade --bump node pnpm`). Without names, mise also includes tools from the global config, which are out of scope. `mise upgrade` installs the new versions on the machine as a side effect, which is fine because it's what the project's pins require.
 
@@ -115,9 +115,9 @@ cargo update                       # in-range bump of Cargo.lock
 cargo upgrade --incompatible --dry-run   # cargo-edit: shows major bumps; then cargo upgrade -p <crate> --incompatible
 cargo update --breaking            # nightly-only alternative to cargo-edit
 ```
-After: `cargo check --all-targets`, `cargo test`. For workspaces, bump `[workspace.dependencies]` once rather than in each member. Consider updating `rust-version` (MSRV) only when a dependency requires it, and say so.
+After: `cargo check --all-targets`, `cargo test`. For workspaces, bump `[workspace.dependencies]` once rather than in each member. If a dependency requires a higher `rust-version`, hold it back and put it in the runtime question.
 
-**Toolchain.** `rust-toolchain.toml` with a specific `channel = "1.xx"` pin: suggest the bump rather than doing it if CI images or MSRV policy might depend on it.
+**Toolchain.** `rust-toolchain.toml` and `rust-version` (MSRV) are runtime pins: ask (SKILL.md step 7). `cargo update` respects MSRV on recent cargo (resolver v3), so held-back crates may be waiting on an MSRV bump.
 
 ## uv / Python
 
@@ -130,7 +130,7 @@ uv lock --upgrade               # within the constraints in pyproject.toml
 uv lock --upgrade-package <pkg>
 uv sync
 ```
-uv won't widen an upper bound (`<3`) or a `==` pin. Crossing one is a manual edit of `pyproject.toml` and counts as a major update to vet. Poetry: `poetry show --outdated`, `poetry update`; pip-tools: `pip-compile --upgrade`.
+`requires-python` and `.python-version` are runtime pins: ask (SKILL.md step 7). uv won't widen an upper bound (`<3`) or a `==` pin. Crossing one is a manual edit of `pyproject.toml` and counts as a major update to vet. Poetry: `poetry show --outdated`, `poetry update`; pip-tools: `pip-compile --upgrade`.
 
 ## go
 
@@ -142,7 +142,7 @@ go list -m -u all                # what's newer
 go get -u ./... && go mod tidy   # minor/patch; majors are new import paths (/v2) and need code changes
 go get -u=patch ./...            # patch only
 ```
-**Toolchain.** `go` / `toolchain` lines in go.mod: bump `toolchain` freely, bump `go` (the minimum) only deliberately.
+**Toolchain.** `go` / `toolchain` lines in go.mod are runtime pins: ask (SKILL.md step 7). `go get -u` can raise the `go` line when a module requires it, so check the go.mod diff and hold back anything that would.
 
 ## Other ecosystems
 
@@ -150,17 +150,17 @@ Short starting points. Check `--help` for the installed version.
 
 | Ecosystem | Outdated | In-constraint update | Cross a major / pin | Cutoff / notes |
 |---|---|---|---|---|
-| Ruby (Bundler) | `bundle outdated` | `bundle update --conservative` (or `--patch`/`--minor`) | edit the `Gemfile` constraint, `bundle update <gem>` | no built-in gate. `bundle update --bundler` bumps `BUNDLED WITH`; `.ruby-version` is the runtime pin |
+| Ruby (Bundler) | `bundle outdated` | `bundle update --conservative` (or `--patch`/`--minor`) | edit the `Gemfile` constraint, `bundle update <gem>` | no built-in gate. `bundle update --bundler` bumps `BUNDLED WITH`; `.ruby-version` / `ruby` in Gemfile are runtime pins (ask) |
 | PHP (Composer) | `composer outdated --direct` | `composer update` | `composer require <pkg>:^N` | no built-in gate. `composer bump` tightens constraints to installed versions; check `config.platform.php` |
 | JVM (Gradle) | `./gradlew dependencyUpdates` (ben-manes plugin) or Renovate/Dependabot output | version catalog `gradle/libs.versions.toml` holds the pins | edit the catalog | wrapper: `./gradlew wrapper --gradle-version <v>` (run twice to refresh the jar) |
 | JVM (Maven) | `mvn versions:display-dependency-updates` / `display-plugin-updates` | `mvn versions:use-latest-releases -DallowMajorUpdates=false` | `mvn versions:use-latest-releases` | exact pins everywhere, so everything goes through triage. Maven wrapper: `mvn wrapper:wrapper` |
-| .NET | `dotnet list package --outdated` | `dotnet outdated -u` (tool) or edit `Directory.Packages.props` | same, with majors allowed | `global.json` pins the SDK; `packages.lock.json` if locked mode is on |
+| .NET | `dotnet list package --outdated` | `dotnet outdated -u` (tool) or edit `Directory.Packages.props` | same, with majors allowed | `global.json` SDK and `TargetFramework` are runtime pins (ask); `packages.lock.json` if locked mode is on |
 | Swift (SPM) | `swift package show-dependencies` + compare tags | `swift package update` | edit `Package.swift` `from:` / `.upToNextMajor` | `Package.resolved` is the lockfile |
 | CocoaPods | `pod outdated` | `pod update` | edit `Podfile` | |
-| Dart / Flutter | `dart pub outdated` / `flutter pub outdated` | `dart pub upgrade` | `dart pub upgrade --major-versions` | Flutter SDK pin in `pubspec.yaml` `environment:` or `.fvmrc` |
+| Dart / Flutter | `dart pub outdated` / `flutter pub outdated` | `dart pub upgrade` | `dart pub upgrade --major-versions` | Flutter/Dart SDK pin in `pubspec.yaml` `environment:` or `.fvmrc` is a runtime pin (ask) |
 | Elixir (Mix) | `mix hex.outdated` | `mix deps.update --all` | edit `mix.exs` | |
 | Nix flakes | `nix flake metadata` (input dates) | `nix flake update` (or `nix flake update <input>`) | switch `nixpkgs` branch in `flake.nix` | input timestamps are commit dates, so the cutoff can be checked directly |
-| Docker | base image tags in `Dockerfile` / compose | a floating tag (`node:22-alpine`) already tracks the line; an exact tag (`node:22.11.0-alpine`) moves to the newest one in that line | new major tag, vetted like any major | keep digest pinning if used (`image:tag@sha256:…`) and update tag and digest together |
+| Docker | base image tags in `Dockerfile` / compose. Language images (`node`, `python`, `rust`, `golang`, `eclipse-temurin`…) are runtime pins (ask); others (`nginx`, `postgres`, distro bases) are dependencies | a floating tag (`node:22-alpine`) already tracks the line; an exact tag (`node:22.11.0-alpine`) moves to the newest one in that line | new major tag, vetted like any major | keep digest pinning if used (`image:tag@sha256:…`) and update tag and digest together |
 | pre-commit | compare each `rev:` with the hook repo's latest tag | none (no ranges) | `pre-commit autoupdate --repo <url>` per hook (`--freeze` keeps SHA pinning) | `autoupdate` ignores any cutoff and takes the newest tag, so check tag dates first and update repo by repo. Hooks are code that runs on every commit |
 | Terraform / OpenTofu | `terraform init -upgrade` shows provider changes | `terraform init -upgrade` within `required_providers` constraints | edit the constraint | `.terraform.lock.hcl` hashes for all platforms: `terraform providers lock -platform=…` |
 | Helm | `helm dependency list` | `helm dependency update` | edit `Chart.yaml` versions | |
