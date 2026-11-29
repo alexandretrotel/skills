@@ -1,15 +1,13 @@
 #!/usr/bin/env bash
-# update-dependencies detector — READ-ONLY. Prints what an update run has to deal with.
+# update-dependencies detector — READ-ONLY. Prints what a project update run has to deal with:
+# ecosystems, lockfiles, pins, release-age cutoffs, GitHub Actions and verification scripts.
 # Never installs, updates, or writes anything.
 #
-# Usage:
-#   detect.sh project [dir]   # ecosystems, lockfiles, pins and release-age cutoffs of one project
-#   detect.sh global          # package-manager binaries and globally installed tools
+# Usage: detect.sh [dir]   (default: current directory)
 set -u
-export LC_ALL=C NO_UPDATE_NOTIFIER=1 HOMEBREW_NO_AUTO_UPDATE=1 COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+export LC_ALL=C NO_UPDATE_NOTIFIER=1 COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 
 have() { command -v "$1" >/dev/null 2>&1; }
-ver()  { have "$1" && { printf '%-10s %s  (%s)\n' "$1" "$("$@" 2>/dev/null | head -1)" "$(command -v "$1")"; }; }
 hdr()  { printf '\n== %s ==\n' "$1"; }
 show() { [ -f "$1" ] && printf '  %s\n' "$1"; }
 # grep for keys in a file, printing "file: line"
@@ -37,6 +35,8 @@ project() {
   echo "  nested manifests (workspace members): $nested"
 
   hdr "package manager pins"
+  for t in pnpm npm yarn bun deno mise uv cargo; do have "$t" && printf '  installed %-6s %s\n' "$t" "$("$t" --version 2>/dev/null | head -1)"; done
+  have go && printf '  installed %-6s %s\n' go "$(go version 2>/dev/null)"
   keys package.json '"(packageManager|engines|devEngines|volta)"' -A3
   keys mise.toml '.'; keys .mise.toml '.'; keys .tool-versions '.'
   for f in .nvmrc .node-version .python-version rust-toolchain; do [ -f "$f" ] && echo "  $f: $(head -1 "$f")"; done
@@ -66,7 +66,7 @@ project() {
 }
 
 cutoffs_user() {
-  echo "  -- user/global config --"
+  echo "  -- user config (also applies here) --"
   for f in ~/.npmrc ~/.config/pnpm/rc ~/.config/pnpm/config.yaml ~/Library/Preferences/pnpm/rc ~/Library/Preferences/pnpm/config.yaml \
            ~/.bunfig.toml ~/.config/bunfig.toml ~/.yarnrc.yml ~/.config/uv/uv.toml ~/.config/mise/config.toml; do
     keys "$f" -i "$AGE_RE"
@@ -77,52 +77,4 @@ cutoffs_user() {
   env | grep -iE 'MINIMUM_RELEASE_AGE|MIN_RELEASE_AGE|EXCLUDE_NEWER|INSTALL_BEFORE' | sed 's/^/  env: /'
 }
 
-global() {
-  cd ~ || exit 1   # keep project pins (packageManager, mise.toml…) from leaking into versions
-  hdr "package managers & toolchains"
-  ver pnpm --version; ver npm --version; ver yarn --version; ver bun --version; ver deno --version
-  ver node --version; ver corepack --version; ver mise --version; ver volta --version; ver fnm --version
-  ver uv --version; ver pipx --version; ver rustup --version; ver cargo --version; ver go version; ver brew --version
-
-  hdr "how they were installed (decides the self-update command)"
-  for t in pnpm npm yarn bun mise uv; do
-    have "$t" || continue
-    p=$(command -v "$t"); r=$(readlink -f "$p" 2>/dev/null || echo "$p")
-    case "$r" in
-      */node_modules/*) how="npm -g" ;;
-      */Cellar/*|*/homebrew/*|*/linuxbrew/*) how=homebrew ;;
-      */mise/installs/*) how=mise ;;
-      */.volta/*) how=volta ;;
-      */corepack/*|*/.cache/node/corepack/*) how=corepack ;;
-      */pnpm/*|*/.local/share/pnpm/*) how=standalone ;;
-      */.bun/*) how=standalone ;;
-      */.local/bin/*) how="standalone (or pipx/uv)" ;;
-      */.cargo/bin/*) how=cargo ;;
-      *) how="unknown ($r)" ;;
-    esac
-    printf '  %-6s %s\n' "$t" "$how"
-  done
-
-  hdr "global packages / tools"
-  have pnpm  && { echo "-- pnpm -g"; pnpm ls -g --depth=0 2>/dev/null | tail -n +2 | sed 's/^/  /'; }
-  have npm   && { echo "-- npm -g";  npm ls -g --depth=0 2>/dev/null | tail -n +2 | sed 's/^/  /'; }
-  have bun   && { echo "-- bun -g";  bun pm ls -g 2>/dev/null | tail -n +2 | sed 's/^/  /'; }
-  have yarn  && yarn --version 2>/dev/null | grep -q '^1\.' && { echo "-- yarn global (classic)"; yarn global list 2>/dev/null | grep '^info' | sed 's/^/  /'; }
-  have mise  && { echo "-- mise (global config)"; mise ls --global 2>/dev/null | sed 's/^/  /'; }
-  have uv    && { echo "-- uv tool"; uv tool list 2>/dev/null | grep -v '^-' | sed 's/^/  /'; }
-  have pipx  && { echo "-- pipx"; pipx list --short 2>/dev/null | sed 's/^/  /'; }
-  have rustup && { echo "-- rustup"; rustup toolchain list 2>/dev/null | sed 's/^/  /'; }
-  have cargo && { echo "-- cargo install"; cargo install --list 2>/dev/null | grep -v '^ ' | sed 's/^/  /';
-                  cargo install --list 2>/dev/null | grep -q '^cargo-update ' && echo "  (cargo-update present: cargo install-update -a available)"; }
-  have go    && [ -d "$(go env GOPATH 2>/dev/null)/bin" ] && { echo "-- go bin"; ls "$(go env GOPATH)/bin" | sed 's/^/  /'; }
-  have brew  && { echo "-- brew outdated"; brew outdated --verbose 2>/dev/null | sed 's/^/  /'; }
-
-  hdr "release-age cutoffs (supply-chain cooldown) — user/global config"
-  cutoffs_user
-}
-
-case "${1:-}" in
-  project) shift; project "$@" ;;
-  global)  global ;;
-  *) echo "usage: $0 project [dir] | global" >&2; exit 2 ;;
-esac
+project "${1:-.}"
