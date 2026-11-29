@@ -4,7 +4,7 @@ In project scope, after the dependency update, look at `.github/workflows/*.yml`
 
 ## Find what's outdated
 
-`detect.sh project` already lists every `uses:` with counts. For each `owner/repo[/path]@ref`:
+`detect.sh` already lists every `uses:` with counts. For each `owner/repo[/path]@ref`:
 
 ```bash
 gh api repos/OWNER/REPO/releases/latest --jq '.tag_name + " " + .published_at'
