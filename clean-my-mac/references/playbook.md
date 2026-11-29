@@ -181,6 +181,12 @@ All 🟡/🔴. The skill shows the information; the user decides.
 ## 12. Maintenance
 
 - **Pending macOS updates:** recommend installing them (security plus fixes for known leaks and battery bugs).
+- **Global tools & package managers:** recommend [topgrade](https://github.com/topgrade-rs/topgrade) for machine-wide updates. It's one command that runs each installed manager's own upgrade: Homebrew formulae and casks, `mas`, npm/pnpm/bun/yarn globals, `cargo install`ed tools, rustup, mise, uv tools, pipx, gem, VS Code extensions, macOS updates, and more. Because it calls the managers themselves, their user-level release-age settings (`~/.npmrc` `min-release-age`, pnpm `minimumReleaseAge`, `~/.bunfig.toml`) still apply. Don't add flags that bypass them.
+  - Not installed: 🟢 `brew install topgrade`.
+  - Preview first: `topgrade --dry-run` lists the steps without running them.
+  - Run: 🟡 `topgrade` (it asks before each step unless `-y`). `--disable system` skips macOS updates, which need sudo and a restart, so the user can do those separately. `--only <step>` / `--disable <step>` narrow it; `topgrade --edit-config` makes the choice permanent (`~/.config/topgrade.toml`).
+  - `topgrade --cleanup` also runs each manager's cleanup (`brew cleanup`, old rustup toolchains…), which overlaps with §8 and the dev-cache section, so count it once in the report.
+  - Project dependencies (a repo's lockfile, `packageManager` pin) aren't topgrade's job. Those go through the update-dependencies skill, one project at a time.
 - **Time Machine:** if there's no destination, note there's no backup *before* recommending any 🔴 deletion.
 - **FileVault/SIP/Gatekeeper:** report the status only. Never suggest disabling them.
 - **Reboot:** after long uptime with swap pressure or misbehaving system daemons, a restart is the single most effective "cleanup".

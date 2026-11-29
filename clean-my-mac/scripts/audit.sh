@@ -425,6 +425,8 @@ s_maintenance() {
   sub "macOS software updates"
   tmo 90 softwareupdate --list 2>&1 | grep -E "\*|Title|No new" | head -10
   have mas && { sub "App Store updates (mas)"; tmo 60 mas outdated 2>/dev/null | head; }
+  sub "Global updater (topgrade)"
+  if have topgrade; then echo "  installed: $(topgrade --version 2>/dev/null | head -1)"; else echo "  not installed (brew install topgrade)"; fi
   sub "Time Machine"
   tmutil destinationinfo 2>/dev/null | grep -E "Name|Kind" | sed 's/^/  /'; tmutil latestbackup 2>/dev/null | sed 's/^/  latest: /'
   sub "FileVault / SIP / Gatekeeper"

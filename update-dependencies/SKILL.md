@@ -1,38 +1,27 @@
 ---
 name: update-dependencies
-description: Update dependencies and package managers to their latest versions, either for the current project (package.json/lockfiles, Cargo.toml, pyproject, go.mod, mise.toml, packageManager pin, GitHub Actions) or globally on the machine (pnpm/npm/bun/yarn/mise/uv/cargo/rustup/brew binaries and globally installed tools), never mixing the two. It respects supply-chain release-age cutoffs (pnpm minimumReleaseAge, npm min-release-age, yarn npmMinimalAgeGate, bun minimumReleaseAge, uv exclude-newer, mise install_before, Dependabot/Renovate cooldown) and never bypasses them. It investigates anything left behind, bumps what is safe and asks about risky majors. Use this whenever the user says "update deps", "bump dependencies", "upgrade packages", "pnpm outdated/update", "bun update", "cargo update", "self-update", "update my global tools", "update everything", "are my deps up to date", "bump to latest", "update github actions", or asks to upgrade any package manager. Use it even when they name only one tool or one package.
+description: Update a project's dependencies and its package manager pin to the latest versions (package.json/lockfiles and workspaces for pnpm, npm, yarn, bun, deno; Cargo.toml; pyproject/uv; go.mod; mise.toml/.tool-versions; packageManager/engines; rust-toolchain) and suggest GitHub Actions bumps. It respects supply-chain release-age cutoffs (pnpm minimumReleaseAge, npm min-release-age, yarn npmMinimalAgeGate, bun minimumReleaseAge, uv exclude-newer, mise install_before, Dependabot/Renovate cooldown) and never bypasses them. It investigates anything left behind, bumps what is safe and asks about risky majors. Use this whenever the user says "update deps", "bump dependencies", "upgrade packages", "pnpm outdated/update", "bun update", "cargo update", "pnpm self-update", "are my deps up to date", "bump to latest", "update github actions", or asks to upgrade a package in the current project. Use it even when they name only one tool or one package. Project scope only. For machine-wide/global tool updates, point the user to topgrade (see the clean-my-mac skill).
 ---
 
 # Update dependencies
 
 Do what a careful maintainer does on update day: move everything to the latest version that has cleared the supply-chain cooldown, understand anything that didn't move, bump what's safe, and ask about the rest with a clear reason. The two failure modes to avoid are **breaking the project with an unvetted major** and **defeating the user's supply-chain protection** to get a version a day early.
 
-## 1. Pick the scope: project *or* global
+## 1. Scope: this project only
 
-The two scopes touch different things, and mixing them causes surprises: a "project update" that silently upgrades the machine's global pnpm, or a "global update" that rewrites a repo's lockfile. Decide first, say which one you're doing in one line, and stay inside it.
+This skill updates the project in the current directory: manifests, lockfiles, workspace catalogs, `packageManager`/`engines`/`devEngines` pins, the repo's `mise.toml`/`.tool-versions`, `rust-toolchain.toml`, and (as suggestions) `.github/workflows`. It doesn't touch anything installed on the machine: no `npm i -g`, `brew`, `rustup update`, global `mise`, `uv tool`, `cargo install`, or a `self-update` that replaces a binary. Changing the machine from inside a project update surprises people, and it can break other projects that rely on those tools.
 
-| | **Project** | **Global** |
-|---|---|---|
-| Touches | manifests, lockfiles, workspace catalogs, `packageManager`/`engines`/`devEngines` pins, `mise.toml`/`.tool-versions` in the repo, `rust-toolchain.toml`, `.github/workflows` (suggest only) | package-manager binaries, `-g` packages, `cargo install`/`uv tool`/`pipx` tools, rustup toolchains, global mise config, brew (only if asked) |
-| Never | `npm i -g`, `brew`, `rustup update`, global `mise`, or a `self-update` that replaces the binary | any file inside a project. Run from `~` so project pins don't leak in |
-| Cutoff | project config first, then user config | user/global config |
-
-How to choose:
-- Inside a repo with "update deps / bump packages / pnpm update" → **project**.
-- "global", "my tools", "my machine", "everything installed", `-g`, "update pnpm itself" outside a repo → **global**.
-- Ambiguous ("update everything", "update my package managers" from inside a repo) → ask which one, or offer both as two separate passes, project first. Don't merge them.
-
-Updating the package manager is part of **both** scopes, in different forms. In project scope, bump the *pin* (`packageManager`, `engines`, `mise.toml`, `.yarn/releases`). In global scope, upgrade the *binary* the way it was installed.
+If the user asks for global/machine-wide updates ("update my global tools", "update pnpm itself" outside a repo, "update everything on my machine"), don't do them here. Recommend [topgrade](https://github.com/topgrade-rs/topgrade): one command that runs every installed manager's own upgrade (brew, mas, npm/pnpm/bun globals, cargo, rustup, mise, uv, …). Try `topgrade --dry-run` first to preview. The clean-my-mac skill covers this. If they're in a project and ask for "everything", do the project and mention topgrade for the rest in one line.
 
 ## 2. Detect (read-only)
 
 ```bash
-bash <skill-dir>/scripts/detect.sh project [dir]   # or: detect.sh global
+bash <skill-dir>/scripts/detect.sh [dir]
 ```
 
-This prints the ecosystems, lockfiles, version pins, every release-age setting it can find, the workflow `uses:` list, and verification scripts (project), or the installed managers, how each was installed, global packages, and cutoffs (global). Then read the sections of `references/managers.md` for the managers it found. They hold the exact commands and cutoff setting names.
+This prints the ecosystems, lockfiles, version pins, every release-age setting it can find (project files and user config, since both apply to installs here), the workflow `uses:` list, and the verification scripts. Then read the sections of `references/managers.md` for the managers it found. They hold the exact commands and cutoff setting names.
 
-In project scope, note uncommitted changes. If the tree is dirty, tell the user, so update changes don't get tangled with their work. Don't commit unless asked.
+Note uncommitted changes. If the tree is dirty, tell the user, so update changes don't get tangled with their work. Don't commit unless asked.
 
 ## 3. Find the cutoff and treat it as a hard constraint
 
@@ -72,14 +61,13 @@ For each leftover, find out *why* it didn't move. The reason decides what to do:
 
 Batch the questions into one message at the end of triage, not one per package. Things you were sure about are already done.
 
-## 6. Update the package manager itself
+## 6. Update the package manager pin
 
-- **Project:** bump the pin to the latest version past the cutoff: `pnpm self-update` (rewrites `packageManager`/`engines`), `yarn set version latest` / `corepack up`, or edit `packageManager`/`engines`/`devEngines`/`.bun-version`/mise pin. Only update pins that exist; don't add a `packageManager` field unasked (suggest it). If no pin exists and the command would replace the global binary instead (e.g. `pnpm self-update` with no `packageManager`), skip it. That belongs to global scope.
-- **Global:** use the installer it came from (`detect.sh global` shows this): standalone → `pnpm self-update` / `bun upgrade` / `mise self-update` / `uv self update` / `rustup self update`; npm-installed → `npm i -g <pm>@latest`; brew → `brew upgrade <pm>`; corepack → `corepack install -g <pm>@latest`; mise-managed → `mise up <pm>`. Using the wrong path creates a second copy that shadows the first on `PATH`. Afterwards, check `command -v` and `--version` show the new one.
+Bump the project's pin to the latest version past the cutoff: `pnpm self-update` (rewrites `packageManager`/`engines`), `yarn set version latest` / `corepack up`, or edit `packageManager`/`engines`/`devEngines`/`.bun-version`/the mise pin. Only update pins that exist. Don't add a `packageManager` field unasked, but suggest it. If there's no pin and the command would replace the global binary instead (e.g. `pnpm self-update` with no `packageManager`), skip it. Updating the binary itself is a machine-wide change; mention topgrade.
 
 A package-manager major (pnpm 11→12, yarn 3→4, npm 11→12) gets the same vetting as any major: lockfile format changes, changed defaults (e.g. a newly default cutoff or build-script blocking), CI images that need the same version.
 
-## 7. GitHub Actions (project scope: suggest, don't apply)
+## 7. GitHub Actions (suggest, don't apply)
 
 If `.github/workflows` exists, read `references/github-actions.md`, work out which `uses:` are behind (respecting the cutoff and the existing pinning style, sha vs tag), and end the report with a short suggestion block. Apply only when the user says so. Also flag workflow toolchain versions (`node-version`, pnpm `version:`) that now disagree with the pins you just bumped.
 
@@ -90,7 +78,7 @@ Reinstall cleanly (`pnpm install`, `cargo check --all-targets`, `uv sync`…), t
 Keep the report short: what changed, what needs a decision. Blocked-by-cutoff items get one compact line.
 
 ```
-## <project name or "Global"> — updated (<manager> <old>→<new>)
+## <project name> — updated (<manager> <old>→<new>)
 
 Updated: 23 packages in range, 4 majors (typescript 5.9→6.0, vitest 3→4, @types/node 22→24, zod 3→4)
 Checks: lint ✓ typecheck ✓ test ✓ build ✓
@@ -105,4 +93,4 @@ Waiting on cutoff (3d): vite 7.3.1 (eligible Dec 2), @biomejs/biome 2.4.0 (Dec 1
 GitHub Actions (not applied):  actions/checkout v4 → v5 · pnpm/action-setup v4.1.0 → v4.2.0
 ```
 
-Drop any section that has nothing in it. In global scope the same shape works: binaries updated with old→new, global packages updated, anything that refused (with the reason), and cutoff-blocked items in one line.
+Drop any section that has nothing in it.
