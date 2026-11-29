@@ -24,7 +24,15 @@ First refresh the remote-tracking refs so merge state isn't judged against a sta
 git fetch --all --prune --tags   # updates remote-tracking refs only; also drops refs whose remote branch is gone
 ```
 
-Mention you did it. `--prune` only removes `origin/*` tracking refs for branches already deleted on the server, so it is safe. If the user is offline or asks for no network, skip it and say merge states may be outdated.
+If the current branch is clean and tracks a remote, fast-forward it too, so the local base isn't behind what the audit compares against:
+
+```bash
+git pull --ff-only
+```
+
+Never merge, rebase or reset to make it succeed. If the tree is dirty or the branch has diverged, skip it and say why.
+
+Mention you did both. `--prune` only removes `origin/*` tracking refs for branches already deleted on the server, so it is safe. If the user is offline or asks for no network, skip it and say merge states may be outdated.
 
 Then run the bundled audit. It only reads. The one exception: it writes a temporary, unreferenced commit object for squash detection, which `git gc` collects.
 

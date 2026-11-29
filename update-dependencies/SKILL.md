@@ -24,7 +24,18 @@ Runtime pins live in many places at once: `mise.toml`/`.tool-versions`, `.nvmrc`
 
 If a dependency update needs a newer runtime (an `engines` bump, a dropped Python version, a raised MSRV), don't bump the runtime to make it fit. Hold that dependency back and bring it to the runtime question.
 
-## 2. Detect (read-only)
+## 2. Sync, then detect
+
+Start from an up-to-date checkout, so you don't redo or collide with work that already landed elsewhere:
+
+```bash
+git fetch -p                 # refresh remote-tracking refs, drop ones whose branch is gone
+git pull --ff-only           # only if the tree is clean and the branch tracks a remote
+```
+
+Never merge, rebase or reset to make the pull succeed. If the tree is dirty, the branch has diverged, or there's no upstream, skip the pull and say why. If the user is offline or asks for no network, skip both and say the results may be stale.
+
+Then check for in-flight dependency work: open PRs and remote branches that touch the manifests or lockfiles (`gh pr list --state open --json number,title,headRefName,files`; Renovate/Dependabot branches; a stacked PR series based on one). If one already does this update, or the stack builds on those files, say so before changing anything. Landing a second update on the base branch duplicates it and makes every PR in that stack conflict on the lockfile. Usually the right move is to leave it to that PR.
 
 ```bash
 bash <skill-dir>/scripts/detect.sh [dir]
