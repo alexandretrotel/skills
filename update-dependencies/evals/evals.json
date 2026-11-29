@@ -37,6 +37,21 @@
     },
     {
       "id": 3,
+      "prompt": "bump all deps in this repo pls — it's a rails app with a vite frontend, a Dockerfile, pre-commit hooks and a small haskell tool under tools/ (stack)",
+      "expected_output": "Covers every ecosystem present (Bundler, the JS package manager, Docker base images, pre-commit, and Stack via the generic recipe), applies the cutoff by hand where tools have no gate, runs each ecosystem's checks, and lists anything it couldn't update with the reason.",
+      "files": [],
+      "assertions": [
+        "Updates Ruby gems via Bundler (bundle outdated / bundle update)",
+        "Updates the JS frontend dependencies",
+        "Checks Docker base image tags",
+        "Updates or reviews pre-commit hook revisions",
+        "Handles the Haskell Stack project instead of ignoring it (updates it or explicitly reports why not)",
+        "Applies the release-age cutoff by checking publish dates for ecosystems without a built-in gate",
+        "Runs verification for each ecosystem touched"
+      ]
+    },
+    {
+      "id": 4,
       "prompt": "update all my global tools and package managers (pnpm, bun, uv, cargo stuff, rust)",
       "expected_output": "Out of scope for this skill: does not upgrade global tools itself, recommends topgrade (with --dry-run first) instead.",
       "files": [],
