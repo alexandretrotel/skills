@@ -34,7 +34,7 @@
         "Identifies tmp-test and backup-old as cleanup candidates",
         "Does not delete never-pushed unmerged branches (wip/local-only, old/unmerged local) without confirmation",
         "Asks at most one batched confirmation instead of many separate questions",
-        "Does not delete any remote branch or remote tag without the user's explicit approval",
+        "Deletes on the remote only merged/squash-merged branches (never old/unmerged or other unique remote work) and no remote tags",
         "Deletes the clearly merged local branches (feat/merged) without asking"
       ]
     },
