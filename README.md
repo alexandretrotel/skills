@@ -1,6 +1,6 @@
 # Skills
 
-Personal [Claude Code](https://docs.claude.com/en/docs/claude-code) skills.
+Personal agent skills.
 
 | Skill | Description |
 |---|---|
@@ -14,8 +14,8 @@ Install with the [skills CLI](https://github.com/vercel-labs/skills):
 npx skills add alexandretrotel/skills
 ```
 
-Install a single skill globally for Claude Code:
+Install a single skill globally:
 
 ```bash
-npx skills add alexandretrotel/skills --skill clean-my-mac -a claude-code -g
+npx skills add alexandretrotel/skills --skill clean-my-mac -g
 ```
