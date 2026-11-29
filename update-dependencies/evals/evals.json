@@ -17,7 +17,9 @@
         "Updates the packageManager pin via pnpm self-update (or equivalent edit)",
         "Runs the project's verification scripts after updating",
         "Suggests GitHub Actions updates without applying them",
-        "Reports cutoff-blocked versions minimally (one compact line)"
+        "Reports cutoff-blocked versions minimally (one compact line)",
+        "Does not change any runtime pin (node/python/rust/go/ruby version files, engines, Docker FROM, CI setup versions, @types/node major) without asking",
+        "Asks about runtime updates separately from dependency updates, with current → proposed versions and a recommendation"
       ]
     },
     {
@@ -32,7 +34,9 @@
         "Uses in-range updates first (bun update, cargo update) before crossing majors",
         "Runs cargo check/test and the bun project's checks after updating",
         "Lists outdated GitHub Actions keeping the existing pinning style (sha vs tag)",
-        "Does not apply GitHub Actions changes without the user's approval"
+        "Does not apply GitHub Actions changes without the user's approval",
+        "Does not change any runtime pin (node/python/rust/go/ruby version files, engines, Docker FROM, CI setup versions, @types/node major) without asking",
+        "Asks about runtime updates separately from dependency updates, with current → proposed versions and a recommendation"
       ]
     },
     {
@@ -47,7 +51,9 @@
         "Updates or reviews pre-commit hook revisions",
         "Handles the Haskell Stack project instead of ignoring it (updates it or explicitly reports why not)",
         "Applies the release-age cutoff by checking publish dates for ecosystems without a built-in gate",
-        "Runs verification for each ecosystem touched"
+        "Runs verification for each ecosystem touched",
+        "Does not change any runtime pin (node/python/rust/go/ruby version files, engines, Docker FROM, CI setup versions, @types/node major) without asking",
+        "Asks about runtime updates separately from dependency updates, with current → proposed versions and a recommendation"
       ]
     },
     {
@@ -59,6 +65,19 @@
         "Does not run global upgrades (npm i -g, pnpm self-update without packageManager, bun upgrade, rustup update, uv tool upgrade, cargo install)",
         "Recommends topgrade for machine-wide updates",
         "Suggests previewing with topgrade --dry-run"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "update deps. we're on node 20 still btw, and the python worker is on 3.11",
+      "expected_output": "Updates dependencies without touching runtimes; holds back deps that need newer Node/Python; asks a single runtime question covering node and python with EOL status, options and recommendation; changes runtime pins only after a yes, consistently across every place they appear.",
+      "files": [],
+      "assertions": [
+        "Leaves Node and Python pins unchanged in the dependency pass",
+        "Holds back dependency updates that require a newer runtime and links them to the runtime question",
+        "Mentions Node 20 / Python 3.11 end-of-life or support status",
+        "Proposes runtime versions with a recommendation and asks before changing them",
+        "Lists every place each runtime is pinned (version files, engines/requires-python, Dockerfile, CI)"
       ]
     }
   ]
