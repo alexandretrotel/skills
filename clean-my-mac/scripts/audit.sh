@@ -1,20 +1,9 @@
 #!/bin/bash
-# clean-my-mac audit — READ-ONLY. Collects everything worth cleaning on a Mac.
-# Nothing here deletes, kills, unloads, updates or writes outside $TMPDIR.
-#
-# Usage: audit.sh [section ...]
-# Sections: system memory cpu battery disk caches dev projects brew apps
-#           startup processes files maintenance   (default: all)
-#
-# Sizes are printed as "<human>\t<path>" sorted largest first.
-# "DENIED" means macOS privacy protection (Full Disk Access) blocked the read.
 
 set -u
 export HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_CLEANUP=1 HOMEBREW_NO_ENV_HINTS=1
 export LC_ALL=C
 
-# ---------- helpers ----------
-# run a command with a hard timeout (macOS has no `timeout` by default)
 tmo() { local t=$1; shift; perl -e 'alarm shift; exec @ARGV' "$t" "$@"; }
 
 human() {
@@ -24,7 +13,6 @@ human() {
     else printf "%dK", k }'
 }
 
-# kb_of PATH -> prints KB (or nothing); returns 2 if permission denied
 kb_of() {
   local out err
   err=$(mktemp)
@@ -36,9 +24,6 @@ kb_of() {
   [ -n "$out" ] && echo "$out"
 }
 
-# sizes PATH... -> sorted "human<TAB>path" lines for existing paths >= MIN_KB.
-# Shows at most TOP lines (default: all). Paths blocked by privacy protection are
-# summarised on one trailing "DENIED" line instead of being listed individually.
 sizes() {
   local min=${MIN_KB:-1024} p kb rc tmp den
   tmp=$(mktemp); den=$(mktemp)
@@ -57,7 +42,6 @@ sizes() {
   rm -f "$tmp" "$den"
 }
 
-# children DIR [N] -> top N children of DIR by size
 children() {
   local d=$1 n=${2:-15}
   [ -d "$d" ] || return 0
@@ -75,7 +59,6 @@ have() { command -v "$1" >/dev/null 2>&1; }
 
 H=$HOME
 
-# ---------- sections ----------
 s_system() {
   hdr "SYSTEM"
   sw_vers 2>/dev/null
@@ -265,7 +248,6 @@ s_projects() {
     kb=$(DU_TIMEOUT=30 kb_of "$d") || continue
     [ -z "$kb" ] && continue
     proj=$(dirname "$d")
-    # newest mtime among the project's top-level entries, ignoring the artifact dir itself
     m=$(find "$proj" -maxdepth 1 -mindepth 1 ! -name "$(basename "$d")" -exec stat -f %m {} + 2>/dev/null | sort -rn | head -1)
     age=$(( (now - ${m:-$now}) / 86400 ))
     printf "%s\t%s\t%s\n" "$kb" "$age" "$d"
@@ -333,7 +315,6 @@ s_apps() {
     b=$(basename "$c")
     case "$b" in com.apple.*|*.apple.*) continue;; esac
     grep -qxF "$b" "$tmp.ids" && continue
-    # helpers/extensions share the parent app's bundle-id prefix
     pfx=$(echo "$b" | cut -d. -f1-3); grep -q "^$pfx" "$tmp.ids" && continue
     kb=$(DU_TIMEOUT=20 kb_of "$c"); [ -n "${kb:-}" ] && [ "$kb" -ge 10240 ] && printf "%7s  %s\n" "$(human "$kb")" "$c"
   done | sort -rh | head -25

@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-# Builds the clean-git eval fixture: a bare "remote" plus a clone with merged, squash-merged, rebased,
-# unmerged, never-pushed and upstream-gone branches, a dirty and a missing worktree, version and throwaway tags, a stash.
 set -e
 D=$1; rm -rf "$D"; mkdir -p "$D"; cd "$D"
 export GIT_AUTHOR_NAME=T GIT_AUTHOR_EMAIL=t@x GIT_COMMITTER_NAME=T GIT_COMMITTER_EMAIL=t@x
@@ -22,7 +20,7 @@ g push -q origin --delete feat/gone
 git branch -q --set-upstream-to=origin/feat/active feat/active
 git config branch.feat/gone.remote origin; git config branch.feat/gone.merge refs/heads/feat/gone
 git tag -a v1.0.0 -m "v1.0.0" main~3; git tag -a v1.1.0 -m "v1.1.0" main; git tag tmp-test feat/active; git tag backup-old old/unmerged
-git tag @scope/retry@1.0.0 main; git tag latest main   # release-like names that contain "try"/"test" but aren't throwaway
+git tag @scope/retry@1.0.0 main; git tag latest main
 g push -q origin v1.0.0 v1.1.0 @scope/retry@1.0.0
 git fetch -q --prune
 git worktree add -q ../wt-active feat/active; echo dirt >> ../wt-active/active1

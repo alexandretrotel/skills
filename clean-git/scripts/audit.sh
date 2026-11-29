@@ -1,14 +1,4 @@
 #!/usr/bin/env bash
-# clean-git audit — READ-ONLY. Inventories what a Git cleanup has to decide about:
-# worktrees, local branches, remote branches, tags, stashes and open pull requests.
-# It never deletes, prunes, fetches, pushes, closes or writes anything (no ref, config or file changes).
-# Network: `git ls-remote` and `gh` reads only, both skippable with --offline.
-#
-# Usage: audit.sh [--offline] [--remote NAME] [--base BRANCH] [--stale-days N] [section ...]
-# Sections: repo worktrees local remote tags stashes prs   (default: all)
-#
-# Output is pipe-separated rows under "== section ==" headers, one row per item, so it can be read
-# by a human or an agent. Ages are in days. Flags in [brackets] are hints, not verdicts.
 set -u
 export LC_ALL=C GIT_TERMINAL_PROMPT=0 GH_PROMPT_DISABLED=1 GH_NO_UPDATE_NOTIFIER=1 NO_COLOR=1
 
@@ -35,7 +25,6 @@ NOW=$(date +%s)
 age()  { [ -n "$1" ] && echo $(( (NOW - $1) / 86400 )) || echo "?"; }
 want() { case " $SECTIONS " in *" $1 "*) return 0 ;; esac; return 1; }
 
-# ---------- context ----------
 if [ -z "$REMOTE" ]; then
   REMOTE=$(git remote | grep -qx origin && echo origin || git remote | head -1)
 fi
@@ -47,15 +36,12 @@ if [ -z "$BASE" ]; then
     done
   fi
 fi
-# Compare against the remote's copy of the base when it exists: a stale local main hides merges.
 BASEREF=$BASE
 [ -n "$REMOTE" ] && git show-ref --verify --quiet "refs/remotes/$REMOTE/$BASE" && BASEREF="$REMOTE/$BASE"
 CURRENT=$(git branch --show-current 2>/dev/null)
 
-# Branches checked out in any worktree (cannot be deleted while checked out).
 WT_BRANCHES=$(git worktree list --porcelain 2>/dev/null | sed -n 's|^branch refs/heads/||p')
 
-# Forge / PR data (GitHub via gh). Kept in a temp file, removed on exit.
 TMP=$(mktemp "${TMPDIR:-/tmp}/clean-git.XXXXXX"); trap 'rm -f "$TMP" "$TMP".*' EXIT
 FORGE="none"
 URL=$( [ -n "$REMOTE" ] && git remote get-url "$REMOTE" 2>/dev/null )
@@ -77,22 +63,18 @@ fi
 [ -f "$TMP.prs" ] || : > "$TMP.prs"; [ -f "$TMP.rel" ] || : > "$TMP.rel"
 open_pr_for() { awk -F'|' -v b="$1" '$2==b && $5=="false" {printf "%s#%s", s, $1; s=","}' "$TMP.prs"; }
 
-# merged STATUS for ref $1 against $BASEREF: merged | squash-merged | rebased | unmerged
 merge_state() {
   local ref=$1 mb tree tmpc
   [ -z "$BASEREF" ] && { echo "?"; return; }
   if git merge-base --is-ancestor "$ref" "$BASEREF" 2>/dev/null; then echo merged; return; fi
   mb=$(git merge-base "$BASEREF" "$ref" 2>/dev/null) || { echo unrelated; return; }
-  # Squash merge: one commit equal to the whole branch diff already exists on base.
   tree=$(git rev-parse "$ref^{tree}" 2>/dev/null)
-  tmpc=$(git commit-tree "$tree" -p "$mb" -m _ 2>/dev/null)   # dangling object only; no ref is written
+  tmpc=$(git commit-tree "$tree" -p "$mb" -m _ 2>/dev/null)
   if [ -n "$tmpc" ] && [ "$(git cherry "$BASEREF" "$tmpc" 2>/dev/null | cut -c1)" = "-" ]; then echo squash-merged; return; fi
-  # Rebase/cherry-pick merge: every commit has a patch-equivalent on base.
   if [ -z "$(git cherry "$BASEREF" "$ref" 2>/dev/null | grep '^+')" ]; then echo rebased; return; fi
   echo unmerged
 }
 
-# ---------- repo ----------
 if want repo; then
   hdr repo
   echo "path: $(pwd)"
@@ -118,7 +100,6 @@ if want repo; then
   echo "stale threshold: $STALE days"
 fi
 
-# ---------- worktrees ----------
 if want worktrees; then
   hdr "worktrees  (path|branch|head|age_days|state|dirty|untracked|branch_merge|flags)"
   MAIN_WT=$(git worktree list --porcelain | sed -n '1s/^worktree //p')
@@ -149,7 +130,6 @@ if want worktrees; then
   done
 fi
 
-# ---------- local branches ----------
 if want local; then
   hdr "local branches  (branch|age_days|upstream|track|ahead_of_base|merge_state|last_author|flags)"
   git for-each-ref refs/heads --format='%(refname:short)|%(committerdate:unix)|%(upstream:short)|%(upstream:track,nobracket)|%(authorname)' |
@@ -174,7 +154,6 @@ if want local; then
   done
 fi
 
-# ---------- remote branches ----------
 if want remote; then
   hdr "remote branches on ${REMOTE:-none}  (branch|age_days|ahead_of_base|merge_state|last_author|flags)"
   if [ -n "$REMOTE" ]; then
@@ -209,7 +188,6 @@ if want remote; then
   fi
 fi
 
-# ---------- tags ----------
 if want tags; then
   hdr "tags  (tag|type|age_days|semver|on_remote|release|contained_in_base|flags)"
   [ -n "$REMOTE" ] && [ $OFFLINE = 0 ] && git ls-remote --tags --refs "$REMOTE" 2>/dev/null | sed 's|.*refs/tags/||' | sort > "$TMP.rtags"
@@ -221,20 +199,17 @@ if want tags; then
     onr="?"; [ -f "$TMP.rtags" ] && { grep -qxF "$t" "$TMP.rtags" && onr=yes || onr=no; }
     rel="n/a"; [ $GH_OK = 1 ] && { rel=$(awk -F'|' -v t="$t" '$1==t{print ($2=="true"?"draft":($3=="true"?"prerelease":"release"))}' "$TMP.rel"); [ -z "$rel" ] && rel=no; }
     inb="?"; [ -n "$BASEREF" ] && { git merge-base --is-ancestor "refs/tags/$t^{commit}" "$BASEREF" 2>/dev/null && inb=yes || inb=no; }
-    # whole tokens only, so release tags like @scope/retry@1.0.0 or latest aren't flagged
     echo "$t" | grep -qiE '(^|[/@._-])(tmp|test|wip|backup|bak|old|delete|foo|try)([/@._-]|$)' && flags="${flags}throwaway-name "
     echo "$t|$typ|$(age "$ts")|$sv|$onr|$rel|$inb|$flags"
   done
   [ -f "$TMP.rtags" ] && { git tag | sort > "$TMP.ltags"; comm -13 "$TMP.ltags" "$TMP.rtags" | sed 's/^/remote-only tag (not fetched locally): /'; }
 fi
 
-# ---------- stashes ----------
 if want stashes; then
   hdr "stashes  (ref|age_days|message)"
   git stash list --format='%gd|%ct|%gs' 2>/dev/null | while IFS='|' read -r r ts m; do echo "$r|$(age "$ts")|$m"; done
 fi
 
-# ---------- pull requests ----------
 if want prs; then
   hdr "open pull requests  (number|head|base|draft|fork|created_days|updated_days|author|mergeable|review|labels|title|url|flags)"
   if [ $GH_OK = 1 ]; then
