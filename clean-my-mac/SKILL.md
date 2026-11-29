@@ -14,10 +14,12 @@ The goal is to do what a careful, expert Mac technician would do. They look at e
 Run the bundled audit script. It only reads: it never deletes, kills, unloads or updates anything.
 
 ```bash
-bash <skill-dir>/scripts/audit.sh > "$TMPDIR/clean-my-mac-audit.txt" 2>&1; wc -l "$TMPDIR/clean-my-mac-audit.txt"
+OUT=$(mktemp -t clean-my-mac-audit); bash <skill-dir>/scripts/audit.sh > "$OUT" 2>&1; echo "$OUT"; wc -l "$OUT"
 ```
 
+- Write to a fresh `mktemp` file every time. A fixed path gets clobbered if another audit runs at the same time, and the output comes back interleaved and wrong.
 - A full run takes about 1–5 minutes, mostly disk measurement. Use a long timeout (≥ 600000 ms) or run it in the background. Then read the whole output file.
+- Don't run two audits at once. Parallel `du`/`find` scans fight for disk I/O and inflate the CPU readings, including `kernel_task`, so the numbers you report get distorted.
 - Sections can be run alone or together: `system memory cpu battery disk caches dev projects brew apps startup processes files maintenance`. If the user only asked about one thing ("why is my fan loud"), still run everything: a slow Mac is often a full disk plus swap, and a draining battery is often a background process. The fast sections (`system memory cpu battery processes startup`) finish in about 10 s, so you can start with those and report early while the rest runs.
 - `DENIED` means macOS privacy protection (TCC) blocked the read, usually for Mail, Messages, Safari, Photos, Trash and some containers. Say so in the report. Tell the user they can grant Full Disk Access to their terminal app or Claude in System Settings → Privacy & Security → Full Disk Access if they want those measured. Don't try to work around it.
 - Feel free to dig deeper with your own read-only commands when something looks interesting, for example `du -sh` on a surprising folder, `ps -p <pid> -o command=` to see what a process is, or `launchctl print gui/$(id -u)/<label>` for an unknown agent. The script is a starting point, not a cage.
