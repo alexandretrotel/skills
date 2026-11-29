@@ -219,7 +219,7 @@ if want tags; then
     typ=$([ "$ty" = tag ] && echo annotated || echo lightweight)
     sv=no; echo "$t" | grep -qE '^([A-Za-z0-9_.@/-]*[-/@_])?v?[0-9]+\.[0-9]+(\.[0-9]+)?([-+.][0-9A-Za-z.-]+)?$' && sv=yes
     onr="?"; [ -f "$TMP.rtags" ] && { grep -qxF "$t" "$TMP.rtags" && onr=yes || onr=no; }
-    rel="?"; [ $GH_OK = 1 ] && { rel=$(awk -F'|' -v t="$t" '$1==t{print ($2=="true"?"draft":($3=="true"?"prerelease":"release"))}' "$TMP.rel"); [ -z "$rel" ] && rel=no; }
+    rel="n/a"; [ $GH_OK = 1 ] && { rel=$(awk -F'|' -v t="$t" '$1==t{print ($2=="true"?"draft":($3=="true"?"prerelease":"release"))}' "$TMP.rel"); [ -z "$rel" ] && rel=no; }
     inb="?"; [ -n "$BASEREF" ] && { git merge-base --is-ancestor "refs/tags/$t^{commit}" "$BASEREF" 2>/dev/null && inb=yes || inb=no; }
     case $t in *tmp*|*test*|*wip*|*backup*|*bak*|*old*|*delete*|*foo*|*try*) flags="${flags}throwaway-name " ;; esac
     echo "$t|$typ|$(age "$ts")|$sv|$onr|$rel|$inb|$flags"
