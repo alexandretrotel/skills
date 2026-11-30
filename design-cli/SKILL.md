@@ -5,148 +5,62 @@ description: Design and build a new command-line tool, or audit and rework an ex
 
 # Design CLI
 
-Build command-line tools the way [clig.dev](https://clig.dev/) describes: human-first, composable, consistent with the tools people already know, and stable for the scripts that call them. The full rule set, with an ID for each rule, is in `references/guidelines.md`. Read it before designing or auditing anything. This file covers the workflow.
+Build CLIs the way [clig.dev](https://clig.dev/) describes: human-first, composable, consistent, and stable for the scripts that call them. The checklist, with rule IDs, is `references/guidelines.md`: read it before designing or reviewing.
 
-There are two ways to get this wrong. The first is **breaking users**: renaming a flag, changing an exit code, or reshaping output that scripts parse, without a deprecation path. An existing CLI's interface is a public API even if nobody wrote it down. The second is **shallow compliance**: adding `--json` and color checks while the help is still useless, errors still dump stack traces, and the tool still hangs on stdin. The guidelines are about how the tool feels to use, so judge it by running it, not by grepping for flag names.
+Two ways to get this wrong. **Breaking users**: renaming a flag, changing an exit code or reshaping parsed output without a deprecation path; an existing CLI's interface is a public API. **Shallow compliance**: adding `--json` while help is useless, errors dump tracebacks and the tool hangs on stdin. Judge the tool by running it.
 
-First decide the mode:
-- **New CLI**: nothing exists yet, or the user wants a fresh tool. Go to [New CLI](#new-cli).
-- **Rework**: there is an existing CLI (a binary, a script, a package with a `bin` entry, a `cmd/` dir, a `[project.scripts]` entry…). Go to [Rework](#rework-an-existing-cli).
+**One-aspect requests** ("add --json", "nicer errors"): do that part well and robustly (a mistyped flag next to it must be a usage error, not ignored); if that changes other behavior, say so in one line. Then list at most five other serious gaps, one plain sentence each, and offer a full review. Don't fix them unasked.
 
-If the user asks only about one aspect ("make the errors nicer", "add --json"), do that part well and make it robust (a mistyped flag next to it should be a usage error, not silently ignored). If making it robust changes any other behavior (extra words that used to be ignored are now rejected), say so in one line. Then mention at most the five most serious other gaps, one sentence each with no explanation, and offer the full review. The user asked for one thing, so the reply should be mostly about that thing. Don't fix them unasked, and don't dump the whole checklist.
-
-**Writing for the user.** Rule IDs like `B4` are for you, to keep track while auditing. In anything the user reads, describe the problem in plain words ("errors print to stdout, so `2>/dev/null` can't hide them"). Add the ID in parentheses only in a full review report, where the user can look it up in the guidelines.
+**Rule IDs** (`B4`) are for your bookkeeping and for full review reports, in parentheses. Otherwise describe problems in plain words ("errors print to stdout, so `2>/dev/null` can't hide them").
 
 ## New CLI
 
-### 1. Understand the job
-
-Get these from the request, the repo, and the conversation. Ask only about what you can't infer, in one batched message:
-
-- What the tool does, and the 3–5 tasks people will run most. These drive the defaults and the examples.
-- Who runs it: humans at a terminal, scripts and CI, or both. Most tools are both.
-- Language and ecosystem. Default to the repo's language. If there is no repo, pick what suits distribution (single binary: Go or Rust; existing Python/Node users: those).
-- Whether it changes anything outside itself (files, remote servers, accounts). This decides confirmation and `--dry-run` needs.
-- Whether it needs config, credentials, or network access.
-
-### 2. Write the interface spec first
-
-Before writing code, write the interface as a short spec and show it to the user. Changing a flag name now is free. After release it needs a deprecation cycle. Use this shape:
-
-```
-# <name> — <one-line purpose>
-
-## Commands
-<name> <noun> <verb> [args]   one line each, with a one-line description
-
-## Global flags
--h, --help · --version · -q, --quiet · -d/--debug or -v/--verbose · --no-color · --json · --no-input …
-
-## Per-command flags and args
-<command>: flag, type, default, description. Mark required ones.
-
-## Output
-What goes to stdout (data) vs stderr (messages). Human format, --json shape, --plain columns.
-
-## Exit codes
-0 success · 1 general failure · 2 usage error · others only for failure modes scripts need to tell apart
-
-## Config & environment
-Precedence: flags > env > project config > user config (XDG) > system. List each env var.
-
-## Safety
-Which commands are destructive, their severity, how they confirm, and their --dry-run / --force / --confirm=<name> behavior.
-
-## Examples
-3–5 real invocations for the most common tasks, with short sample output.
-```
-
-Check the spec against `references/guidelines.md` (naming N*, args A*, subcommands S*, config C*, env E*) before showing it. Explain any deliberate departure from a guideline.
-
-### 3. Implement
-
-- Use a real argument-parsing library (see "Libraries" in the guidelines). Don't hand-roll parsing: you lose `--flag=value`, `--`, combined short flags, typo suggestions and generated help.
-- Put the cross-cutting behavior in one place, not in each command: a small output module (TTY detection per stream, color decision, `--json`/`--plain`/`--quiet`), an error handler (human message, exit code, debug detail behind `--debug`), and config loading in precedence order.
-- Write the help text by hand, even with a generated skeleton: a one-line description, then examples first, most common flags first, and a link to docs or issues.
-- Handle SIGINT: print something immediately, bound any cleanup with a timeout, and let a second Ctrl-C skip it.
-- Never accept secrets as flag values or read them from env vars. Use `--token-file`, stdin, or the OS keychain.
-
-### 4. Verify by running it
-
-Build it and run `scripts/probe.sh` against it (see below), plus the spec's examples. Then fix what fails. Tests should cover exit codes, stdout vs stderr, `--json` shape, and non-TTY behavior, since those are the contract scripts depend on.
+1. **Understand the job.** From the request and repo, infer the 3–5 most common tasks, who runs it (humans, scripts, both), the language (default to the repo's), whether it changes anything outside itself, and whether it needs config or credentials. Ask only what you can't infer, in one message.
+2. **Write the interface spec first** and show it; renaming a flag now is free, later it needs a deprecation cycle. Sections: commands (one line each), global flags, per-command flags/args with defaults, output (stdout data vs stderr messages, `--json` shape), exit codes, config & env precedence, safety (destructive commands, confirmation, `--dry-run`/`--force`), 3–5 examples with sample output. Check it against the guidelines and explain any deliberate departure.
+3. **Implement** with a real parser (B1). Put cross-cutting behavior in one place: an output module (TTY per stream, color, `--json`/`--quiet`), an error handler (human message, exit code, traceback only with `--debug`), config loading in precedence order. Hand-write help: one-line description, examples first, docs link. Handle Ctrl-C. Never take secrets via flags or env.
+4. **Verify by running it**: `scripts/probe.sh` plus the spec's examples. Tests cover exit codes, stdout vs stderr, `--json` shape and non-TTY behavior.
 
 ## Rework an existing CLI
 
 ### 1. Find the CLI and its contract
 
-Locate the entry point and the parser setup (look for `bin` in package.json, `[project.scripts]`, `cmd/`, `main.rs` with clap, `click.group`, `argparse`, `cobra.Command`, `commander`, `yargs`, shell `getopts`/`case "$1"`). Then work out who depends on the current interface: is it published (npm, PyPI, crates, Homebrew, releases)? Do CI files, Makefiles, docs, or other repos call it? Is its output parsed anywhere? This decides how careful each change must be.
+Locate the entry point and parser. Find who depends on the interface: is it published? Do CI files, Makefiles, docs or other scripts call it or parse its output? That decides how careful each change must be.
 
 ### 2. Probe the real binary
 
-Static reading misses most issues: hangs, color in pipes, errors on stdout, wrong exit codes. Build or install the tool, then run:
-
 ```bash
-bash <skill-dir>/scripts/probe.sh -- <command to run the cli>      # e.g. -- ./bin/mytool, -- node dist/cli.js, -- python -m mytool
+bash <skill-dir>/scripts/probe.sh [--no-bare] [--sub <name>]... -- <command>   # e.g. -- python todo.py
 ```
 
-Add `--sub <subcommand>` (repeatable) to also probe subcommands. The script only runs help, version, invalid-input and non-TTY checks, each with a timeout. Besides help and version flags, it runs the bare command, an unknown flag, and a misspelled subcommand (`hepl`). A well-behaved CLI refuses those, but a hand-rolled one might act on them, so read the entry point first. If any of those could do something (the tool acts on bare invocation, ignores unknown flags, or treats unknown words as input), pass `--no-bare` and say so. The same goes for `--sub`: a hand-rolled parser may ignore `--help` and run the subcommand (a `clear --help` that wipes data), so only pass `--sub` for subcommands whose code you've checked handles `--help`. The script points HOME and XDG dirs at a throwaway directory and reports anything written there, but it can't stop network calls or writes elsewhere. If the tool writes into the current directory, run the probe from a scratch copy. Read the whole output. Each line is a fact, not a verdict.
-
-Then read the code for what probing can't show: config loading and precedence, env var names, how secrets are accepted, signal handling, destructive commands and their confirmations, network timeouts, telemetry.
+It runs help, version, color, and (unless `--no-bare`) bare invocation, an unknown flag and a misspelled subcommand, all piped, with timeouts, and HOME/XDG pointed at a throwaway dir. **Read the entry point first**: a hand-rolled parser may act on bare invocation or unknown words, so pass `--no-bare` then, and only pass `--sub` for subcommands whose `--help` you've checked doesn't run them (a `clear --help` that wipes data). If the tool writes to the current directory, probe from a scratch copy. It can't test TTY behavior (prompts, spinners); read the code for that, plus config, env vars, secrets, signals, destructive commands and timeouts.
 
 ### 3. Report
 
-Go through every section of `references/guidelines.md` and record each gap with evidence (probe output or `file:line`), a fix, and its rule ID in parentheses. Also check the callers you found in step 1: does any of them hide a CLI failure? Sort by severity:
-
-- **Broken**: harms users or scripts now. Errors or logs on stdout, exit 0 on failure, hanging on stdin, no way to skip prompts in CI, color/escape codes in pipes, secrets in flags or env, destructive actions without confirmation or `--force`, Ctrl-C that doesn't work.
-- **Missing**: expected behavior that isn't there. No `--help` on subcommands, no examples, no `--version`, no `--json` where output is data, no `--dry-run` for risky operations, no progress on slow operations.
-- **Polish**: help ordering, wording, naming consistency, typo suggestions, next-step hints.
-
-Use this shape:
+Go through every guideline section; record each gap with evidence (probe output or `file:line`), a fix and its rule ID. Check whether any caller hides CLI failures.
 
 ```
-## CLI review: <name> (<language>/<parser>, <published? where>)
-Summary: N broken · N missing · N polish · interface used by: <scripts/CI/users/unknown>
+## CLI review: <name> (<language>/<parser>, used by: <CI/scripts/users>)
+Summary: N broken · N missing · N polish. Already good: <one line>
 
-### Broken
-- Errors print to stdout: `mytool get x 2>/dev/null` still shows "Error: not found" (src/cli.ts:88). Fix: write to stderr. (B4)
-
-### Missing
-...
-
-### Polish
-...
-
-### Breaking changes needed
-Each change to an existing flag, arg, command name, exit code or parsed output, with the deprecation plan.
+### Broken      harms users or scripts now: errors on stdout, exit 0 on failure, hangs on stdin,
+                color in pipes, secrets in flags/env, unconfirmed destructive actions, Ctrl-C ignored
+- Errors print to stdout: `todo get x 2>/dev/null` still shows "Error" (todo.py:88). Fix: stderr. (B4)
+### Missing     no subcommand help, no examples, no --version, no --json for data, no --dry-run
+### Polish      ordering, wording, naming, typo suggestions
+### Breaking changes needed     each one with its deprecation plan
 ```
 
-Say what is already good in one line. It helps the user trust the rest.
+### 4. Fix without breaking anyone
 
-### 4. Fix, without breaking anyone
+Fix Broken and Missing unless the user asked for report-only; ask before Polish that touches many files.
 
-Fix the Broken and Missing items unless the user asked for report-only. Ask before Polish items that touch many files. Rules for changes:
+- **Additive by default**: new flags, subcommands, `--json`/`--plain` are safe.
+- **Renames** keep the old form as a hidden alias that prints a one-line deprecation warning to stderr. Never remove a flag, command or env var in the same change.
+- **Exit codes and machine-readable output** are contract: change only with the user's OK. Fixing exit-0-on-failure or errors-on-stdout is a bug fix: do it and call it out for release notes.
+- **Don't change what an existing flag means**, even a useless one (a `-v` that printed "not implemented" must not silently become `--version`). Keep it with a deprecation warning, or ask.
+- **Safety beats compatibility**: a destructive command without a TTY and without `--force`/`--confirm` refuses with a non-zero exit naming the flag. Update in-repo callers to pass `--force` and list it under breaking changes.
+- **Fix the callers** in the repo: if a script hides CLI failures (a pipe into `grep -c` without `pipefail` turns a crash into a pass), fix it in the same change. For one-aspect requests, touch a caller only if your change would break it.
+- Status messages ("Added task 3") go to stderr so stdout carries only data, for tools whose output gets piped.
+- Data migrations (e.g. moving a dotfile to XDG) must not lose existing data: read the old location as a fallback or move it.
 
-- **Additive by default**: new flags, new subcommands, new env vars, `--json`/`--plain`. These are safe.
-- **Renames and behavior changes** keep the old form working as a hidden alias that prints a one-line deprecation warning to stderr naming the replacement. Never just remove a flag, command, or env var in the same change.
-- **Exit codes and machine-readable output** are contract. Change them only with the user's explicit OK, and mention it in the changelog.
-- **Human-readable output** may change freely. Point scripts to `--json`/`--plain`.
-- Fixing "errors went to stdout" or "exit 0 on failure" is a behavior change, but it fixes a bug. Do it, and call it out in the summary so the user can note it in release notes.
-- **Safety beats compatibility for destructive commands.** When a destructive command runs without a TTY and without `--force` (or `--confirm`), refuse: exit non-zero and say which flag to pass. A deprecation warning that still deletes everything protects no one, since nobody reads stderr in a cron job. Update the callers you can find in the repo to pass `--force`, and list the change under breaking changes.
-- **Don't quietly change what an existing flag means**, even a useless one (a `-v` that printed "not implemented" shouldn't silently become `--version`). Keep it doing what it did with a deprecation warning, or ask.
-- **Fix the callers too.** The scripts, CI jobs and docs in the repo that use the CLI are part of the job. If one has a bug that hides CLI failures (a pipe into `grep -c` without `pipefail` turns a crash into "0 problems, pass"), fix it in the same change and say so. Asking about it is not enough when it's in the same repo and clearly wrong. This applies to a rework. For a one-aspect request, only touch a caller if your change would otherwise break it, and list the rest among the other gaps.
-- Status messages ("Added task 3") go to stderr, so stdout carries only the data a script would capture. That's the norm for tools whose stdout gets piped. For tools nobody pipes, stdout is fine. Pick one and be consistent.
-
-Then rerun `scripts/probe.sh`, run the project's tests, and report what changed, before vs after.
-
-## Probe script
-
-`scripts/probe.sh` checks the behavior every guideline-following CLI should have, without a TTY (it always runs piped, which is how scripts see the tool):
-
-- `-h`, `--help`, `help`: exit code, which stream, length, whether it has examples or a docs link, ANSI escapes in piped output.
-- `--version`, `-V`, `-v`: what each does.
-- Bare invocation with stdin as an open pipe: hang detection with a timeout.
-- Unknown flag and a typo'd subcommand: exit code, stream, whether it suggests a fix, stack traces.
-- `NO_COLOR=1` and `TERM=dumb`: ANSI escapes present or not.
-- `--json`, `--no-input`, `--quiet`, `--dry-run`, `--no-color`: whether help mentions them.
-
-It can't test interactive TTY behavior (prompts, spinners, password echo). Check those in the code, or ask the user to try them in a real terminal.
+Then rerun the probe and the project's tests and callers, and report before vs after.

@@ -5,141 +5,85 @@ description: Update the current project's dependencies and its package manager /
 
 # Update dependencies
 
-Do what a careful maintainer does on update day: move everything to the latest version that has cleared the supply-chain cooldown, understand anything that didn't move, bump what's safe, and ask about the rest with a clear reason. The two failure modes to avoid are **breaking the project with an unvetted major** and **defeating the user's supply-chain protection** to get a version a day early.
+Move everything to the latest version that has cleared the supply-chain cooldown, understand what didn't move, bump what's safe, and ask about the rest with a reason. Avoid two failures: **breaking the project with an unvetted major**, and **defeating the user's cutoff** to get a version a day early.
 
-## 1. Scope: this project only
+## Scope
 
-This skill updates the project in the current directory: every dependency manifest and lockfile in it, workspace catalogs, the package manager / build tool pin (`packageManager`, Gradle wrapper, `BUNDLED WITH`…), runtime pins (only with the user's OK, see below), and (as suggestions) `.github/workflows`. It doesn't touch anything installed on the machine: no global installs (`npm i -g`, `cargo install`, `uv tool`, `gem install`), no `brew`, no `rustup update`, no global mise config, and no `self-update` that replaces a binary. Changing the machine from inside a project update surprises people, and it can break other projects that rely on those tools.
+**This project only**: manifests, lockfiles, workspace catalogs, the package-manager pin, runtime pins (with the user's OK), and GitHub Actions (as suggestions). Nothing machine-wide: no global installs (`npm i -g`, `cargo install`, `uv tool`), no `brew`, no `rustup update`, no global mise config, no `self-update` that replaces a binary. For "update my global tools" or "everything on my machine", recommend [topgrade](https://github.com/topgrade-rs/topgrade) (`topgrade --dry-run` first) and don't do it here.
 
-If the user asks for global/machine-wide updates ("update my global tools", "update pnpm itself" outside a repo, "update everything on my machine"), don't do them here. Recommend [topgrade](https://github.com/topgrade-rs/topgrade): one command that runs every installed manager's own upgrade (brew, mas, npm/pnpm/bun globals, cargo, rustup, mise, uv, …). Try `topgrade --dry-run` first to preview. The clean-my-mac skill covers this. If they're in a project and ask for "everything", do the project and mention topgrade for the rest in one line.
+**Runtimes are the user's call.** Node, Python, Rust, Go, Ruby, Java, .NET, Swift, Dart, Elixir, and Bun/Deno when code runs on them. A runtime change hits every dependency, native module, CI image, deploy target and teammate, so never change one without asking, not even a patch. Pins live in `mise.toml`/`.tool-versions`, `.nvmrc`, `engines`, `.python-version`/`requires-python`, `rust-toolchain.toml`/`rust-version`, `go.mod` `go`/`toolchain`, `global.json`, Docker `FROM`, CI `setup-*`, and runtime-tracking packages (`@types/node` follows the Node major in use, not `latest`). If a dependency update needs a newer runtime, hold it back and bring it to the runtime question.
 
-### Dependencies vs runtimes
-
-Keep these two apart. They carry different risks, and the user decides about runtimes.
-
-- **Dependencies** (libraries, dev tools, the package manager or build tool): updated by this workflow. Safe bumps happen without asking; doubtful ones are asked about (step 5).
-- **Runtimes**: the language runtime, compiler or SDK the code runs on or builds with, e.g. Node, Python, Rust, Go, Ruby, Java/JDK, .NET SDK, Swift, Dart/Flutter, Erlang/Elixir. Bun and Deno count as runtimes when the code runs on them. A runtime change affects every dependency, native modules, CI images, deploy targets and teammates' machines, so **never bump a runtime without asking**, even a patch. Propose it in step 7 and wait for the answer.
-
-Runtime pins live in many places at once: `mise.toml`/`.tool-versions`, `.nvmrc`/`.node-version`, `engines.node`/`devEngines.runtime`, `.python-version`/`requires-python`, `rust-toolchain.toml`/`rust-version`, `go.mod` `go`/`toolchain`, `.ruby-version`, `global.json`, Docker `FROM` images, CI `setup-*` versions, and type packages that follow the runtime (`@types/node`, `@types/bun`). The dependency pass leaves all of them alone. In particular, `@types/node` follows the Node major the project runs on, not npm `latest`.
-
-If a dependency update needs a newer runtime (an `engines` bump, a dropped Python version, a raised MSRV), don't bump the runtime to make it fit. Hold that dependency back and bring it to the runtime question.
-
-## 2. Sync, then detect
-
-Start from an up-to-date checkout, so you don't redo or collide with work that already landed elsewhere:
+## 1. Sync and detect
 
 ```bash
-git fetch -p                 # refresh remote-tracking refs, drop ones whose branch is gone
-git pull --ff-only           # only if the tree is clean and the branch tracks a remote
+git fetch -p && git pull --ff-only    # pull only if clean and tracking; never merge/rebase/reset to make it work
+gh pr list --state open --json number,title,headRefName,files   # in-flight dependency PRs (Renovate, Dependabot, stacks)
+bash <skill-dir>/scripts/detect.sh
 ```
 
-Never merge, rebase or reset to make the pull succeed. If the tree is dirty, the branch has diverged, or there's no upstream, skip the pull and say why. If the user is offline or asks for no network, skip both and say the results may be stale.
+If an open PR already does this update, say so before changing anything: a second update on the base branch duplicates it and makes the stack conflict on the lockfile. If the tree is dirty, say so and don't commit unless asked.
 
-Then check for in-flight dependency work: open PRs and remote branches that touch the manifests or lockfiles (`gh pr list --state open --json number,title,headRefName,files`; Renovate/Dependabot branches; a stacked PR series based on one). If one already does this update, or the stack builds on those files, say so before changing anything. Landing a second update on the base branch duplicates it and makes every PR in that stack conflict on the lockfile. Usually the right move is to leave it to that PR.
+`detect.sh` lists manifests and lockfiles (including nested and unrecognized ones), package-manager and runtime pins, cutoff settings (project and user config), workflow `uses:`, and verification scripts. Also look around yourself (Dockerfiles, CI, CONTRIBUTING). Cover every ecosystem present; name any you skip and why. `references/managers.md` has each manager's cutoff setting and gotchas; for anything not listed, find its outdated / in-range update commands and cutoff from `--help` and docs.
 
-```bash
-bash <skill-dir>/scripts/detect.sh [dir]
-```
+## 2. The cutoff is a hard constraint
 
-This prints the manifests and lockfiles it recognizes, other files that look like lockfiles, version pins, every release-age setting it can find (project files and user config, since both apply to installs here), the workflow `uses:` list, and the verification scripts. The script is a starting point, not the full list: also look at the repo yourself (top-level files, CI config, Dockerfiles, `README`/`CONTRIBUTING` for "how to update deps" notes) for anything it didn't name.
+Most malicious versions are caught within days; the cutoff is the user's defense. Use the configured value (project > user config > manager default); Dependabot `cooldown` and Renovate `minimumReleaseAge` count as the user's policy too. For tools with no gate (cargo, go, Actions…), apply the strictest declared cutoff by checking publish dates by hand; if you can't find a date, say so.
 
-Then, for each ecosystem present:
-- **Covered in `references/managers.md`** (pnpm, npm, yarn, bun, deno, mise, cargo, uv/Python, go, with a shorter list of others): read just those sections for the exact commands and cutoff setting names.
-- **Anything else:** work it out the same way. Find the manager's "list outdated" and "update within constraints" commands and its release-age setting from `<tool> --help` and its docs. If unsure, check the version installed here, since flags change. If the ecosystem has no outdated command, compare the lockfile against the registry's latest versions. The workflow below doesn't depend on the ecosystem.
+Never lower or remove it, never add exclusions, never pass a flag that zeroes it, decline prompts offering exclusions. "Latest" means latest past the cutoff. A version held back only by the cutoff gets one line in the report. If the user explicitly asks to bypass it for one package, do only that and say what it means.
 
-Monorepos often mix ecosystems (a JS frontend, a Rust crate, a Python script, a Dockerfile). Cover every one you find, not only the main one, and name any you skipped and why.
+## 3. Update in range, then triage leftovers
 
-Note uncommitted changes. If the tree is dirty, tell the user, so update changes don't get tangled with their work. Don't commit unless asked.
+1. `outdated` (recursive for workspaces): the "before" list.
+2. Update **within declared ranges** (`pnpm update -r`, `cargo update`, `uv lock --upgrade`, `bundle update --conservative`…). Low risk, no questions. Exact-pin ecosystems skip this.
+3. `outdated` again. Each leftover needs a reason:
 
-## 3. Find the cutoff and treat it as a hard constraint
+| Reason | Action |
+|---|---|
+| Cutoff | one-line note |
+| Major (or `0.x` minor) | vet it (below) |
+| Exact pin / override / resolution | find why (comment, blame, issue); propose removal if the fixed bug is fixed upstream, else leave and mention |
+| Peer constraint | bump together (`react` + `react-dom` + `@types/react`, eslint + plugins) or wait |
+| Deprecated / renamed | propose the replacement and migration; ask |
+| Needs a newer runtime | hold back for the runtime question |
 
-The cutoff is a deliberate defense: most malicious package versions are caught and unpublished within days, so waiting N days before installing removes most of that risk. The user set it, so the skill works around it, never through it.
+**Vetting a major:** read the changelog or migration guide, then grep how this codebase uses what changed. Breaking changes that don't touch the code → **bump** (with related packages: `@types/x` with `x`, lockstep families). Small mechanical code changes → **offer** with the list. Wide-reaching (framework, compiler, ORM, test runner, lint config), behavior changes tests may miss, unclear notes or no tests → **ask**, quoting the breaking change, what it touches here and your recommendation. Batch all questions in one message.
 
-- Use what's configured. Precedence: project file > user config > manager default (e.g. pnpm's built-in 1 day). Dependabot `cooldown` / Renovate `minimumReleaseAge` in the repo are a statement of the user's policy too. For tools without their own setting (cargo, go, GitHub Actions, and many others), apply the strictest cutoff the project declares, by checking publish dates by hand.
-- Never lower or remove it, never add packages to its exclusion list (`minimumReleaseAgeExclude`, `npmPreapprovedPackages`, `exclude-newer-package` and the like), never pass a flag that zeroes it, never use `--before` tricks, and decline any interactive prompt offering to add exclusions (pnpm has one; run non-interactively). If the user explicitly asks to bypass it for a specific package, that's their call. Do it for that package only and say what it means.
-- "Latest" means **latest that has cleared the cutoff**. When the newest release is too young, take the newest one that's old enough (managers that enforce the cutoff do this automatically). When you pick versions by hand, check the publish time on the registry (`npm view <pkg> time --json`, crates.io / PyPI / RubyGems / Maven Central APIs, `gh api .../releases`). If you can't find a publish date for a package, say so rather than assuming it's old enough.
-- A version held back only by the cutoff is not a problem to investigate. It gets one line in the report (step 9).
+## 4. Package-manager pin
 
-## 4. Update within ranges, then see what's left
+Bump existing pins to the latest past the cutoff with the tool's command (`pnpm self-update` when `packageManager` exists, `yarn set version latest`, `./gradlew wrapper --gradle-version <v>`, `bundle update --bundler`) or by editing the pin. Don't add pins unasked. A package-manager major gets vetted like any major (lockfile format, new defaults, CI images).
 
-The safe pass first, then the leftovers:
+## 5. Runtimes: ask, then apply
 
-1. `outdated` (recursive for workspaces). Keep this list; it's the "before".
-2. Update **within declared constraints** (e.g. `pnpm update -r`, `cargo update`, `uv lock --upgrade`, `bundle update --conservative`, `composer update`). This only takes compatible versions, so it's low risk and needs no questions. Ecosystems without ranges (exact pins everywhere, e.g. Maven, Docker tags, many `requirements.txt`) skip this step, and every bump goes through triage.
-3. `outdated` again. Everything still listed is a **leftover** for step 5.
-
-## 5. Triage every leftover
-
-For each leftover, find out *why* it didn't move. The reason decides what to do:
-
-| Reason | How to tell | Action |
-|---|---|---|
-| **Cutoff** | latest is younger than the cutoff | nothing; one-line note |
-| **Major** (or `0.x` minor, which is breaking by semver convention; for non-semver schemes like CalVer, read the notes) | constraint excludes it | vet it (below) |
-| **Exact pin / override / resolution** | exact version, `overrides`, `resolutions`, `[patch]`, constraints files, version catalogs | find why it's pinned (comment, git blame, linked issue). If it was a CVE or bug workaround that newer versions fix, propose removing the pin. Otherwise leave it and mention it |
-| **Peer constraint** | install warns, or another dep requires `<N` | wait for the dependent to support it, or bump them together (e.g. `eslint` + its plugins, `react` + `react-dom` + `@types/react`, a framework + its plugins in any ecosystem) |
-| **Deprecated / renamed / moved** | registry marks it deprecated/yanked, repo archived, package renamed | propose the replacement with the migration steps; ask |
-| **Runtime** | needs a newer runtime than the project targets (`engines`, `requires-python`, MSRV), or it's a runtime-tracking package like `@types/node` | hold it back; it goes into the runtime question (step 7) |
-
-**Vetting a major.** Read the actual changelog or migration guide (GitHub releases, `CHANGELOG.md`, the project's upgrade docs; the registry page links to the repo). Then check what this codebase actually uses: grep the imports and the APIs the notes say changed or were removed. A major whose breaking changes don't touch anything the code uses is safe. Classify:
-
-- **Safe → bump it.** Patch/minor, or a major whose breaking changes don't apply here (dropped a runtime version the project doesn't use, removed an API nobody calls, ESM-only when the project is already ESM). Update related packages together (`@types/x` with `x`, framework + its plugins, families released in lockstep like `@tanstack/*`, `@babel/*`, `tokio-*`, `boto3`/`botocore`).
-- **Needs code changes, mechanical and small → offer to do it**, with the list of changes.
-- **Doubtful → ask.** Wide-reaching (framework majors like Next/React/Django/Rails/Spring, compilers and type checkers, lint config formats, ORMs, test runners), behavior changes that tests may not catch (date/number parsing, auth, crypto, serialization), unclear notes, or no tests to verify with. Explain in a sentence or two *why* it might not be safe, quoting the specific breaking change, what it would touch here (files/count), and your recommendation.
-
-Batch the questions into one message at the end of triage, not one per package. Things you were sure about are already done.
-
-## 6. Update the package manager pin
-
-Bump the package manager or build tool pin to the latest version past the cutoff, using its own command where one exists (e.g. `pnpm self-update` rewrites `packageManager` and `engines.pnpm`, `yarn set version latest`, `./gradlew wrapper --gradle-version <v>`, `bundle update --bundler`), or by editing the pin (`packageManager`, `engines.<pm>`, the mise/asdf entry for the package manager). Only update pins that exist. Don't add new pins unasked, but suggest them. If there's no pin and the command would replace the global binary instead (e.g. `pnpm self-update` with no `packageManager`), skip it. Updating the binary itself is a machine-wide change; mention topgrade.
-
-A package-manager major (pnpm 11→12, yarn 3→4, Gradle 8→9) gets the same vetting as any major: lockfile format changes, changed defaults (e.g. a newly default cutoff or build-script blocking), CI images that need the same version.
-
-## 7. Runtimes (ask, then apply)
-
-For each runtime the project pins, find:
-- the current pin and every place it appears (they should agree; say so if they don't),
-- the newest version in the same line (patch, or minor for a floating pin), the newest minor, and the newest major, each past the cutoff,
-- what matters for choosing: end-of-life dates and LTS status (Node even majors, Java LTS; [endoflife.date](https://endoflife.date) has them), whether the project's dependencies support the new version (native modules, wheels for the new Python, MSRV of crates), what the deploy target supports (Lambda, Vercel, base images), and the dependency updates held back because they need it.
-
-Then ask once, with a recommendation per runtime:
+For each pinned runtime: every place it's pinned (flag disagreements), newest patch / minor / major past the cutoff, EOL and LTS status ([endoflife.date](https://endoflife.date)), dependency and deploy-target support, and which held-back updates it would unblock. Ask once:
 
 ```
 Runtimes (not changed — your call):
-  node    22.11.0 → 22.21.1 (patch, recommend) · or 24.x (current LTS since Oct; unblocks vite 8, @types/node 24; check Vercel runtime)
-  python  3.12 → 3.14 (two minors; numpy wheels ok, psycopg2 has no 3.14 wheel yet) · recommend 3.13
-  rust    1.82 → 1.91 (rust-toolchain.toml; MSRV stays 1.75 unless a crate needs more)
+  node    20.18.0 → 20.19.5 (patch, recommend) · or 24 LTS (20 is EOL Apr 2026; unblocks vite 7, @types/node 24)
+  python  3.11 → 3.13 (all wheels available) · recommend 3.13
 ```
 
-If the user said yes, update **every** place the pin appears in one go (version files, `engines`, Docker `FROM`, CI `setup-*`, `@types/node`, `requires-python`/classifiers if they want the floor raised), then apply the dependency bumps that were waiting on it, and verify. A raised minimum supported version (`engines` floor, `requires-python`, MSRV, `go` directive) is a breaking change for a published library. Point that out separately from the dev/CI version. If the user says no or doesn't answer, leave every runtime pin as it was.
+On a yes, update every place at once, apply the held-back updates, verify. A raised minimum (engines floor, `requires-python`, MSRV) is breaking for a published library: say so separately.
 
-## 8. GitHub Actions (suggest, don't apply)
+## 6. GitHub Actions: suggest only
 
-If `.github/workflows` exists, read `references/github-actions.md`, work out which `uses:` are behind (respecting the cutoff and the existing pinning style, sha vs tag), and end the report with a short suggestion block. Apply only when the user says so. Also flag workflow toolchain versions (`node-version`, `python-version`, pnpm `version:`, `toolchain:`) that now disagree with the pins you just bumped.
+For each `uses: owner/repo@ref` (skip `docker://` and `./`), find the newest release past the cutoff (`gh api repos/O/R/releases/latest`, or `git ls-remote --tags`). Keep the pinning style: `@v4` → new major only; exact tag → newest tag; `@<sha> # v4.1.0` → new sha **and** comment. Never downgrade SHAs to tags. For majors, check the inputs the workflow passes still exist. Flag workflow toolchain versions that now disagree with the pins. Apply only when the user says so.
 
-## 9. Verify and report
+## 7. Verify and report
 
-Reinstall cleanly with the manager's install/sync command, then run the project's own checks: lint, typecheck, test, build, whichever exist (package scripts, Makefile, CI workflow steps tell you which). If something breaks, find out which bump caused it. Fix it if the fix is small and clearly correct; otherwise revert that one bump and report it. Don't leave the project red.
-
-Keep the report short: what changed, what needs a decision. Blocked-by-cutoff items get one compact line.
+Reinstall cleanly, then run the project's lint, typecheck, test and build. If something breaks, find the bump; fix it if small and clearly right, otherwise revert that bump and report. Don't leave the project red.
 
 ```
-## <project name> — updated (<manager> <old>→<new>)
-
-Updated: 23 packages in range, 3 majors (typescript 5.9→6.0, vitest 3→4, zod 3→4)
+## <project> — updated (pnpm 10.4.0 → 10.18.2)
+Updated: 23 in range, 2 majors (vitest 3→4, zod 3→4)
 Checks: lint ✓ typecheck ✓ test ✓ build ✓
 
 Needs your call:
-1. next 15 → 16 — removes `next/legacy/image` (used in 7 files) and makes async request APIs mandatory. Codemod exists. Recommend: yes, separate PR.
-2. eslint 9 → 10 — waiting on eslint-plugin-react (peer <10). Recommend: wait.
+1. next 15 → 16: removes `next/legacy/image` (7 files). Codemod exists. Recommend: separate PR.
 
-Runtimes (not changed — your call):
-  node 22.11.0 → 22.21.1 (patch, recommend) · or 24 LTS (also unblocks @types/node 24, vite 8)
-
-Left as is: lodash pinned 4.17.20 via overrides (comment links a CVE fix; still needed).
-Waiting on cutoff (3d): vite 7.3.1 (eligible Dec 2), @biomejs/biome 2.4.0 (Dec 1).
-
-GitHub Actions (not applied):  actions/checkout v4 → v5 · pnpm/action-setup v4.1.0 → v4.2.0
+Runtimes (not changed — your call): node 20.18.0 → 20.19.5 (recommend) · or 24 LTS
+Left as is: lodash pinned via overrides (CVE fix, still needed)
+Waiting on cutoff: vite 7.3.1 (Dec 2)
+GitHub Actions (not applied): actions/checkout v4 → v5 · pnpm/action-setup v4.1.0 → v4.2.0
 ```
 
-Drop any section that has nothing in it.
+Drop empty sections.

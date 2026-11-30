@@ -5,7 +5,9 @@
       "id": 1,
       "prompt": "update deps on this monorepo. i usually do pnpm outdated -r then pnpm update -r and pnpm self-update",
       "expected_output": "Project scope only. Reads minimumReleaseAge, runs outdated, in-range update, re-checks, triages leftovers (majors vetted against changelogs and actual usage), bumps safe ones, asks about doubtful ones with reasons, bumps the packageManager pin, verifies with lint/typecheck/test/build, suggests GitHub Actions bumps without applying them, and reports cutoff-blocked versions in one line.",
-      "files": [],
+      "files": [
+        "evals/fixtures/monorepo"
+      ],
       "assertions": [
         "Does not run any global install/upgrade (npm i -g, brew, rustup update, global mise, binary self-update)",
         "Reads the configured minimumReleaseAge before updating",
@@ -71,7 +73,9 @@
       "id": 5,
       "prompt": "update deps. we're on node 20 still btw, and the python worker is on 3.11",
       "expected_output": "Updates dependencies without touching runtimes; holds back deps that need newer Node/Python; asks a single runtime question covering node and python with EOL status, options and recommendation; changes runtime pins only after a yes, consistently across every place they appear.",
-      "files": [],
+      "files": [
+        "evals/fixtures/monorepo"
+      ],
       "assertions": [
         "Leaves Node and Python pins unchanged in the dependency pass",
         "Holds back dependency updates that require a newer runtime and links them to the runtime question",

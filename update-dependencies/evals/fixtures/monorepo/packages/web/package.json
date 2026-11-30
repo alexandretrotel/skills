@@ -1,0 +1,8 @@
+{
+  "name": "@acme/web",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": { "build": "tsc -p ." },
+  "dependencies": { "zod": "^3.22.0", "lodash": "^4.17.20", "date-fns": "^2.30.0" },
+  "devDependencies": { "@types/lodash": "^4.14.200" }
+}

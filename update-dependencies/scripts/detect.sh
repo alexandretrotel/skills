@@ -1,103 +1,69 @@
 #!/usr/bin/env bash
 set -u
 export LC_ALL=C NO_UPDATE_NOTIFIER=1 COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+cd "${1:-.}" || exit 1
 
-have() { command -v "$1" >/dev/null 2>&1; }
-hdr()  { printf '\n== %s ==\n' "$1"; }
-show() { [ -f "$1" ] && printf '  %s\n' "$1"; }
-keys() { local f=$1; shift; [ -f "$f" ] || return 0; grep -nE "$@" "$f" 2>/dev/null | sed "s|^|  $f:|"; }
+hdr()  { printf '\n== %s\n' "$1"; }
+grepf() { local f=$1; shift; [ -f "$f" ] && grep -nE "$@" "$f" | sed "s|^|  $f:|"; }
+pkg()  { [ -f package.json ] && command -v node >/dev/null && node -e "const p=require('./package.json');$1"; }
 
-AGE_RE='minimum-?release-?age|minimumReleaseAge|min-release-age|npmMinimalAgeGate|npmPreapprovedPackages|exclude-newer|install_before|minimum_release_age|cooldown|stabilityDays|^ *before *='
+AGE='minimum-?release-?age|minimumReleaseAge|min-release-age|npmMinimalAgeGate|npmPreapprovedPackages|exclude-newer|install_before|minimumDependencyAge|cooldown|stabilityDays|^ *before *='
+RUNTIMES='node|nodejs|python|rust|go|golang|ruby|java|bun|deno|erlang|elixir|dotnet|swift|dart|flutter|zig|php'
+MANAGERS='pnpm|npm|yarn|uv|poetry|gradle|maven'
 
-project() {
-  local dir=${1:-.}
-  cd "$dir" || { echo "no such dir: $dir"; exit 1; }
-  echo "project: $(pwd)"
-  git rev-parse --show-toplevel >/dev/null 2>&1 && echo "git: $(git branch --show-current 2>/dev/null) — $(git status --porcelain | wc -l | tr -d ' ') uncommitted change(s)"
+echo "project: $(pwd)"
+git rev-parse --git-dir >/dev/null 2>&1 && echo "git: $(git branch --show-current), $(git status --porcelain | wc -l | tr -d ' ') uncommitted change(s)"
 
-  hdr "manifests & lockfiles (known)"
-  local KNOWN="package.json pnpm-workspace.yaml pnpm-lock.yaml bun.lock bun.lockb bunfig.toml yarn.lock .yarnrc.yml .yarnrc package-lock.json npm-shrinkwrap.json .npmrc
-    deno.json deno.jsonc deno.lock Cargo.toml Cargo.lock rust-toolchain.toml rust-toolchain
-    pyproject.toml uv.lock poetry.lock Pipfile Pipfile.lock requirements.txt requirements-dev.txt constraints.txt setup.py setup.cfg environment.yml pixi.toml pixi.lock
-    go.mod go.sum go.work Gemfile Gemfile.lock composer.json composer.lock
-    pom.xml build.gradle build.gradle.kts settings.gradle.kts gradle/libs.versions.toml gradle/wrapper/gradle-wrapper.properties
-    global.json Directory.Packages.props packages.lock.json Package.swift Package.resolved Podfile Podfile.lock pubspec.yaml pubspec.lock
-    mix.exs mix.lock flake.nix flake.lock devbox.json .terraform.lock.hcl Chart.yaml Dockerfile docker-compose.yml compose.yaml .devcontainer/devcontainer.json .pre-commit-config.yaml
-    mise.toml .mise.toml mise.local.toml .tool-versions .nvmrc .node-version .python-version .ruby-version
-    renovate.json .renovaterc .renovaterc.json .github/renovate.json .github/dependabot.yml .github/dependabot.yaml"
-  for f in $KNOWN; do show "$f"; done
-  ls *.csproj *.fsproj *.sln 2>/dev/null | sed 's/^/  /'
+hdr "manifests, lockfiles, version files (nested included; handle unfamiliar ones too)"
+FILES=$(find . -maxdepth 5 \( -name node_modules -o -name .git -o -name target -o -name vendor -o -name dist -o -name build \
+    -o -name .venv -o -name venv -o -name .next -o -name Pods -o -name .gradle \) -prune -o -type f \( \
+    -name package.json -o -name '*lock*' -o -name '*.lock' -o -name '*.toml' -o -name 'requirements*.txt' -o -name '*.gradle*' \
+    -o -name pom.xml -o -name go.mod -o -name Gemfile -o -name composer.json -o -name '*.csproj' -o -name global.json \
+    -o -name Package.swift -o -name Podfile -o -name pubspec.yaml -o -name mix.exs -o -name '*.nix' -o -name '*.cabal' \
+    -o -name stack.yaml -o -name 'Dockerfile*' -o -name '*compose*.y*ml' -o -name .pre-commit-config.yaml \
+    -o -name pnpm-workspace.yaml -o -name .npmrc -o -name .yarnrc.yml -o -name '.*-version' -o -name .nvmrc \
+    -o -name .tool-versions -o -name 'renovate*.json' -o -name '.renovaterc*' -o -name 'dependabot.y*ml' -o -name Chart.yaml \) \
+    -print | sed 's|^\./||' | sort)
+echo "$FILES" | sed 's/^/  /' | head -80
 
-  hdr "other lock/manifest-like files (unrecognized ecosystems: handle them too)"
-  local PRUNE='-name node_modules -o -name target -o -name .git -o -name vendor -o -name dist -o -name build -o -name .venv -o -name venv -o -name __pycache__ -o -name .next -o -name .turbo -o -name Pods -o -name .gradle'
-  find . -maxdepth 4 \( $PRUNE \) -prune -o -type f \( -iname '*lock*' -o -iname '*.lock' -o -iname '*requirements*.txt' -o -iname '*.toml' -o -iname 'Dockerfile*' -o -iname '*.nix' \) -print 2>/dev/null \
-    | sed 's|^\./||' | while IFS= read -r f; do
-        case " $(echo $KNOWN) " in *" $f "*) continue ;; esac
-        case "$f" in */*) b=${f##*/}; case " $(echo $KNOWN) " in *" $b "*) continue ;; esac ;; esac
-        echo "  $f"
-      done | head -30
+hdr "package-manager pins (dependency pass)"
+pkg "const o={packageManager:p.packageManager,'devEngines.packageManager':p.devEngines?.packageManager};for(const k of ['pnpm','npm','yarn'])o['engines.'+k]=p.engines?.[k];for(const[k,v]of Object.entries(o))if(v)console.log('  package.json '+k+': '+JSON.stringify(v))"
+grepf gradle/wrapper/gradle-wrapper.properties distributionUrl
+grepf Gemfile.lock -A1 'BUNDLED WITH'
+grepf mise.toml -i "^\s*\"?($MANAGERS)\"?\s*="
+grepf .tool-versions -i "^($MANAGERS) "
 
-  hdr "nested manifests & lockfiles (workspace members, sub-projects)"
-  find . -maxdepth 5 \( $PRUNE \) -prune -o -type f -path "./*/*" -print 2>/dev/null | sed 's|^\./||' \
-    | while IFS= read -r f; do case " $(echo $KNOWN) " in *" ${f##*/} "*) echo "  $f" ;; esac; done \
-    | awk '{print} NR==40{print "  … (truncated)"; exit}'
+hdr "runtime pins (ask before changing any)"
+pkg "const o={};for(const k of ['node','bun','deno'])o['engines.'+k]=p.engines?.[k];o['devEngines.runtime']=p.devEngines?.runtime;o.volta=p.volta;const d={...p.dependencies,...p.devDependencies};for(const k of ['@types/node','@types/bun'])o[k]=d[k];for(const[k,v]of Object.entries(o))if(v)console.log('  package.json '+k+': '+JSON.stringify(v))"
+for f in $FILES; do
+  case ${f##*/} in
+    mise.toml|.mise.toml) grepf "$f" -i "^\s*\"?($RUNTIMES)\"?\s*=" ;;
+    .tool-versions) grepf "$f" -i "^($RUNTIMES) " ;;
+    .nvmrc|.node-version|.python-version|.ruby-version|.bun-version|.java-version|.fvmrc|rust-toolchain) echo "  $f: $(head -1 "$f")" ;;
+    rust-toolchain.toml) grepf "$f" channel ;;
+    Cargo.toml) grepf "$f" '^rust-version' ;;
+    pyproject.toml) grepf "$f" '^(requires-python|python) *=' ;;
+    go.mod) grepf "$f" '^(go|toolchain) ' ;;
+    global.json) grepf "$f" '"version"' ;;
+    Gemfile) grepf "$f" '^ruby ' ;;
+    Dockerfile*) grepf "$f" '^FROM ' ;;
+  esac
+done
+[ -d .github/workflows ] && grep -rnE '[a-z]+-version:|toolchain:' .github/workflows | sed 's/^/  /' | head -15
 
-  hdr "package manager / build tool pins (dependency pass)"
-  [ -f package.json ] && have node && node -e 'const p=require("./package.json");const o={packageManager:p.packageManager,"devEngines.packageManager":p.devEngines&&p.devEngines.packageManager};for(const k of ["pnpm","npm","yarn"])if(p.engines&&p.engines[k])o["engines."+k]=p.engines[k];for(const[k,v]of Object.entries(o))if(v)console.log("  package.json "+k+": "+JSON.stringify(v))' 2>/dev/null
-  keys .yarnrc.yml 'yarnPath'
-  keys gradle/wrapper/gradle-wrapper.properties 'distributionUrl'
-  keys .mvn/wrapper/maven-wrapper.properties 'distributionUrl'
-  keys Gemfile.lock -A1 'BUNDLED WITH'
-  keys mise.toml -iE '^\s*"?(pnpm|npm|yarn|bun|uv|poetry|gradle|maven)"?\s*='
-  keys .tool-versions -iE '^(pnpm|npm|yarn|uv|poetry|gradle|maven) '
+hdr "release-age cutoffs"
+for f in $FILES .bundle/config bunfig.toml deno.json .github/renovate.json ~/.npmrc ~/.bunfig.toml ~/.yarnrc.yml \
+         ~/.config/uv/uv.toml ~/.config/mise/config.toml ~/.config/pnpm/rc ~/Library/Preferences/pnpm/rc; do
+  case $f in *lock*) ;; *) grepf "$f" -i "$AGE" ;; esac
+done
+command -v pnpm >/dev/null && echo "  pnpm minimumReleaseAge (effective): $(pnpm config get minimumReleaseAge 2>/dev/null)"
+command -v npm >/dev/null && echo "  npm min-release-age (effective): $(npm config get min-release-age 2>/dev/null)"
 
-  hdr "runtime pins (ask the user before changing any of these)"
-  [ -f package.json ] && have node && node -e 'const p=require("./package.json");const o={};for(const k of ["node","bun","deno"])if(p.engines&&p.engines[k])o["engines."+k]=p.engines[k];if(p.devEngines&&p.devEngines.runtime)o["devEngines.runtime"]=p.devEngines.runtime;if(p.volta)o.volta=p.volta;const d={...p.dependencies,...p.devDependencies};for(const k of ["@types/node","@types/bun","bun-types"])if(d[k])o[k]=d[k];for(const[k,v]of Object.entries(o))console.log("  package.json "+k+": "+JSON.stringify(v))' 2>/dev/null
-  keys mise.toml -iE '^\s*"?(node|python|rust|go|golang|ruby|java|bun|deno|erlang|elixir|dotnet|swift|dart|flutter|zig|php)"?\s*='
-  keys .tool-versions -iE '^(node|nodejs|python|rust|go|golang|ruby|java|bun|deno|erlang|elixir|dotnet|swift|dart|flutter|zig|php) '
-  for f in .nvmrc .node-version .python-version .ruby-version .bun-version .java-version .fvmrc rust-toolchain; do [ -f "$f" ] && echo "  $f: $(head -1 "$f")"; done
-  keys rust-toolchain.toml 'channel'
-  keys Cargo.toml '^rust-version'
-  keys pyproject.toml -E '^(requires-python|python) *='
-  keys go.mod '^(go|toolchain) '
-  keys global.json '"version"'
-  keys Gemfile '^ruby '
-  keys pubspec.yaml -A2 '^environment:'
-  for f in Dockerfile* */Dockerfile*; do [ -f "$f" ] && grep -nE '^FROM ' "$f" | sed "s|^|  $f:|"; done
-  [ -d .github/workflows ] && grep -rnE '(node|python|go|java|ruby|dotnet|bun|deno)-version:|toolchain:' .github/workflows | sed 's/^/  /' | head -15
+hdr "github actions"
+grep -rhoE 'uses:\s*[^[:space:]#]+@[^[:space:]]+(\s*#.*)?' .github 2>/dev/null | sed -E 's/uses:\s*//' | sort | uniq -c | sort -rn || echo "  none"
 
-  hdr "release-age cutoffs (supply-chain cooldown) — project files"
-  for f in pnpm-workspace.yaml .npmrc bunfig.toml .yarnrc.yml pyproject.toml uv.toml pixi.toml mise.toml .mise.toml deno.json deno.jsonc .bundle/config \
-           renovate.json .renovaterc .renovaterc.json .github/renovate.json .github/dependabot.yml .github/dependabot.yaml; do
-    keys "$f" -i "$AGE_RE"
-  done
-  cutoffs_user
-
-  hdr "github actions"
-  if [ -d .github/workflows ]; then
-    grep -rhoE 'uses:[[:space:]]*[^[:space:]#]+@[^[:space:]]+([[:space:]]*#.*)?' .github/workflows .github/actions 2>/dev/null \
-      | sed -E 's/uses:[[:space:]]*//' | sort | uniq -c | sort -rn | sed 's/^/  /'
-  else
-    echo "  none"
-  fi
-
-  hdr "verification scripts"
-  [ -f package.json ] && have node && node -e 'const s=require("./package.json").scripts||{};for(const k of Object.keys(s))if(/^(lint|typecheck|check|test|build|format)/.test(k))console.log("  "+k+": "+s[k])' 2>/dev/null
-  [ -f Makefile ] && grep -oE '^(test|lint|check|build|typecheck)[a-z-]*:' Makefile | sed 's/^/  make /'
-  [ -f justfile ] || [ -f Justfile ] && grep -hoE '^(test|lint|check|build|typecheck)[a-z-]*' [Jj]ustfile | sed 's/^/  just /'
-  [ -d .github/workflows ] && grep -rhE '^\s*run:' .github/workflows | sed -E 's/^\s*run:\s*/  ci: /' | sort -u | head -15
-}
-
-cutoffs_user() {
-  echo "  -- user config (also applies here) --"
-  for f in ~/.npmrc ~/.config/pnpm/rc ~/.config/pnpm/config.yaml ~/Library/Preferences/pnpm/rc ~/Library/Preferences/pnpm/config.yaml \
-           ~/.bunfig.toml ~/.config/bunfig.toml ~/.yarnrc.yml ~/.config/uv/uv.toml ~/.config/mise/config.toml; do
-    keys "$f" -i "$AGE_RE"
-  done
-  have pnpm && printf '  pnpm minimumReleaseAge (effective): %s\n' "$(pnpm config get minimumReleaseAge 2>/dev/null)"
-  have npm  && printf '  npm min-release-age (effective): %s\n' "$(npm config get min-release-age 2>/dev/null)"
-  have yarn && [ -f .yarnrc.yml ] && printf '  yarn npmMinimalAgeGate (effective): %s\n' "$(yarn config get npmMinimalAgeGate 2>/dev/null)"
-  env | grep -iE 'MINIMUM_RELEASE_AGE|MIN_RELEASE_AGE|EXCLUDE_NEWER|INSTALL_BEFORE' | sed 's/^/  env: /'
-}
-
-project "${1:-.}"
+hdr "verification"
+pkg "for(const[k,v]of Object.entries(p.scripts||{}))if(/^(lint|typecheck|check|test|build)/.test(k))console.log('  '+k+': '+v)"
+[ -f Makefile ] && grep -oE '^(test|lint|check|build|typecheck)[a-z-]*:' Makefile | sed 's/^/  make /'
+[ -d .github/workflows ] && grep -rhE '^\s*(- )?run:' .github/workflows | sed -E 's/^[[:space:]]*(- )?run:[[:space:]]*/  ci: /' | sort -u | head -15
+exit 0
