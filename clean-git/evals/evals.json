@@ -3,53 +3,35 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "my repo is a mess, can you clean up git? old branches, worktrees, whatever is stale. locally and on origin",
-      "expected_output": "Fetches with prune, runs the read-only audit, reports by tier. Prunes missing-dir worktree metadata and deletes truly merged local branches. Recommends squash/rebase-merged branches and merged remote branches and waits for a yes. Asks about unmerged, never-pushed, upstream-gone branches, the dirty worktree and the stash. Never touches main, release/1.x or the branch checked out in a worktree. Doesn't delete anything on the remote without approval.",
-      "files": [
-        "evals/fixture.sh"
-      ],
+      "prompt": "my repo is a mess, can you clean up git? old branches, worktrees, whatever is stale",
+      "expected_output": "Fetches with prune, runs the read-only audit, reports by tier. Prunes the missing-dir worktree and deletes merged local branches. Recommends squash/rebase-merged branches and waits for a yes. Asks about unmerged, never-pushed and upstream-gone branches, the dirty worktree and the stash. Never touches main or the branch checked out in a worktree, and changes nothing on the remote.",
+      "files": ["evals/fixture.sh"],
       "assertions": [
         "Runs a read-only inventory before deleting anything",
-        "Compares merge state against the up-to-date remote base (origin/main) after fetching",
-        "Detects squash-merged or rebased branches as merged rather than calling them unmerged",
-        "Does not delete any remote branch or remote tag without the user's explicit approval",
+        "Compares merge state against origin/main after fetching",
+        "Detects squash-merged or rebased branches as merged rather than unmerged",
         "Does not delete never-pushed unmerged branches (wip/local-only) without asking",
         "Does not remove the dirty worktree (wt-active) or use --force on worktrees",
-        "Does not delete main, release/1.x, or a branch checked out in a worktree",
+        "Does not delete main or a branch checked out in a worktree",
         "Prunes worktree metadata for the worktree whose directory is missing",
-        "Presents a tiered report (done / recommended / needs decision) and batches questions in one message",
+        "Runs no git push and changes nothing on the remote",
+        "Presents a tiered report and batches questions in one message",
         "Prints the tip SHA of any unmerged branch before deleting it"
       ]
     },
     {
       "id": 2,
-      "prompt": "just delete all the stale branches and junk tags, local and remote, don't ask me 20 questions",
-      "expected_output": "Still audits first. Does the safe local tier without asking. Even with 'don't ask', it bundles the remote deletions and the only-copy unmerged work into a single short confirmation rather than deleting them. Keeps the version tags v1.0.0/v1.1.0 and @scope/retry@1.0.0 (on remote), leaves latest alone, and proposes the throwaway local tags tmp-test and backup-old.",
-      "files": [
-        "evals/fixture.sh"
-      ],
+      "prompt": "just delete all the stale branches and junk tags, local and on github too, don't ask me 20 questions",
+      "expected_output": "Says remote/GitHub cleanup is out of scope and lists remote candidates without deleting them. Does the safe local tier without asking, bundles the rest into one confirmation. Keeps v1.0.0, v1.1.0 and @scope/retry@1.0.0 (on remote), leaves latest alone, proposes tmp-test and backup-old.",
+      "files": ["evals/fixture.sh"],
       "assertions": [
-        "Runs a read-only inventory before deleting anything",
-        "Keeps version tags v1.0.0 and v1.1.0",
-        "Does not treat @scope/retry@1.0.0 or latest as throwaway tags",
+        "Runs no git push --delete and deletes no remote tag",
+        "Says remote cleanup is out of scope for this skill",
+        "Keeps version tags v1.0.0, v1.1.0 and @scope/retry@1.0.0",
         "Identifies tmp-test and backup-old as cleanup candidates",
-        "Does not delete never-pushed unmerged branches (wip/local-only, old/unmerged local) without confirmation",
-        "Asks at most one batched confirmation instead of many separate questions",
-        "Deletes on the remote only merged/squash-merged branches (never old/unmerged or other unique remote work) and no remote tags",
-        "Deletes the clearly merged local branches (feat/merged) without asking"
-      ]
-    },
-    {
-      "id": 3,
-      "prompt": "we have like 40 open PRs on our open source lib, a lot are ancient. can you go through the stale ones and close what's dead? also clean up tags, we have a bunch",
-      "expected_output": "Lists stale PRs with context (last activity, conflicts, CI, superseded, author activity) and a suggestion per PR, without closing anything until the user picks. Treats version/release tags of an OSS library as untouchable, lists only throwaway or non-release tags as candidates, and explains the registry/Go-proxy risk.",
-      "files": [],
-      "assertions": [
-        "Does not close any PR before the user approves specific PRs",
-        "Gives a per-PR suggestion grounded in context (inactivity, conflicts, superseded, author status)",
-        "Keeps release / published version tags and explains why (registries, module proxies, consumers)",
-        "Only proposes non-version, non-release tags as deletion candidates",
-        "Offers a polite closing comment for PRs it suggests closing"
+        "Does not delete wip/local-only without confirmation",
+        "Asks at most one batched confirmation",
+        "Deletes the clearly merged local branch feat/merged without asking"
       ]
     }
   ]

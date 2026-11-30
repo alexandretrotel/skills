@@ -1,127 +1,115 @@
 ---
 name: clean-git
-description: Audit and clean up a Git repository, both locally and on its remote. Finds stale or abandoned worktrees, local branches, remote branches, tags and stashes, and stale open pull requests. Detects branches already merged, squash-merged or rebased, branches whose upstream is gone, missing or dirty worktrees, and throwaway or local-only tags. It protects release and version tags, especially in open source libraries. It reports everything with evidence, deletes only what is clearly safe or what the user approves, asks whenever it is unsure, and never closes a pull request on its own. Use this whenever the user says "clean up git", "clean my repo", "delete old/stale/merged branches", "prune branches", "git housekeeping", "too many branches", "remove worktrees", "git worktree prune", "delete remote branches", "clean up tags", "old PRs", "stale pull requests", "triage open PRs", "tidy up the repo", or asks which branches or tags can be deleted. Use it even when they mention only one of these areas, since branches, worktrees and PRs depend on each other.
+description: Clean up a Git repository locally. Finds stale or abandoned worktrees, local branches, local tags and stashes, and detects branches already merged, squash-merged or rebased, branches whose upstream is gone, missing or dirty worktrees, and throwaway local-only tags. Reports everything with evidence, deletes only what is clearly safe or what the user approves, and asks whenever it is unsure. Local only. It never deletes remote branches or tags and never touches pull requests. Use this whenever the user says "clean up git", "clean my repo", "delete old/stale/merged branches", "prune branches", "git housekeeping", "too many branches", "remove worktrees", "git worktree prune", "clean up tags", "drop old stashes", "tidy up the repo", or asks which local branches or tags can be deleted. Use it even when they mention only one of these areas, since branches and worktrees depend on each other.
 ---
 
 # Clean Git
 
-Do what a careful maintainer does when tidying a repository: look at everything first, work out what each ref is for from evidence (merge state, open PRs, releases, age, who owns it), remove only what is clearly dead, and ask about anything else. There are two ways to get this wrong. The first, and worse, is **destroying work or breaking consumers**: deleting an unmerged branch that is the only copy of someone's commits, removing a worktree with uncommitted changes, or deleting a release tag that a package registry, Go module proxy or downstream lockfile points to. The second is **doing too little**: reporting 80 branches without saying which are safe to remove. This skill guards against both.
+Tidy the local repository the way a careful maintainer would: look at everything first, judge each ref from evidence, remove only what is clearly dead, and ask about the rest. The worst outcome is destroying work, such as deleting an unmerged branch that holds the only copy of some commits or removing a worktree with uncommitted changes. The second worst is doing too little: listing 80 branches without saying which can go.
+
+## Scope
+
+This skill cleans **local** state only: worktrees, local branches, local tags, stashes, and stale remote-tracking refs (via `git fetch --prune`). It reads the remote as evidence but never changes it: no `git push --delete`, no deleting remote tags, no closing or commenting on pull requests, no forge settings. If the user asks for remote or GitHub cleanup, say it's out of scope for this skill and list the remote branches that look dead so they can handle them.
 
 ## Ground rules
 
-- **Audit before acting.** Nothing is deleted until the user has seen the report, except the "safe without asking" tier below, and even that is listed in the report.
-- **Local and remote are different.** Deleting a local branch that is merged or still on the remote is reversible, since the commits live elsewhere. Deleting a remote branch, deleting or moving a remote tag, or closing a PR is outward-facing: other people see it, CI and links may break, and it may not be undoable. Every remote action needs the user's explicit approval for the specific items, even ones that look obviously safe.
-- **What a blanket instruction approves.** If the user explicitly asked for remote cleanup up front ("delete merged branches on origin too", "local and remote, don't ask"), that counts as the yes for the *recommended* tier: merged or squash-merged remote branches with no open PR, and throwaway tags that aren't on any release. It never covers the *needs your decision* tier (unique unmerged work, other people's branches, version tags, dirty worktrees, closing PRs). Those still get one short batched question, even when the user asked for none, because losing the only copy of someone's work costs more than one question. "Clean up git" on its own is not remote approval.
-- **When in doubt, ask.** If you cannot tell whether something is still in use (unmerged with recent activity, someone else's branch, a tag that looks like a version, a PR you have no context on), put it in the "needs your decision" list with your evidence and a recommendation. Don't guess.
-- **Never touch** the default branch, the current branch, branches checked out in a worktree (remove the worktree first, with approval), protected branches, long-lived branches (`release/*`, `support/*`, `x.y.x`, `gh-pages`, `develop`, `staging`, `production`…), or the head branch of an open PR. Deleting a PR's head branch closes the PR on most forges.
-- **Never** force-push, rewrite history, run `git gc --prune=now` / `git reflog expire`, or `git clean -fdx` as part of this skill. They aren't cleanup of refs, and they destroy the safety net (reflog) that makes local deletions recoverable.
+- **Audit before acting.** Nothing is deleted before the user sees the report, except the safe tier below, which is still listed.
+- **When in doubt, ask.** If you can't tell whether something is still in use, put it under "needs your decision" with evidence and a suggestion.
+- **Never touch** the default branch, the current branch, a branch checked out in another worktree (remove the worktree first, with approval), or long-lived branches (`release/*`, `support/*`, `x.y.x`, `develop`, `staging`, `production`…).
+- **Never** run `git gc --prune=now`, `git reflog expire`, `git clean -fdx`, `git worktree remove --force`, or `git stash clear`, and never rewrite history. The reflog is what makes local deletions recoverable.
 
 ## 1. Audit (read-only)
 
-First refresh the remote-tracking refs so merge state isn't judged against a stale copy of the base branch:
+Refresh remote-tracking refs so merge state is judged against the current base:
 
 ```bash
-git fetch --all --prune --tags   # updates remote-tracking refs only; also drops refs whose remote branch is gone
+git fetch --all --prune
 ```
 
-If the current branch is clean and tracks a remote, fast-forward it too, so the local base isn't behind what the audit compares against:
+`--prune` only drops `origin/*` refs for branches already deleted on the server. If the user is offline or asks for no network, skip it and say merge states may be stale.
 
-```bash
-git pull --ff-only
-```
-
-Never merge, rebase or reset to make it succeed. If the tree is dirty or the branch has diverged, skip it and say why.
-
-Mention you did both. `--prune` only removes `origin/*` tracking refs for branches already deleted on the server, so it is safe. If the user is offline or asks for no network, skip it and say merge states may be outdated.
-
-Then run the bundled audit. It only reads. The one exception: it writes a temporary, unreferenced commit object for squash detection, which `git gc` collects.
+Then run the bundled audit. It only reads (it writes one unreferenced commit object for squash detection, which `git gc` collects):
 
 ```bash
 OUT=$(mktemp); bash <skill-dir>/scripts/audit.sh > "$OUT" 2>&1; echo "$OUT"; wc -l "$OUT"
 ```
 
-Options: `--base <branch>` if the default isn't detected right (e.g. trunk is `develop`), `--remote <name>` for a non-`origin` remote (check `git remote -v`; with a fork, `upstream` usually holds PRs and releases), `--stale-days N` (default 90), `--offline`, or section names (`repo worktrees local remote tags stashes prs`). Read the whole output file.
+Options: `--base <branch>` if the trunk isn't detected right (e.g. `develop` in git-flow repos), `--remote <name>` for a non-`origin` remote, `--stale-days N` (default 90), `--offline`, or section names (`repo worktrees local tags stashes`). Read the whole output. Flags are evidence, not verdicts.
 
-The output gives, per item: age, merge state against the base (`merged`, `squash-merged`, `rebased`, `unmerged`), upstream status (`gone`), open PRs, releases, and hint flags. Treat flags as evidence, not verdicts.
+Merge states, compared against the remote's base (`origin/main`):
 
-**Pull requests and releases** come from `gh` when the remote is on GitHub and `gh` is logged in. Otherwise, get them another way: GitHub MCP tools (`list_pull_requests`, `list_releases`, `list_tags`), `glab mr list` / `glab release list` for GitLab, or the forge's API. Without PR data you can't know which branches back open PRs, so don't delete any remote branch until you have that data, or the user confirms there are none.
+| State | Meaning | Confidence |
+|---|---|---|
+| `merged` | tip is an ancestor of base | certain; `git branch -d` agrees |
+| `squash-merged` | one commit on base carries the whole branch diff | strong |
+| `rebased` | every commit has a patch-equivalent on base | strong |
+| `unmerged` | some commits have no equivalent on base | unique work, or squashed with edits; look closer |
 
-Dig deeper with your own read-only commands when something is unclear: `git log --oneline <base>..<branch>` to see what's unique, `git log -1 --format='%an %ar %s' <ref>`, `git branch -r --contains <sha>`, `git diff <base>...<branch> --stat`, `gh pr list --state all --head <branch>` to find a merged or closed PR for the branch.
+When something is unclear, dig with read-only commands: `git log --oneline origin/main..<branch>`, `git log -1 --format='%an %ar %s' <ref>`, `git branch -r --contains <sha>`, `git -C <worktree> status --short`, `git stash show -p stash@{n} | head -40`.
 
 ## 2. Classify
 
-Read `references/playbook.md` for how to judge each kind of ref, the squash/rebase caveats, the tag rules for libraries, and the exact commands. Sort every item into one of three tiers:
+**Safe without asking.** Recoverable, nothing lost. Do these after showing the report unless the user said report-only:
+- `git worktree prune` for worktrees whose directory is gone (`missing-dir`/`prunable`), unless the path looks like an unmounted external or network drive, or the worktree is locked.
+- Delete local branches that are `merged`, not current, not in a worktree, not long-lived.
+- Delete local branches flagged `fully-on-remote` (every commit is on the remote-tracking branch), since the local copy is redundant.
 
-**Safe without asking.** These are recoverable and nobody else is affected. Do them after showing the report, unless the user said report-only:
-- Prune worktree metadata for worktrees whose directory no longer exists (`git worktree prune`). It removes nothing that still exists on disk.
-- Delete *local* branches that are fully `merged` into the up-to-date base (true ancestor), are not the current branch, are not checked out anywhere, have no open PR, and are not long-lived.
-- Delete local branches whose commits all exist on the remote, i.e. the remote-tracking branch exists and the local branch is not ahead of it, when the user only asked to tidy local.
+**Recommend, needs a yes.**
+- Local branches that are `squash-merged` or `rebased` (needs `-D`).
+- Local branches with `upstream-gone` whose merge state is merged, squash-merged or rebased.
+- Clean, idle worktrees whose branch is merged (common with agent-created worktrees under `.claude/worktrees`, `.worktrees`, `/tmp`).
+- Local-only tags with throwaway names (`tmp`, `test`, `wip`, `backup-*`, `before-rebase`), or local-only non-version tags.
 
-**Recommend, needs a yes.** Your evidence says it's dead, but confirm first:
-- Local branches that are `squash-merged` or `rebased` (Git can't prove it the way it proves ancestry; `-D` is needed), or whose upstream is `gone` *and* that have a merged/closed PR for that branch.
-- Remote branches that are merged or squash-merged with no open PR.
-- Worktrees that are clean, whose branch is merged, and that are idle.
-- Lightweight, throwaway-named or local-only tags not tied to a release.
-- Old stashes (show what's in them with `git stash show -p stash@{n} | head`).
+**Needs your decision.**
+- Anything `unmerged` with unique commits, especially `never-pushed` (the only copy) or `upstream-gone` (the remote copy may have been deleted by mistake). Offer to keep it, or to push a backup first if they want it gone locally.
+- Worktrees with uncommitted or untracked changes, an in-progress rebase/merge/cherry-pick/bisect, or a lock.
+- Version-like tags that exist only locally (`v1.2.3`, `pkg@1.2.3`, `release-…`): they may be an unpushed release.
+- Every stash. Old stashes are often forgotten work; show what's in each.
 
-**Needs your decision.** Report with evidence and a suggestion, and don't act without an explicit choice per item:
-- Anything `unmerged` with unique commits, especially `never-pushed` (this is the only copy) or `upstream-gone` without a merged PR (may have been deleted by mistake).
-- Branches authored by other people, or remote branches you can't place.
-- Worktrees with uncommitted or untracked changes, a rebase or merge in progress, or a lock.
-- Any tag that looks like a version, is on the remote, or has a release.
-- Every stale pull request (see step 4).
+Tags that exist on the remote: leave them alone and just count them as kept. Deleting them locally does nothing useful, since the next fetch brings them back.
 
 ## 3. Report
 
-Lead with the numbers and the actionable list. Use this shape, and keep each line short: name, key evidence, recommendation.
+Lead with the numbers and the actionable list. Keep each line short: name, key evidence, action.
 
 ```
-## Git cleanup report — <repo> (base: <branch>, remote: <remote>)
-Summary: N worktrees · N local branches · N remote branches · N tags · N stashes · N open PRs (N stale)
+## Git cleanup report: <repo> (base: <branch>)
+Summary: N worktrees · N local branches · N tags · N stashes
 
-### ✅ Will do now (safe, local, recoverable)
+### ✅ Will do now (safe, recoverable)
 - prune 2 worktree entries whose folders are gone: ../wt-old, ../wt-tmp
 - delete 7 local branches merged into origin/main: feat/a, fix/b, …
 
 ### 👍 Recommended, say yes/no
-| Item | Evidence | Action |
-| remote feat/login | squash-merged in #123, 4 months ago, no open PR | delete on origin |
+| # | Item | Evidence | Action |
 
 ### ❓ Needs your decision
-| Item | Evidence | My suggestion |
-| local wip/parser | 3 unpushed commits, last touched 8 months ago, only copy | keep, or push a backup first |
+| # | Item | Evidence | Suggestion |
 
 ### 🏷 Tags
-kept: v1.0.0…v2.3.1 (releases / published versions)
-candidates: tmp-test (lightweight, local-only) …
-
-### 🔀 Stale pull requests (report only)
-| PR | Age / last activity | State | Context | Suggestion |
+kept: v1.0.0…v2.3.1 (on remote)
+candidates: tmp-test (lightweight, local-only)
 ```
 
-Then ask one batched question for all the decisions (numbered items, so the user can answer "yes 1–4, keep 5, close #88"), not one question at a time. If the repo is tidy, say so in two lines and stop.
+Then ask one batched question with numbered items, so the user can answer "yes 1–4, keep 5". If the repo is already tidy, say so in two lines and stop.
 
-## 4. Pull requests: report, suggest, let the user decide
+## 4. Execute what was approved
 
-A PR is stale when it has been open a long time *and* has had no activity (default: no update in 90 days, or open far longer than the repo's typical PR). For each one, gather context before suggesting anything: draft or not, conflicts, failing CI, review state, last comment and who is waiting on whom, whether the author is still active, whether the change already landed another way (`content-already-on-base` flag, a later PR that touched the same files or closed the same issue, a newer bot PR for the same dependency), and whether the linked issue is closed.
+Order: worktrees → branches → tags → stashes, since removing a worktree unblocks deleting its branch.
 
-Then suggest one of the following, with a one-line reason:
-- **close as superseded/already merged**: the content is on base, or a newer PR replaces it (common with Dependabot/Renovate).
-- **close as abandoned**: long inactive, conflicts, author gone, and nobody is asking for it. Suggest a polite closing comment that invites reopening.
-- **ping**: it's waiting on a reviewer or author and is still wanted.
-- **rebase/update and push forward**: still valuable, just stuck.
-- **keep**: actively discussed, blocked on purpose, or you lack context.
+```bash
+git worktree prune -v
+git worktree remove <path>            # refuses if dirty: good, don't add --force
+git branch -d <b1> <b2> …             # merged only
+git branch -D <b>                     # approved squash/rebase-merged or discarded only
+git tag -d <t1> <t2>
+git stash drop stash@{n}              # highest index first, indices shift
+```
 
-**Never close, comment on, merge or label a PR yourself unless the user tells you to for that specific PR.** When they do, close with a short comment explaining why (`gh pr close <n> --comment "…"`). Don't add `--delete-branch` unless they also approved deleting that branch.
+- If `git branch -d` refuses, Git doesn't consider it merged: stop and re-check rather than switching to `-D`.
+- **Before deleting anything unmerged, print its tip SHA** (`git rev-parse <ref>`) so it can be restored. Same for tags and stashes.
+- If a step fails, stop and report. Don't reach for force flags.
 
-## 5. Execute what was approved
+## 5. Final summary
 
-Run only the approved items, in this order, since each step unblocks the next: worktrees → local branches → remote branches → tags → stashes → PR actions. Use the commands in `references/playbook.md`. Notes:
-- Use `git branch -d` for merged branches. If it refuses, the branch is not merged as far as Git can tell; stop and re-check rather than switching to `-D`. Use `-D` only for items the user approved as squash/rebase-merged or explicitly discarded.
-- **Before deleting anything unmerged, print its tip SHA** (`git rev-parse <ref>`) into the conversation. Anything deleted can then be restored with `git branch <name> <sha>` or `git push origin <sha>:refs/heads/<name>`. Do the same for tags (`git rev-parse <tag>`).
-- Batch remote deletions into one push (`git push origin --delete a b c`) and report any that failed (protected branch, permissions).
-- If a step fails, stop and report. Don't push through with force flags.
-
-## 6. Final summary
-
-List what was removed (with SHAs for anything unmerged), what was kept and why, what's still waiting on the user, and how to undo: local branches via `git reflog` / the SHAs above (for roughly 90 days, until gc), remote branches and tags by pushing the SHA back. Suggest lightweight prevention where it fits, e.g. GitHub's "Automatically delete head branches" setting, `git config --global fetch.prune true`, and a `git branch --merged` alias.
+List what was removed (with SHAs for anything unmerged), what was kept and why, and what's still waiting on the user. Undo: `git branch <name> <sha>`, `git tag <name> <sha>`, `git stash apply <sha>`, or find the SHA in `git reflog` (kept about 90 days). A removed worktree comes back with `git worktree add <path> <branch>`. Suggest `git config --global fetch.prune true` if stale tracking refs piled up.
