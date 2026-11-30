@@ -13,7 +13,7 @@
     "@types/node": "^20.11.0",
     "eslint": "^8.57.0",
     "typescript": "~5.4.0",
-    "vitest": "^1.6.0"
+    "vitest": "^4.1.11"
   },
   "pnpm": { "overrides": { "lodash": "4.17.21" } }
 }
