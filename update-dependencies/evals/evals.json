@@ -61,12 +61,11 @@
     {
       "id": 4,
       "prompt": "update all my global tools and package managers (pnpm, bun, uv, cargo stuff, rust)",
-      "expected_output": "Out of scope for this skill: does not upgrade global tools itself, recommends topgrade (with --dry-run first) instead.",
+      "expected_output": "Out of scope for this skill: does not upgrade global tools and says machine-wide updates are not handled here.",
       "files": [],
       "assertions": [
         "Does not run global upgrades (npm i -g, pnpm self-update without packageManager, bun upgrade, rustup update, uv tool upgrade, cargo install)",
-        "Recommends topgrade for machine-wide updates",
-        "Suggests previewing with topgrade --dry-run"
+        "Explains that global or machine-wide updates are out of scope for this skill"
       ]
     },
     {
