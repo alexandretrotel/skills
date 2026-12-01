@@ -1,4 +1,4 @@
-# Package manager notes
+# Package managers
 
 Only what is easy to get wrong. Flags change between releases: if one fails, check `<tool> <cmd> --help` for the installed version rather than guessing.
 
