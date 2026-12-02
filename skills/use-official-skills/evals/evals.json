@@ -5,7 +5,9 @@
       "id": 1,
       "prompt": "in this next.js app add a parallel route for /dashboard with a streaming loading state",
       "expected_output": "Lists the tools the task touches (Next.js, React), looks for official skills (session, shipped in node_modules, then vercel-labs/agent-skills), loads Vercel's React/Next guidance one-shot, and suggests project scope since Next is a dependency used daily. Does not install anything without asking.",
-      "files": [],
+      "files": [
+        "evals/fixtures/next-app"
+      ],
       "assertions": [
         "Names an official Vercel source (vercel-labs/agent-skills or a skill shipped in the next package) as the guidance used",
         "Does not install a skill or plugin without asking",
@@ -16,7 +18,9 @@
       "id": 2,
       "prompt": "write a quick script with uv to dedupe rows in data.csv by the email column",
       "expected_output": "Treats this as a one-off: checks for an official Astral skill or plugin, reads it one-shot if found, and does not propose a project or user install.",
-      "files": [],
+      "files": [
+        "evals/fixtures/csv-task"
+      ],
       "assertions": [
         "Looks for official Astral guidance (astral-sh) rather than a third-party source",
         "Recommends one-shot use or no install, not a project or user install"
@@ -26,7 +30,9 @@
       "id": 3,
       "prompt": "audit my project's CLAUDE.md and skills, what could be outsourced to official skills?",
       "expected_output": "Collects project guidance (CLAUDE.md, AGENTS.md, .claude/skills, rules files), classifies each part as duplicate, copy, override, own or stale, proposes official replacements with install lines and scope, keeps overrides with reasons, and applies nothing without approval.",
-      "files": [],
+      "files": [
+        "evals/fixtures/vite-app"
+      ],
       "assertions": [
         "Classifies guidance into duplicate, copy, override, own or stale (or equivalent)",
         "Each proposed replacement names an official source owned by the tool's maintainer",
