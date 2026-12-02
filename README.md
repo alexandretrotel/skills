@@ -56,15 +56,15 @@ Get the goal and the facts right before spending effort.
 
 | Skill | What it does |
 |---|---|
-| [pick-skill](skills/pick-skill/) | Router over these skills: describe your situation and it recommends one skill or one short workflow, says why, and names the next one. Only runs when you type `/pick-skill`. |
+| [pick-skill](skills/pick-skill/) | Router over these skills: describe your situation and it recommends one skill or one short workflow, says why, and names the next one. It reads the skills and workflows next to it, so it stays current as skills are added. Agents can also call it on their own when it's unclear which skill fits. |
 
 ## Workflows
 
-A few skills in the order to run them, for a bigger job. Each page has when to use it, the steps with prompts to paste, and what you get from each step.
+A few skills in the order to run them, for a bigger job. Each page has when to use it, the steps with prompts to paste, and what you get from each step. Prompts use the short form (`/evidence`); with the plugin, type `/alexandretrotel:evidence`.
 
 | Workflow | Skills | For |
 |---|---|---|
-| [New tool from scratch](workflows/new-tool.md) | first-principles → evidence → design-cli | Taking a CLI or small tool from idea to shipped |
-| [Project upkeep](workflows/project-upkeep.md) | clean-git → update-dependencies | Keeping a repo healthy between features |
-| [Big decision](workflows/big-decision.md) | first-principles → evidence | Architecture, tooling, pricing or hiring choices that are costly to reverse |
-| [Machine upkeep](workflows/machine-upkeep.md) | clean-my-mac | A full disk, a slow Mac, or monthly hygiene |
+| [New tool from scratch](skills/pick-skill/workflows/new-tool.md) | first-principles → evidence → design-cli | Taking a CLI or small tool from idea to shipped |
+| [Project upkeep](skills/pick-skill/workflows/project-upkeep.md) | clean-git → update-dependencies | Keeping a repo healthy between features |
+| [Big decision](skills/pick-skill/workflows/big-decision.md) | first-principles → evidence | Architecture, tooling, pricing or hiring choices that are costly to reverse |
+| [Machine upkeep](skills/pick-skill/workflows/machine-upkeep.md) | clean-my-mac | A full disk, a slow Mac, or monthly hygiene |

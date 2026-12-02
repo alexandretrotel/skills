@@ -1,58 +1,29 @@
 ---
 name: pick-skill
-description: Ask which skill or workflow fits your situation. A router over the skills in alexandretrotel/skills.
-disable-model-invocation: true
+description: Router over the skills of the alexandretrotel collection and their workflows. Picks the one skill or short sequence that fits the situation, says why, and names the next step. Use it when the user asks which skill or workflow to use, and before starting a task that one or several of these skills might cover when it isn't obvious which one fits. Skip it when the right skill is already clear.
 ---
 
 # Pick skill
 
-Recommend **one** skill, or one short sequence, for the user's situation. Say why in one sentence and name the skill they'd reach for next. Don't recite the whole map.
+Recommend **one** skill, or one short sequence, for the situation. Say why in one sentence and name the skill to reach for next. Don't recite the whole map.
 
-Before stating what a skill does or recommending it, read its SKILL.md (in this session's skills, `~/.claude/skills/<name>/`, or the repo). The summaries below are for orientation only and can be stale. If a skill isn't installed, give the install command: `npx skills add alexandretrotel/skills --skill <name> -g`.
+When an agent calls this skill on its own (not the user), don't stop to report the choice: say in one line which skill you're using and why, then load it and carry on with the task.
 
-If the situation is ambiguous between two branches below, ask one question that settles it instead of recommending both.
+## 1. Find the skills
 
-## The skills, by stage
+The skills of this collection are the folders next to this one (`../*/SKILL.md` from this skill's directory). List them and read each `description`; that is the source of truth, so don't rely on memory of what the collection contains. If this skill was installed alone and has no siblings, use the skills this session lists, or the repo: https://github.com/alexandretrotel/skills/tree/main/skills.
 
-**Think before acting.** Get the goal and the facts right before spending effort.
-- **`/first-principles`**: when the problem, plan or cost is treated as fixed and might not be. Goal, assumptions sorted into law / constraint / convention, theoretical best, rebuilt options, cheapest test.
-- **`/evidence`**: when a detail could be wrong and matters: an API or flag in the installed version, a config key, a rate, a price, a date. Checks installed files first, then official docs read cheaply, then primary sources. Other skills lean on it; reach for it directly when the *facts* are what's missing.
+Before recommending a skill, read its whole SKILL.md: the description says when to use it, the body says what it will actually do and what it won't.
 
-**Build.**
-- **`/design-cli`**: a new command-line tool, or reworking an existing one's flags, help, output, errors and exit codes against clig.dev.
+Name skills the way this session exposes them: `/alexandretrotel:<name>` when they come from the plugin, `/<name>` when installed on their own. If a skill you'd recommend isn't installed, give the install command instead: `/plugin install alexandretrotel --marketplace alexandretrotel/skills` in Claude Code, or `npx skills add alexandretrotel/skills --skill <name> -g` elsewhere.
 
-**Maintain a project.**
-- **`/clean-git`**: stale branches, worktrees, tags and stashes in the local repo. Local only.
-- **`/update-dependencies`**: bump dependencies and toolchain pins in the current project, respecting release-age cutoffs, vetting majors, asking before runtimes.
+## 2. Single skill or workflow
 
-**Maintain the machine.**
-- **`/clean-my-mac`**: disk full, Mac slow, battery drain, fans, too many background processes.
+A workflow is a short sequence of skills for a bigger job. They live in `workflows/` next to this file; list them and read the one whose "When to use it" matches. Prefer a workflow when the job spans several stages (decide, check facts, build, verify); prefer a single skill when it fits one.
 
-## Workflows
+When two skills or workflows fit equally, ask one question that separates them instead of recommending both.
 
-A workflow is a short sequence of the skills above for a bigger job.
-
-**New tool from scratch**: you're about to build a CLI, script or small tool.
-1. `/first-principles` if it's unclear the tool should exist, or in this shape. Skip when the need is obvious.
-2. `/evidence` on the libraries you'll build on: installed versions, current APIs, the argument parser's real options.
-3. `/design-cli` to write the interface spec, then build it.
-4. Run the project's tests and the tool itself on real input.
-
-**Project upkeep**: a codebase you'll keep working in.
-1. `/clean-git` so the branch list reflects reality. Skip if the repo is already tidy.
-2. `/update-dependencies`. It uses `/evidence`-style checks on changelogs to vet majors.
-3. Run lint, typecheck, tests and build; commit.
-
-**Big decision**: architecture, tooling, pricing, hiring, any choice everyone treats as obvious.
-1. `/first-principles` for the goal, the assumptions and the options.
-2. `/evidence` on the two or three facts the recommendation rests on (costs, limits, versions, rules).
-3. Revisit the recommendation if a checked fact moved.
-
-**Machine upkeep**: the computer, not a project.
-1. `/clean-my-mac`.
-2. Global tools are out of scope for `/update-dependencies`; follow `/clean-my-mac`'s advice for those.
-
-## How to answer
+## 3. Answer
 
 ```
 Use /<skill>: <one sentence on why it fits this situation>.
