@@ -30,6 +30,7 @@ In Claude Code, plugin skills are namespaced (`/alexandretrotel:find-evidence`) 
 | Skill | What it does |
 |---|---|
 | [design-cli](skills/design-cli/) | Designs or reworks a CLI following [clig.dev](https://clig.dev/): spec first, probes the real binary, fixes gaps without breaking existing scripts. |
+| [design-components](skills/design-components/) | Builds or reworks UI components following [components.build](https://www.components.build/): API first, composable parts, accessible by default, fixes gaps without breaking call sites. |
 | [evaluate-skills](skills/evaluate-skills/) | Tests a skill, or a change to it, with `claude plugin eval`: fixes broken cases, runs with and without the plugin, and says whether a difference beats the noise. |
 
 ## Write and communicate
@@ -55,13 +56,4 @@ In Claude Code, plugin skills are namespaced (`/alexandretrotel:find-evidence`) 
 
 | Skill | What it does |
 |---|---|
-| [pick-skill](skills/pick-skill/) | Recommends one skill or workflow for your situation and names the next step. Discovers skills itself, so it stays current. |
-
-## Workflows
-
-Skills in the order to run them for a bigger job. Each page has prompts to paste; with the plugin, prefix them (`/alexandretrotel:find-evidence`).
-
-| Workflow | Skills | For |
-|---|---|---|
-| [Project maintenance](skills/pick-skill/workflows/project-maintenance.md) | clean-git → update-dependencies → verify and commit → use-official-skills (audit) | Keeping a repo healthy between features |
-| [Big decision](skills/pick-skill/workflows/big-decision.md) | think-first-principles → find-evidence | Choices that are costly to reverse |
+| [pick-skill](skills/pick-skill/) | Recommends one skill for your situation and names the next step. Discovers skills itself, so it stays current. |

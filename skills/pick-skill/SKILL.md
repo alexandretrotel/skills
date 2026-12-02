@@ -1,6 +1,6 @@
 ---
 name: pick-skill
-description: Router over the skills of the alexandretrotel collection and their workflows. Picks the one skill or short sequence that fits the situation, says why, and names the next step. Use it when the user asks which skill or workflow to use, and before starting a task that one or several of these skills might cover when it isn't obvious which one fits. Skip it when the right skill is already clear.
+description: Router over the skills of the alexandretrotel collection. Picks the one skill or short sequence that fits the situation, says why, and names the next step. Use it when the user asks which skill to use, and before starting a task that one or several of these skills might cover when it isn't obvious which one fits. Skip it when the right skill is already clear.
 ---
 
 # Pick skill
@@ -17,11 +17,9 @@ Before recommending a skill, read its whole SKILL.md: the description says when 
 
 Name skills as this session exposes them: `/alexandretrotel:<name>` from the plugin, `/<name>` when installed on their own. If a skill you'd recommend isn't installed, give the install command instead: `/plugin install alexandretrotel --marketplace alexandretrotel/skills` in Claude Code, or `npx skills add alexandretrotel/skills --skill <name> -g` elsewhere.
 
-## 2. Single skill or workflow
+## 2. Choose
 
-A workflow is a short sequence of skills for a bigger job. They live in `workflows/` next to this file; list them and read the one whose "When to use it" matches. Prefer a workflow when the job spans several stages (decide then check facts, or clean, update and verify); a single skill when one fits.
-
-When two skills or workflows fit equally, ask one question that separates them instead of recommending both.
+When two skills fit equally, ask one question that separates them instead of recommending both.
 
 ## 3. Answer
 
@@ -29,5 +27,3 @@ When two skills or workflows fit equally, ask one question that separates them i
 Use /<skill>: <one sentence on why it fits this situation>.
 Then: /<next skill> <when to run it>.
 ```
-
-For a workflow, list its steps with the user's own subject filled into each prompt, for example `/find-evidence check current pricing and limits for the two hosting options you recommended`.
