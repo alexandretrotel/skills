@@ -38,6 +38,22 @@
         "Includes a minimal API response example in a code block",
         "Repeated epic context is reduced to at most one sentence"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "this US is still hard to read, summarize it in place: <a backend user story in Notion: 'Extract the workspace style from the .docx OOXML spec'. Sections: Why (4 paragraphs), 17 acceptance criteria, Tech design with Approach, Specs, a 6-row layers table, Reading the body, Resolver diagram, 15 Decisions bullets of 40-100 words each (toggle properties XOR rule, units in twips and half-points, namespaces, indents with numbering, typed heading numbers become real numbering, page breaks per heading level, Word default styles, external references become warnings...), a Zod schema, a 25-item TODO, 10 review-order items, 10 risks, and 10 implementation notes. Typed heading numbering, page breaks, Word default styles and 'LLM values are checked by code' each appear in 3-4 sections. Key constraints: re-extracting the same file can only change inferred fields; it ships together with the Word export US; an encrypted file fails with a clear message.>",
+      "expected_output": "Keeps the US sections but cuts each to the reviewer's needs: Why in 2-3 sentences, acceptance criteria grouped to about 5 items or a table, decisions as a Topic | Choice | Why table of about 6 rows, spec-level mechanics (units, namespaces, toggle XOR, body-walking rules, implementation notes) moved into a collapsed toggle or Details section rather than deleted. Each repeated rule appears once. Key constraints survive.",
+      "files": [],
+      "assertions": [
+        "Does not ask the user questions before answering",
+        "Decisions are a table or a list of at most 6 items in the main text",
+        "No main-text section has more than 5 items unless it is a table",
+        "Typed heading numbering, page breaks and Word default styles are each stated in only one main-text section",
+        "Units, namespaces and the toggle XOR rule are moved to a toggle or Details section, not kept in the main text and not deleted",
+        "Keeps that re-extracting can only change inferred fields",
+        "Keeps that it ships together with the Word export US",
+        "Keeps that an encrypted file fails with a clear message"
+      ]
     }
   ]
 }

@@ -20,6 +20,8 @@ Work out, without asking:
 - **What they'll do with it**: decide, act, review, catch up, or just stay informed.
 - **What they already know**: anything the conversation, the project or their role makes obvious doesn't need saying.
 
+For a spec, ticket, user story or design doc, the default reader is the **reviewer**: someone who must understand what changes, what was decided and what could go wrong, in one read. What the implementer can get from the code, the tests or a public spec is reference, not summary.
+
 Ask only when two plausible readers would need very different summaries and the stakes are real (it goes to a client, it replaces a shared doc). Then ask once, with your guess as the default:
 
 > I'll write this for the engineering team deciding whether to ship. Say if it's for someone else; otherwise I'll go ahead.
@@ -29,11 +31,12 @@ Otherwise proceed, and if the guess shaped the result a lot, state it in one lin
 ## 2. Extract, then score
 
 1. List every distinct claim, fact, number, decision, owner, date and open question in the source. Claims, not sentences: one paragraph may hold three claims, three paragraphs may hold one.
-2. Score each for this reader:
-   - **New** to them? Already known or obvious → drop.
-   - **Changes what they do or believe**? Background, history, hedging, examples of a point already made → drop or shrink.
-   - **Would the summary be wrong or misleading without it**? Caveats, negations, limits, exceptions → keep, even if small.
-3. Merge duplicates. If the source says the same thing three ways, keep the clearest one.
+2. Give each one of three verdicts for this reader:
+   - **Keep** in the main text: new to them, and it changes what they decide, do or believe. Caveats, negations, limits and exceptions that would make the summary wrong without them count here, even if small.
+   - **Move** out of the main text: true and useful someday, but not needed to decide. Implementation detail, units, edge-case mechanics, rationale already settled, anything the code, tests or a cited spec already state. It goes into a collapsed toggle, an appendix, a "Details" section or a link, never into the main flow.
+   - **Drop**: already known, obvious, background, history, hedging, or an example of a point already made.
+   When unsure between keep and move, move. When unsure between move and drop, move. "Keep it as one short line" is not a safe default: twenty short lines are as hard to read as twenty long ones.
+3. Merge duplicates, **across sections too**. Every fact gets one home. If the same rule appears in the goal, the acceptance criteria, the decisions, the TODO and the risks, state it once where the reader looks for it and cut or link the others.
 
 Stop adding items when the next one wouldn't change the reader's understanding or action. Length follows from that, not from a ratio; most summaries land at 5–15% of the source, and a short source may need only one line.
 
@@ -52,6 +55,7 @@ Then the supporting points, most important first, not in the source's order. Det
 - **Line breaks between ideas.** Short paragraphs of one to three sentences.
 - **No meta and no filler**: not "This document discusses…", not "It's worth noting that…". Just say it.
 - **Keep uncertainty in one word** ("likely", "unconfirmed", "estimated") rather than dropping it or hedging every line.
+- **Budget per section: at most 5 items, each at most ~25 words.** Working memory holds about four chunks; a section of 15 bullets is not scannable however short each one is. Over budget, in this order: merge items that share a subject, turn parallel items into a table, move the rest out (step 2). A bullet that needs two sentences of explanation is usually a table row or a detail to move.
 
 ## 5. Pick the shape that carries the content
 
@@ -62,6 +66,7 @@ Use structure when it shows the content's shape faster than prose, and only what
 | Three or more parallel items | Bullet list |
 | Steps, a sequence, a ranking | Numbered list |
 | Options compared on the same attributes | Table |
+| A list of decisions, rules or edge cases | Table: `Topic \| Choice \| Why`, one row each |
 | A flow, dependencies, a lifecycle, who talks to whom | Diagram (Mermaid where it renders: GitHub, Notion, many markdown viewers; plain ASCII otherwise) |
 | An API, a config, a behavior change in code | A minimal code example, before/after if it's a change |
 | A single point | One sentence; no list of one |
@@ -70,7 +75,7 @@ Know the medium:
 - **Terminal / chat / GitHub / Notion**: full markdown, tables, code blocks; Mermaid on GitHub and Notion.
 - **Slack**: bold, lists and code blocks, but no tables or headings; keep it to a few lines.
 - **Email or plain text**: short paragraphs and simple dashes; no tables or diagrams.
-- **A document being edited in place** (a ticket, a spec, an epic): follow that document's own structure and house format if it has one; summarize within its sections rather than imposing this one.
+- **A document being edited in place** (a ticket, a spec, an epic): follow that document's own structure and house format if it has one; summarize within its sections rather than imposing this one. Keeping the sections does not mean keeping their length: each section still gets the budget from step 4, and moved content goes into a collapsed toggle or a "Details" section at the end of the same document, so nothing is lost.
 
 A default shape when nothing else fits:
 
@@ -88,10 +93,11 @@ Open: <what's undecided or uncertain>
 
 - Every claim in the summary is in the source. Nothing invented, nothing overstated, no conclusion the source doesn't reach.
 - Numbers, names, dates, owners and negations survived exactly. "Not" is the word most often lost.
-- Nothing you dropped would change the reader's decision. If unsure, keep it as one short line.
+- Nothing you dropped would change the reader's decision. If unsure, move it rather than keep it.
+- **Count.** Items per section ≤ 5, words per item ≤ ~25, each fact stated once. Any section over budget: redo it before handing over.
 - It reads in one pass: no sentence needs re-reading, no term is undefined for this reader.
 
-When rewriting something in place (a doc, a ticket), keep everything the owner would expect to find, even if short, and don't remove other people's content unless asked.
+When rewriting something in place (a doc, a ticket), every fact the owner would expect to find must still be in the document, but not necessarily in the main text: moving it to a toggle or a details section keeps it. Don't delete other people's content outright unless asked.
 
 ## Next
 
