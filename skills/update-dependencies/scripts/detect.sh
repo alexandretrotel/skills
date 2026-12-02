@@ -7,7 +7,7 @@ hdr()  { printf '\n== %s\n' "$1"; }
 grepf() { local f=$1; shift; [ -f "$f" ] && grep -nE "$@" "$f" | sed "s|^|  $f:|"; }
 pkg()  { [ -f package.json ] && command -v node >/dev/null && node -e "const p=require('./package.json');$1"; }
 
-AGE='minimum-?release-?age|minimumReleaseAge|min-release-age|npmMinimalAgeGate|npmPreapprovedPackages|exclude-newer|install_before|minimumDependencyAge|cooldown|stabilityDays|^ *before *='
+AGE='minimum[-_]?release[-_]?age|minimumReleaseAge|min-release-age|npmMinimalAgeGate|npmPreapprovedPackages|exclude-newer|install_before|minimumDependencyAge|cooldown|stabilityDays|^ *before *='
 RUNTIMES='node|nodejs|python|rust|go|golang|ruby|java|bun|deno|erlang|elixir|dotnet|swift|dart|flutter|zig|php'
 MANAGERS='pnpm|npm|yarn|uv|poetry|gradle|maven'
 
