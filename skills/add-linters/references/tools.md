@@ -6,7 +6,9 @@ Picks as of December 2026: the fastest maintained tool that is production-ready,
 
 ## JavaScript and TypeScript
 
-Install and run with the repo's package manager: `bun add -d` / `bunx` in Bun projects, `pnpm add -D` / `pnpm exec` otherwise. Bun has no built-in linter or formatter, so the same tools apply.
+Install and run with the repo's package manager: `bun add -d` / `bunx` in Bun projects, `pnpm add -D` / `pnpm exec` otherwise.
+
+**Bun projects** (Bun 1.4+): `bun fmt` formats JS, TS, CSS, HTML, JSON, YAML and Markdown natively (`--check`, `--staged`, `--changed`; settings in `bunfig.toml` `[fmt]`; `bun fmt --doctor` lists packages it replaces), and `bun check` type-checks with tsc's errors on all cores. Use them instead of oxfmt and tsc there; Bun has no linter, so oxlint still applies.
 
 | Job | Default | Notes |
 |---|---|---|
