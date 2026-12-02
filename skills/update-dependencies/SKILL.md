@@ -90,4 +90,4 @@ Drop empty sections.
 
 ## Next
 
-Messy branches or worktrees? Run `/clean-git` first. Global and machine-wide tools are out of scope: `/clean-my-mac` covers those. Not sure what to run? `/pick-skill`.
+If branches or worktrees are messy, run `clean-git` first. Global and machine-wide tools are out of scope; `clean-my-mac` covers those. If you're not sure what to run, use `pick-skill`.

@@ -77,4 +77,4 @@ Unless the user names the specific item: Photos library, Messages, Mail, iCloud 
 
 ## Next
 
-Project dependencies belong to `/update-dependencies`; stale local branches and worktrees to `/clean-git`. Not sure what to run? `/pick-skill`.
+Project dependencies belong to `update-dependencies`, and stale local branches and worktrees to `clean-git`. If you're not sure what to run, use `pick-skill`.

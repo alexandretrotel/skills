@@ -1,6 +1,6 @@
 # Skills
 
-Personal agent skills, grouped by the stage of work they help with. Not sure which one to use? Run `/pick-skill` and describe your situation.
+Personal agent skills, grouped by the stage of work they help with. Not sure which one to use? Run `pick-skill` (`/pick-skill`, or `/alexandretrotel:pick-skill` with the plugin) and describe your situation.
 
 ## Install
 
@@ -19,10 +19,10 @@ npx skills add alexandretrotel/skills --skill evidence -g
 Or, in Claude Code, install them all as a plugin:
 
 ```
-/plugin install alex --marketplace alexandretrotel/skills
+/plugin install alexandretrotel --marketplace alexandretrotel/skills
 ```
 
-Plugin skills are namespaced, so you call them as `/alex:evidence`, `/alex:pick-skill`, and so on. Claude still picks them up on its own when a request matches. Use one install method, not both, or every skill shows up twice.
+Plugin skills are namespaced, so you call them as `/alexandretrotel:evidence`, `/alexandretrotel:pick-skill`, and so on. Claude still picks them up on its own when a request matches. Use one install method, not both, or every skill shows up twice.
 
 ## Think before acting
 

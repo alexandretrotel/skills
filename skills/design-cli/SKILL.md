@@ -67,4 +67,4 @@ Then rerun the probe and the project's tests and callers, and report before vs a
 
 ## Next
 
-Check the argument-parsing library and any API you build on against the installed version with `/evidence`. Unsure the tool should exist in this shape? `/first-principles` first. Not sure what to run? `/pick-skill`.
+Check the argument-parsing library and any API you build on against the installed version with the `evidence` skill. If you're unsure the tool should exist in this shape, run `first-principles` first. If you're not sure what to run, use `pick-skill`.

@@ -7,7 +7,7 @@
   },
   "plugins": [
     {
-      "name": "alex",
+      "name": "alexandretrotel",
       "source": "./",
       "description": "Skills to think before acting, build tools, and maintain projects and machines."
     }

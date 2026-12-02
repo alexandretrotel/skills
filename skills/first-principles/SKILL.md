@@ -83,4 +83,4 @@ For a narrow request ("challenge this one assumption", "is this plan just copyin
 
 ## Next
 
-Check the two or three facts the recommendation rests on with `/evidence` before acting on it. Building a tool as a result? `/design-cli`. Not sure what to run? `/pick-skill`.
+Before acting on the recommendation, check the two or three facts it rests on with the `evidence` skill. If the answer is to build a tool, use `design-cli`. If you're not sure what to run, use `pick-skill`.

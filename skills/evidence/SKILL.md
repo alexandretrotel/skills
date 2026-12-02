@@ -92,4 +92,4 @@ When nothing needed checking, skip the block entirely.
 
 ## Next
 
-Checking facts for a decision? Feed them back into `/first-principles`. Vetting a dependency upgrade? `/update-dependencies` does the whole upgrade. Not sure what to run? `/pick-skill`.
+If the facts feed a decision, take them back to `first-principles`. If you're vetting a dependency upgrade, `update-dependencies` does the whole upgrade. If you're not sure what to run, use `pick-skill`.
