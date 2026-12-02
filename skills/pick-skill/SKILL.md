@@ -11,11 +11,11 @@ When an agent calls this skill on its own (not the user), don't stop to report t
 
 ## 1. Find the skills
 
-The skills of this collection are the folders next to this one (`../*/SKILL.md` from this skill's directory). List them and read each `description`; that is the source of truth, not your memory of the collection. If this skill was installed alone with no siblings, use the skills this session lists, or the repo: https://github.com/alexandretrotel/skills/tree/main/skills.
+Use the skills this session lists (the harness's available skills and their descriptions); that is the source of truth, not your memory of the collection. Consider the skills of this collection: `define-goal`, `discover-solutions`, `choose-solution`, `think-first-principles`, `build-agency`, `find-evidence`, `use-official-skills`, `evaluate-skills`, `design-cli`, `design-components`, `summarize-content`, `infer-writing-style`, `clean-git`, `update-dependencies`, `diagnose-postgres`, `clean-my-mac`. Skills listed in the session but missing here are new: use them too.
 
-Workflows (several skills in sequence) are in the "Workflows" table of the collection's README (`../../README.md` from this skill's directory, or the repo's README online). Read it too: prefer a workflow when the job spans several stages, a single skill when one fits.
+Workflows (several skills in sequence) are in `references/workflows.md`. Prefer a workflow when the job spans several stages, a single skill when one fits.
 
-Before recommending a skill, read its whole SKILL.md: the description says when to use it, the body says what it will and won't do.
+Before recommending a skill, read its full instructions as the harness exposes them: the description says when to use it, the body says what it will and won't do.
 
 Name skills as this session exposes them: `/alexandretrotel:<name>` from the plugin, `/<name>` when installed on their own. If a skill you'd recommend isn't installed, give the install command instead: `/plugin install alexandretrotel --marketplace alexandretrotel/skills` in Claude Code, or `npx skills add alexandretrotel/skills --skill <name> -g` elsewhere.
 
