@@ -14,3 +14,14 @@ Skills that work better together. Run them in order; each one hands its output t
 | Automate what you repeat | `derive-skills` finds your routines and the form each needs → build the one you confirm → `evaluate-skills` tests it |
 
 A workflow applies only when its skills are available in this session; otherwise recommend the steps that are, and say which are missing.
+
+# Habits
+
+Skills worth running on a schedule. If your harness can schedule tasks (Claude Code's `/schedule`, for example), schedule them; otherwise set a reminder and run them by hand.
+
+| Every | Run |
+|---|---|
+| Day | `build-agency`: follow up yesterday's step, do today's |
+| Week | `clean-git` and `update-dependencies` on active repos; `diagnose-postgres` to compare with last week |
+| Month | `clean-my-mac`; `derive-skills` on the month's history; `use-official-skills` audit of your rules and skills |
+| Year | `define-goal` to revisit what you're aiming for; `build-agency` to refresh your profile |
