@@ -26,6 +26,12 @@ In Claude Code, plugin skills are namespaced (`/alexandretrotel:find-evidence`) 
 | [choose-solution](skills/choose-solution/) | Ranks the top 3 solutions for your profile: filters on real constraints, verifies the facts each rests on, shows the weights. |
 | [think-first-principles](skills/think-first-principles/) | Sorts assumptions into law, constraint or convention, estimates the theoretical best, and recommends one rebuilt option with the cheapest test. |
 
+## Act on it
+
+| Skill | What it does |
+|---|---|
+| [build-agency](skills/build-agency/) | Trains high agency: a short profile of what you postpone and fear, the trap you fall into, then one uncomfortable-but-safe step done in the session and followed up next time. |
+
 ## Check before trusting
 
 | Skill | What it does |
@@ -55,7 +61,7 @@ In Claude Code, plugin skills are namespaced (`/alexandretrotel:find-evidence`) 
 
 | Skill | What it does |
 |---|---|
-| [pick-skill](skills/pick-skill/) | Recommends one skill for your situation and names the next step. Discovers skills itself, so it stays current. |
+| [pick-skill](skills/pick-skill/) | Recommends one skill or workflow for your situation and names the next step. Discovers skills itself, so it stays current. |
 
 ## Workflows
 
@@ -64,6 +70,7 @@ Skills that work better together. Run them in order; each one hands its output t
 | Goal | Steps |
 |---|---|
 | Make a costly decision | `define-goal` → `discover-solutions` maps the options → `choose-solution` ranks the top 3 for you → `find-evidence` on what's still unverified |
+| Get unstuck | `define-goal` finds what you actually want → `build-agency` turns it into a step done today, then follows up each session |
 | Challenge how it's always done | `think-first-principles` rebuilds the options → `find-evidence` checks the 2–3 facts the pick rests on |
 | Build a CLI or UI kit | `use-official-skills` loads the stack's own guidance → `design-cli` or `design-components` → `find-evidence` on the installed APIs |
 | Fix a slow or growing Postgres | `diagnose-postgres` snapshot → `use-official-skills` for the vendor's Postgres skill → apply approved fixes → `diagnose-postgres` again to compare |

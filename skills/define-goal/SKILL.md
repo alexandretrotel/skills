@@ -52,4 +52,4 @@ Keep it to one goal, two at most. Several goals that pull against each other get
 
 ## Next
 
-To see what ways exist to reach the goal, run `discover-solutions`; to pick among them for this person or company, `choose-solution`. If the goal rests on an assumption worth questioning, `think-first-principles`. If you're not sure what to run, use `pick-skill`.
+To start acting on it today, run `build-agency`. To see what ways exist to reach the goal, run `discover-solutions`; to pick among them for this person or company, `choose-solution`. If the goal rests on an assumption worth questioning, `think-first-principles`. If you're not sure what to run, use `pick-skill`.
