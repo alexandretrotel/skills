@@ -60,6 +60,8 @@ Run when asked, or suggest it when mode 1 finds an official skill that overlaps 
 
 Prefer subscriptions (plugins with auto-update, package-shipped skills, `skills sync`) over copies: the point is that the owner keeps maintaining it.
 
+`--skill` takes the skill's `name` from its `SKILL.md`, which can differ from its folder (folder `react-best-practices`, name `vercel-react-best-practices`). Run `npx skills add <source> --list` and use the names it prints.
+
 ## Next
 
 If a detail in the official skill seems wrong for your version, check it with `find-evidence`. If you're not sure what to run, use `pick-skill`.
