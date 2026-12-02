@@ -38,32 +38,35 @@ Install and run with the repo's package manager: `bun add -d` / `bunx` in Bun pr
 | Job | Default | Notes |
 |---|---|---|
 | Format | **rustfmt** | `cargo fmt --all --check` |
-| Lint | **clippy** | Configure in `[workspace.lints]` (members `lints.workspace = true`), not `#![deny]` attributes; CI `cargo clippy --workspace --all-targets --all-features --locked -- -D warnings` |
+| Lint | **clippy** | Configure in `[workspace.lints]` (members `lints.workspace = true`), not `#![deny]` attributes; CI `cargo clippy --workspace --all-targets --all-features --locked` (fails on any lint, since all are `deny`) |
 | Supply chain | **cargo-deny** | Advisories, licenses, bans, sources: `cargo deny check` |
 | Unused deps | **cargo-shear** | Parser-based, catches workspace deps; fewer false positives than cargo-machete. `--fix` removes them |
 | Cargo.toml | **tombi** | Format and lint TOML, sorts keys |
 | Docs | rustdoc | `RUSTDOCFLAGS="-D warnings" cargo doc --no-deps` |
 | Published crates | **cargo-semver-checks** | Catches breaking API changes before release |
 
-Clippy starting point:
+Clippy starting point, every lint an error:
 
 ```toml
 [workspace.lints.rust]
 unsafe_code = "forbid"
-unused_qualifications = "warn"
+unused_qualifications = "deny"
+warnings = "deny"
 
 [workspace.lints.clippy]
-pedantic = { level = "warn", priority = -1 }
+all = { level = "deny", priority = -1 }
+pedantic = { level = "deny", priority = -1 }
 module_name_repetitions = "allow"
 missing_errors_doc = "allow"
 missing_panics_doc = "allow"
-dbg_macro = "warn"
-todo = "warn"
-unwrap_used = "warn"
-print_stdout = "warn"
+dbg_macro = "deny"
+todo = "deny"
+unwrap_used = "deny"
+expect_used = "deny"
+print_stdout = "deny"
 ```
 
-Groups need `priority = -1` so single-lint overrides win. Drop `unsafe_code = "forbid"` and `print_stdout` for crates that need them (FFI, CLIs); add `missing_docs = "warn"` for libraries.
+Groups need `priority = -1` so single-lint overrides win. A lint is either `deny` or `allow` with a reason, never `warn`. Allow `print_stdout` in CLIs and drop `unsafe_code = "forbid"` for FFI crates; add `missing_docs = "deny"` for libraries; `expect_used` can be allowed in tests with `allow-expect-in-tests = true` in `clippy.toml`.
 
 ## Go
 
@@ -79,7 +82,7 @@ Groups need `priority = -1` so single-lint overrides win. Drop `unsafe_code = "f
 |---|---|---|---|
 | YAML | **yamllint** (Watch: **ryl**, Rust, reads yamllint config) | oxfmt in JS projects, else **yamlfmt** | Kubernetes: **kubeconform** for schemas |
 | GitHub Actions | **actionlint** + **zizmor** | | actionlint for correctness (runs shellcheck on `run:`), zizmor for security (injection, permissions, unpinned actions) |
-| TOML | **tombi** | tombi or oxfmt | taplo is unmaintained |
+| TOML | **tombi** (`--error-on-warnings`) | tombi or oxfmt | taplo is unmaintained |
 | JSON | schema in editor | oxfmt or Biome | |
 | Markdown | **rumdl** | rumdl | Rust, markdownlint-compatible rules and config, 10× faster than markdownlint-cli2 |
 | .editorconfig | **editorconfig-checker** | | |

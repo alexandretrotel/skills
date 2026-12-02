@@ -32,8 +32,9 @@ Show the plan as a table (`File type | Today | Add or change | Why`) and wait fo
 
 - Pin versions: dev dependencies for npm tools (with the repo's package manager: Bun, pnpm, npm), `uv` dev group for Python, `mise.toml` for standalone binaries.
 - One config file per tool at the repo root, the tool's native format; shared settings at the workspace level (`[workspace.lints]`, pnpm catalog).
+- **Errors, never warnings.** A warning gets skipped, so every enabled rule fails the check (`deny`, `error`, `--deny-warnings`, `--max-warnings=0`, `--error-on-warnings`). A rule you won't fix is turned off with a reason, not downgraded.
 - Strict on correctness and security, light on style the formatter already owns. Never two tools formatting the same files.
-- Existing code: baseline or diff-scope (`fallow --save-baseline`, `react-doctor --scope changed`, `golangci-lint --new-from-merge-base`, a ruff `per-file-ignores` list, clippy at `warn` until clean). Record what's baselined so it can shrink.
+- Existing code: baseline or diff-scope (`fallow --save-baseline`, `react-doctor --scope changed`, `golangci-lint --new-from-merge-base`, a ruff `per-file-ignores` list, scoped `allow`s with a reason). Record what's baselined so it can shrink.
 
 ## 4. Wire it
 
