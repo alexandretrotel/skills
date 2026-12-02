@@ -20,7 +20,7 @@ Install and run with the repo's package manager: `bun add -d` / `bunx` in Bun pr
 | React | **react-doctor** | `npx react-doctor@latest`: 0–100 health score on correctness, performance, a11y, security; `--scope changed` in PRs; `ci install` writes a workflow |
 | CSS | **stylelint** | Only for real CSS codebases; oxfmt formats CSS |
 | Published libraries | **publint**, **@arethetypeswrong/cli** | Package exports and types resolve for every consumer |
-| Monorepos | **sherif** | Consistent dependency versions and package.json fields across workspaces |
+| Monorepos | **pnpm catalogs**, then **sherif** | Catalogs (`catalog:` in pnpm-workspace.yaml; Bun supports them in the root package.json) give each shared dependency one version by construction. sherif lints what catalogs don't: versions left outside the catalog, package.json fields, unordered or duplicate deps |
 
 ## Python
 
