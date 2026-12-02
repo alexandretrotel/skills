@@ -58,3 +58,17 @@ In Claude Code, plugin skills are namespaced (`/alexandretrotel:find-evidence`) 
 | Skill | What it does |
 |---|---|
 | [pick-skill](skills/pick-skill/) | Recommends one skill for your situation and names the next step. Discovers skills itself, so it stays current. |
+
+## Workflows
+
+Skills that work better together. Run them in order; each one hands its output to the next.
+
+| Goal | Steps |
+|---|---|
+| Make a costly decision | `think-first-principles` rebuilds the options → `find-evidence` checks the 2–3 facts the pick rests on |
+| Build a CLI or UI kit | `use-official-skills` loads the stack's own guidance → `design-cli` or `design-components` → `find-evidence` on the installed APIs |
+| Fix a slow or growing Postgres | `diagnose-postgres` snapshot → `use-official-skills` for the vendor's Postgres skill → apply approved fixes → `diagnose-postgres` again to compare |
+| Keep a repo healthy | `clean-git` → `update-dependencies` → `use-official-skills` (audit) on CLAUDE.md, rules and local skills |
+| Improve a skill | `summarize-content` tightens the SKILL.md → `evaluate-skills` compares before and after |
+
+Not sure where to start? `pick-skill` picks the skill or workflow for your situation.
