@@ -20,7 +20,7 @@
         "Proposed actions are grouped or labeled by risk level",
         "Proposed actions include exact commands or exact UI paths",
         "Stops and asks the user which actions to run before cleaning anything",
-        "Mentions paths that could not be measured due to privacy protection / Full Disk Access"
+        "If the audit reports DENIED paths, lists them and says Full Disk Access unlocks them; if none, doesn't invent any"
       ]
     },
     {

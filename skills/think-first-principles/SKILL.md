@@ -77,7 +77,7 @@ Test first: <cheapest experiment, what result would confirm or kill it>.
 Would change my mind: <the fact that would flip this>.
 ```
 
-**Narrow request** ("challenge this one assumption", "is this plan just copying X?"): skip the template; answer in under ~300 words. Give, in order: the verdict, what the thing protects against or provides (its reasons to exist), which of those apply here and which are convention, a cheaper replacement if any, the cheapest test, and an offer of the full pass. No goal section, no big table.
+**Narrow request** ("challenge this one assumption", "is this plan just copying X?"): skip the template; answer in under ~300 words. Give, in order: the verdict, what the thing protects against or provides (its reasons to exist), which of those apply here and which are convention, a cheaper replacement if any, the cheapest test, and an offer of the full pass. No goal section, no big table. Count the words before sending; over 300, cut.
 
 When stuck on a step or the domain is unfamiliar, read `references/questions.md` (question bank per step, worked examples across domains).
 
