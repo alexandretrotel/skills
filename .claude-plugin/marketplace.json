@@ -1,0 +1,15 @@
+{
+  "name": "alexandretrotel",
+  "description": "Alexandre Trotel's agent skills.",
+  "owner": {
+    "name": "Alexandre Trotel",
+    "url": "https://github.com/alexandretrotel"
+  },
+  "plugins": [
+    {
+      "name": "alex",
+      "source": "./",
+      "description": "Skills to think before acting, build tools, and maintain projects and machines."
+    }
+  ]
+}

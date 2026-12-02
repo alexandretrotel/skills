@@ -10,7 +10,7 @@ When the disk is nearly full, the Mac feels slow, fans spin or the battery drain
 
 ### 1. Audit and clean
 
-With [clean-my-mac](../clean-my-mac/).
+With [clean-my-mac](../skills/clean-my-mac/).
 
 ```
 /clean-my-mac my disk is almost full and the fan is always on

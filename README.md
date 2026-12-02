@@ -16,39 +16,47 @@ Install a single skill globally:
 npx skills add alexandretrotel/skills --skill evidence -g
 ```
 
+Or, in Claude Code, install them all as a plugin:
+
+```
+/plugin install alex --marketplace alexandretrotel/skills
+```
+
+Plugin skills are namespaced, so you call them as `/alex:evidence`, `/alex:pick-skill`, and so on. Claude still picks them up on its own when a request matches. Use one install method, not both, or every skill shows up twice.
+
 ## Think before acting
 
 Get the goal and the facts right before spending effort.
 
 | Skill | What it does |
 |---|---|
-| [first-principles](first-principles/) | Reasons about a problem from first principles: states the real goal, sorts every assumption into law, constraint or convention, estimates the theoretical best with numbers, rebuilds two or three options from what's actually true, and recommends one with the cheapest test to run first. |
-| [evidence](evidence/) | Checks claims against ground truth instead of memory: the installed version and its own files for code, then the official docs for that version read in their cheapest form (llms.txt, .md pages, grep), and primary sources for everything else (laws, rates, prices, specs). Cites what it checked and flags what it couldn't. Other skills lean on it. |
+| [first-principles](skills/first-principles/) | Reasons about a problem from first principles: states the real goal, sorts every assumption into law, constraint or convention, estimates the theoretical best with numbers, rebuilds two or three options from what's actually true, and recommends one with the cheapest test to run first. |
+| [evidence](skills/evidence/) | Checks claims against ground truth instead of memory: the installed version and its own files for code, then the official docs for that version read in their cheapest form (llms.txt, .md pages, grep), and primary sources for everything else (laws, rates, prices, specs). Cites what it checked and flags what it couldn't. Other skills lean on it. |
 
 ## Build
 
 | Skill | What it does |
 |---|---|
-| [design-cli](design-cli/) | Designs a new command-line tool or reworks an existing one following [clig.dev](https://clig.dev/): writes the interface spec first, probes the real binary for help, streams, exit codes, color and hangs, reports gaps by severity with rule IDs, and fixes them without breaking scripts that depend on the current interface. |
+| [design-cli](skills/design-cli/) | Designs a new command-line tool or reworks an existing one following [clig.dev](https://clig.dev/): writes the interface spec first, probes the real binary for help, streams, exit codes, color and hangs, reports gaps by severity with rule IDs, and fixes them without breaking scripts that depend on the current interface. |
 
 ## Maintain a project
 
 | Skill | What it does |
 |---|---|
-| [clean-git](clean-git/) | Cleans a Git repo locally: stale or missing worktrees, merged, squash-merged or abandoned local branches, old stashes and throwaway local tags. Reports with evidence, deletes only what is clearly safe or approved, and never touches the remote or pull requests. |
-| [update-dependencies](update-dependencies/) | Updates a project's dependencies, package manager and toolchain pins to the latest versions, for any ecosystem (JS, Rust, Python, Go, Ruby, JVM, Docker…). Respects supply-chain release-age cutoffs, vets majors, asks before touching runtimes (Node, Python, Rust…) and suggests GitHub Actions bumps. |
+| [clean-git](skills/clean-git/) | Cleans a Git repo locally: stale or missing worktrees, merged, squash-merged or abandoned local branches, old stashes and throwaway local tags. Reports with evidence, deletes only what is clearly safe or approved, and never touches the remote or pull requests. |
+| [update-dependencies](skills/update-dependencies/) | Updates a project's dependencies, package manager and toolchain pins to the latest versions, for any ecosystem (JS, Rust, Python, Go, Ruby, JVM, Docker…). Respects supply-chain release-age cutoffs, vets majors, asks before touching runtimes (Node, Python, Rust…) and suggests GitHub Actions bumps. |
 
 ## Maintain the machine
 
 | Skill | What it does |
 |---|---|
-| [clean-my-mac](clean-my-mac/) | Exhaustive macOS cleanup: audits memory, CPU, battery, disk, caches, dev tools, Homebrew, apps, login items and background processes, then cleans only what you approve. |
+| [clean-my-mac](skills/clean-my-mac/) | Exhaustive macOS cleanup: audits memory, CPU, battery, disk, caches, dev tools, Homebrew, apps, login items and background processes, then cleans only what you approve. |
 
 ## Find the right one
 
 | Skill | What it does |
 |---|---|
-| [pick-skill](pick-skill/) | Router over these skills: describe your situation and it recommends one skill or one short workflow, says why, and names the next one. Only runs when you type `/pick-skill`. |
+| [pick-skill](skills/pick-skill/) | Router over these skills: describe your situation and it recommends one skill or one short workflow, says why, and names the next one. Only runs when you type `/pick-skill`. |
 
 ## Workflows
 

@@ -10,7 +10,7 @@ On a repo you keep working in, every few weeks or before starting a big piece of
 
 ### 1. Clean the local repo
 
-With [clean-git](../clean-git/). Merged, squash-merged and abandoned branches, missing worktrees, old stashes and throwaway tags.
+With [clean-git](../skills/clean-git/). Merged, squash-merged and abandoned branches, missing worktrees, old stashes and throwaway tags.
 
 ```
 /clean-git
@@ -20,7 +20,7 @@ What you get: a report with evidence for each item, safe deletions done, and que
 
 ### 2. Update dependencies
 
-With [update-dependencies](../update-dependencies/). In-range updates first, then each leftover explained; majors are vetted against their changelogs, runtimes are your call.
+With [update-dependencies](../skills/update-dependencies/). In-range updates first, then each leftover explained; majors are vetted against their changelogs, runtimes are your call.
 
 ```
 /update-dependencies

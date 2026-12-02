@@ -12,7 +12,7 @@ If you already know exactly what to build, skip step 1.
 
 ### 1. Question the tool
 
-With [first-principles](../first-principles/). Is a new tool the right answer, or is it a script, a flag on an existing tool, or nothing?
+With [first-principles](../skills/first-principles/). Is a new tool the right answer, or is it a script, a flag on an existing tool, or nothing?
 
 ```
 /first-principles i want to write a cli to sync my dotfiles between machines, is that the right move or is there a simpler way
@@ -22,7 +22,7 @@ What you get: the real goal, the assumptions behind "write a CLI", two or three 
 
 ### 2. Check what you'll build on
 
-With [evidence](../evidence/). Libraries change between versions; check the ones you'll use before writing against them.
+With [evidence](../skills/evidence/). Libraries change between versions; check the ones you'll use before writing against them.
 
 ```
 /evidence check the installed version and current API of the arg parser and the git library we'll use
@@ -32,7 +32,7 @@ What you get: each API you'll call, confirmed against the installed version or i
 
 ### 3. Design and build the interface
 
-With [design-cli](../design-cli/). Spec first (commands, flags, output, exit codes), then implementation.
+With [design-cli](../skills/design-cli/). Spec first (commands, flags, output, exit codes), then implementation.
 
 ```
 /design-cli design and build the dotsync cli: push, pull and status subcommands
