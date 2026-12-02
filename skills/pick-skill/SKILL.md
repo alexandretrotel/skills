@@ -19,7 +19,7 @@ Name skills the way this session exposes them: `/alexandretrotel:<name>` when th
 
 ## 2. Single skill or workflow
 
-A workflow is a short sequence of skills for a bigger job. They live in `workflows/` next to this file; list them and read the one whose "When to use it" matches. Prefer a workflow when the job spans several stages (decide, check facts, build, verify); prefer a single skill when it fits one.
+A workflow is a short sequence of skills for a bigger job. They live in `workflows/` next to this file; list them and read the one whose "When to use it" matches. Prefer a workflow when the job spans several stages (decide then check facts, or clean, update and verify); prefer a single skill when it fits one.
 
 When two skills or workflows fit equally, ask one question that separates them instead of recommending both.
 
@@ -30,4 +30,4 @@ Use /<skill>: <one sentence on why it fits this situation>.
 Then: /<next skill> <when to run it>.
 ```
 
-For a workflow, list its steps with the user's own subject filled into each prompt, for example `/find-evidence check the zod version and the email API we'll use`.
+For a workflow, list its steps with the user's own subject filled into each prompt, for example `/find-evidence check current pricing and limits for the two hosting options you recommended`.

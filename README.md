@@ -64,8 +64,5 @@ A few skills in the order to run them, for a bigger job. Each page has when to u
 
 | Workflow | Skills | For |
 |---|---|---|
-| [New tool from scratch](skills/pick-skill/workflows/new-tool.md) | think-first-principles → use-official-skills → find-evidence → design-cli | Taking a CLI or small tool from idea to shipped |
-| [Project upkeep](skills/pick-skill/workflows/project-upkeep.md) | clean-git → update-dependencies → use-official-skills (audit) | Keeping a repo healthy between features |
+| [Project maintenance](skills/pick-skill/workflows/project-maintenance.md) | clean-git → update-dependencies → verify and commit → use-official-skills (audit) | Keeping a repo healthy between features |
 | [Big decision](skills/pick-skill/workflows/big-decision.md) | think-first-principles → find-evidence | Architecture, tooling, pricing or hiring choices that are costly to reverse |
-| [Outsource my guidance](skills/pick-skill/workflows/outsource-guidance.md) | use-official-skills (audit) | Replacing hand-written or copied guidance with skills their owners maintain |
-| [Machine upkeep](skills/pick-skill/workflows/machine-upkeep.md) | clean-my-mac | A full disk, a slow Mac, or monthly hygiene |

@@ -89,4 +89,4 @@ What was removed (SHAs for anything unmerged), what was kept and why, what still
 
 ## Next
 
-Once the branches reflect reality, `update-dependencies` is the usual next upkeep step. If you're not sure what to run, use `pick-skill`.
+Once the branches reflect reality, `update-dependencies` is the usual next maintenance step. If you're not sure what to run, use `pick-skill`.
