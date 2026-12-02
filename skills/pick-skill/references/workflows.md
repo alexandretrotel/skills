@@ -11,5 +11,6 @@ Skills that work better together. Run them in order; each one hands its output t
 | Fix a slow or growing Postgres | `diagnose-postgres` snapshot → `use-official-skills` for the vendor's Postgres skill → apply approved fixes → `diagnose-postgres` again to compare |
 | Keep a repo healthy | `clean-git` → `update-dependencies` → `use-official-skills` (audit) on CLAUDE.md, rules and local skills |
 | Improve a skill | `summarize-content` tightens the SKILL.md → `evaluate-skills` compares before and after |
+| Automate what you repeat | `derive-skills` finds your routines and the form each needs → build the one you confirm → `evaluate-skills` tests it |
 
 A workflow applies only when its skills are available in this session; otherwise recommend the steps that are, and say which are missing.

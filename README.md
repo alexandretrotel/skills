@@ -31,6 +31,7 @@ In Claude Code, plugin skills are namespaced (`/alexandretrotel:find-evidence`) 
 | Skill | What it does |
 |---|---|
 | [build-agency](skills/build-agency/) | Trains high agency: a short profile of what you postpone and fear, the trap you fall into, then one uncomfortable-but-safe step done in the session and followed up next time. |
+| [derive-skills](skills/derive-skills/) | Finds what you do again and again from your agent history or a short interview, asks what you actually want gone, and picks the right form: rule, script, skill, hook, schedule or connector. |
 
 ## Check before trusting
 
@@ -77,5 +78,6 @@ Skills that work better together. Run them in order; each one hands its output t
 | Fix a slow or growing Postgres | `diagnose-postgres` snapshot → `use-official-skills` for the vendor's Postgres skill → apply approved fixes → `diagnose-postgres` again to compare |
 | Keep a repo healthy | `clean-git` → `update-dependencies` → `use-official-skills` (audit) on CLAUDE.md, rules and local skills |
 | Improve a skill | `summarize-content` tightens the SKILL.md → `evaluate-skills` compares before and after |
+| Automate what you repeat | `derive-skills` finds your routines and the form each needs → build the one you confirm → `evaluate-skills` tests it |
 
 Not sure where to start? `pick-skill` picks the skill or workflow for your situation.
