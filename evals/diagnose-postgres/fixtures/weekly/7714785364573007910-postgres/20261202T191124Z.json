@@ -1,0 +1,2044 @@
+{
+  "meta": {
+    "version": "17.12 (Debian 17.12-1.pgdg13+1)",
+    "version_num": 170012,
+    "database": "postgres",
+    "user": "postgres",
+    "superuser": true,
+    "pg_monitor": true,
+    "in_recovery": false,
+    "postmaster_start": "2026-12-02T19:07:22.634849+00:00",
+    "now": "2026-12-02T19:11:23.184844+00:00",
+    "server_addr": "fd6c:6967:6874:d0c::2/128",
+    "server_port": 5432,
+    "stats_reset": null,
+    "next_xid": 820,
+    "wal_lsn_bytes": 361822152,
+    "block_size": 8192,
+    "collector": "diagnose-postgres/1"
+  },
+  "control": {
+    "system_identifier": "7714785364573007910"
+  },
+  "settings": [
+    {
+      "name": "archive_command",
+      "setting": "(set)",
+      "unit": null,
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "archive_library",
+      "setting": "",
+      "unit": null,
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "archive_mode",
+      "setting": "off",
+      "unit": null,
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "archive_timeout",
+      "setting": "0",
+      "unit": "s",
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "autovacuum",
+      "setting": "on",
+      "unit": null,
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "autovacuum_analyze_scale_factor",
+      "setting": "0.1",
+      "unit": null,
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "autovacuum_freeze_max_age",
+      "setting": "200000000",
+      "unit": null,
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "autovacuum_max_workers",
+      "setting": "3",
+      "unit": null,
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "autovacuum_multixact_freeze_max_age",
+      "setting": "400000000",
+      "unit": null,
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "autovacuum_naptime",
+      "setting": "60",
+      "unit": "s",
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "autovacuum_vacuum_cost_delay",
+      "setting": "2",
+      "unit": "ms",
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "autovacuum_vacuum_cost_limit",
+      "setting": "-1",
+      "unit": null,
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "autovacuum_vacuum_insert_scale_factor",
+      "setting": "0.2",
+      "unit": null,
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "autovacuum_vacuum_scale_factor",
+      "setting": "0.2",
+      "unit": null,
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "autovacuum_vacuum_threshold",
+      "setting": "50",
+      "unit": null,
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "autovacuum_work_mem",
+      "setting": "-1",
+      "unit": "kB",
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "checkpoint_completion_target",
+      "setting": "0.9",
+      "unit": null,
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "checkpoint_timeout",
+      "setting": "300",
+      "unit": "s",
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "data_checksums",
+      "setting": "off",
+      "unit": null,
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "default_statistics_target",
+      "setting": "100",
+      "unit": null,
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "effective_cache_size",
+      "setting": "524288",
+      "unit": "8kB",
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "effective_io_concurrency",
+      "setting": "1",
+      "unit": null,
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "full_page_writes",
+      "setting": "on",
+      "unit": null,
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "hot_standby_feedback",
+      "setting": "off",
+      "unit": null,
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "huge_pages",
+      "setting": "try",
+      "unit": null,
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "idle_in_transaction_session_timeout",
+      "setting": "60000",
+      "unit": "ms",
+      "source": "client",
+      "pending_restart": false
+    },
+    {
+      "name": "idle_session_timeout",
+      "setting": "0",
+      "unit": "ms",
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "jit",
+      "setting": "on",
+      "unit": null,
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "listen_addresses",
+      "setting": "*",
+      "unit": null,
+      "source": "configuration file",
+      "pending_restart": false
+    },
+    {
+      "name": "lock_timeout",
+      "setting": "1000",
+      "unit": "ms",
+      "source": "client",
+      "pending_restart": false
+    },
+    {
+      "name": "log_autovacuum_min_duration",
+      "setting": "600000",
+      "unit": "ms",
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "log_checkpoints",
+      "setting": "on",
+      "unit": null,
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "log_lock_waits",
+      "setting": "off",
+      "unit": null,
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "log_min_duration_statement",
+      "setting": "-1",
+      "unit": "ms",
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "log_temp_files",
+      "setting": "-1",
+      "unit": "kB",
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "maintenance_work_mem",
+      "setting": "65536",
+      "unit": "kB",
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "max_connections",
+      "setting": "100",
+      "unit": null,
+      "source": "configuration file",
+      "pending_restart": false
+    },
+    {
+      "name": "max_parallel_workers",
+      "setting": "8",
+      "unit": null,
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "max_parallel_workers_per_gather",
+      "setting": "2",
+      "unit": null,
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "max_replication_slots",
+      "setting": "10",
+      "unit": null,
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "max_slot_wal_keep_size",
+      "setting": "-1",
+      "unit": "MB",
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "max_wal_size",
+      "setting": "1024",
+      "unit": "MB",
+      "source": "configuration file",
+      "pending_restart": false
+    },
+    {
+      "name": "max_worker_processes",
+      "setting": "8",
+      "unit": null,
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "min_wal_size",
+      "setting": "80",
+      "unit": "MB",
+      "source": "configuration file",
+      "pending_restart": false
+    },
+    {
+      "name": "password_encryption",
+      "setting": "scram-sha-256",
+      "unit": null,
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "pg_stat_statements.max",
+      "setting": "5000",
+      "unit": null,
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "pg_stat_statements.track",
+      "setting": "top",
+      "unit": null,
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "random_page_cost",
+      "setting": "4",
+      "unit": null,
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "server_version",
+      "setting": "17.12 (Debian 17.12-1.pgdg13+1)",
+      "unit": null,
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "shared_buffers",
+      "setting": "16384",
+      "unit": "8kB",
+      "source": "configuration file",
+      "pending_restart": false
+    },
+    {
+      "name": "shared_preload_libraries",
+      "setting": "pg_stat_statements",
+      "unit": null,
+      "source": "command line",
+      "pending_restart": false
+    },
+    {
+      "name": "ssl",
+      "setting": "off",
+      "unit": null,
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "statement_timeout",
+      "setting": "30000",
+      "unit": "ms",
+      "source": "client",
+      "pending_restart": false
+    },
+    {
+      "name": "superuser_reserved_connections",
+      "setting": "3",
+      "unit": null,
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "synchronous_commit",
+      "setting": "on",
+      "unit": null,
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "track_counts",
+      "setting": "on",
+      "unit": null,
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "track_io_timing",
+      "setting": "off",
+      "unit": null,
+      "source": "command line",
+      "pending_restart": false
+    },
+    {
+      "name": "vacuum_cost_limit",
+      "setting": "200",
+      "unit": null,
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "wal_compression",
+      "setting": "off",
+      "unit": null,
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "wal_keep_size",
+      "setting": "0",
+      "unit": "MB",
+      "source": "default",
+      "pending_restart": false
+    },
+    {
+      "name": "wal_level",
+      "setting": "logical",
+      "unit": null,
+      "source": "command line",
+      "pending_restart": false
+    },
+    {
+      "name": "work_mem",
+      "setting": "4096",
+      "unit": "kB",
+      "source": "default",
+      "pending_restart": false
+    }
+  ],
+  "extensions": [
+    {
+      "name": "pg_stat_statements",
+      "installed": "1.11",
+      "available": "1.11"
+    },
+    {
+      "name": "plpgsql",
+      "installed": "1.0",
+      "available": "1.0"
+    }
+  ],
+  "databases": [
+    {
+      "datname": "postgres",
+      "datallowconn": true,
+      "xid_age": 89,
+      "mxid_age": 0,
+      "bytes": 164378291,
+      "numbackends": 2,
+      "xact_commit": 9534,
+      "xact_rollback": 0,
+      "blks_read": 12368,
+      "blks_hit": 25329616,
+      "temp_files": 10,
+      "temp_bytes": 71936320,
+      "deadlocks": 0,
+      "conflicts": 0,
+      "stats_reset": null
+    },
+    {
+      "datname": "template0",
+      "datallowconn": false,
+      "xid_age": 89,
+      "mxid_age": 0,
+      "bytes": 7602703,
+      "numbackends": 0,
+      "xact_commit": 0,
+      "xact_rollback": 0,
+      "blks_read": 0,
+      "blks_hit": 0,
+      "temp_files": 0,
+      "temp_bytes": 0,
+      "deadlocks": 0,
+      "conflicts": 0,
+      "stats_reset": null
+    },
+    {
+      "datname": "template1",
+      "datallowconn": true,
+      "xid_age": 89,
+      "mxid_age": 0,
+      "bytes": 7837363,
+      "numbackends": 0,
+      "xact_commit": 926,
+      "xact_rollback": 0,
+      "blks_read": 948,
+      "blks_hit": 95155,
+      "temp_files": 0,
+      "temp_bytes": 0,
+      "deadlocks": 0,
+      "conflicts": 0,
+      "stats_reset": null
+    }
+  ],
+  "activity_summary": [
+    {
+      "backend_type": "walwriter",
+      "state": "",
+      "usename": null,
+      "application_name": "",
+      "n": 1,
+      "max_xact_age_s": null,
+      "max_state_age_s": null
+    },
+    {
+      "backend_type": "background writer",
+      "state": "",
+      "usename": null,
+      "application_name": "",
+      "n": 1,
+      "max_xact_age_s": null,
+      "max_state_age_s": null
+    },
+    {
+      "backend_type": "client backend",
+      "state": "idle in transaction",
+      "usename": "postgres",
+      "application_name": "psql",
+      "n": 1,
+      "max_xact_age_s": 176,
+      "max_state_age_s": 176
+    },
+    {
+      "backend_type": "autovacuum launcher",
+      "state": "",
+      "usename": null,
+      "application_name": "",
+      "n": 1,
+      "max_xact_age_s": null,
+      "max_state_age_s": null
+    },
+    {
+      "backend_type": "checkpointer",
+      "state": "",
+      "usename": null,
+      "application_name": "",
+      "n": 1,
+      "max_xact_age_s": null,
+      "max_state_age_s": null
+    },
+    {
+      "backend_type": "logical replication launcher",
+      "state": "",
+      "usename": "postgres",
+      "application_name": "",
+      "n": 1,
+      "max_xact_age_s": null,
+      "max_state_age_s": null
+    }
+  ],
+  "activity_top": [
+    {
+      "pid": 3379,
+      "usename": "postgres",
+      "application_name": "psql",
+      "backend_type": "client backend",
+      "state": "idle in transaction",
+      "wait_event_type": "Client",
+      "wait_event": "ClientRead",
+      "xact_age_s": 176,
+      "query_age_s": 176,
+      "state_age_s": 176,
+      "xmin_age": null,
+      "blocked_by_n": 0,
+      "blocked_by": [],
+      "query": "SELECT txid_current();"
+    }
+  ],
+  "prepared_xacts": [],
+  "slots": [
+    {
+      "slot_name": "old_cdc",
+      "slot_type": "logical",
+      "plugin": "pgoutput",
+      "database": "postgres",
+      "active": false,
+      "temporary": false,
+      "wal_status": "reserved",
+      "safe_wal_size": null,
+      "xmin_age": null,
+      "catalog_xmin_age": 10,
+      "retained_bytes": 27106080
+    }
+  ],
+  "replication": [],
+  "standby": {
+    "replay_delay_s": null,
+    "conflicts": {
+      "datid": "5",
+      "datname": "postgres",
+      "confl_tablespace": 0,
+      "confl_lock": 0,
+      "confl_snapshot": 0,
+      "confl_bufferpin": 0,
+      "confl_deadlock": 0,
+      "confl_active_logicalslot": 0
+    }
+  },
+  "subscriptions": [],
+  "wal_stats": {
+    "wal_records": 3442145,
+    "wal_fpi": 2788,
+    "wal_bytes": 341850433,
+    "wal_buffers_full": 30730,
+    "wal_write": 31620,
+    "wal_sync": 152,
+    "wal_write_time": 0,
+    "wal_sync_time": 0,
+    "stats_reset": "2026-12-02T19:07:22.093098+00:00"
+  },
+  "wal_dir": {
+    "bytes": 352321536,
+    "files": 21
+  },
+  "archiver": {
+    "archived_count": 0,
+    "last_archived_wal": null,
+    "last_archived_time": null,
+    "failed_count": 0,
+    "last_failed_wal": null,
+    "last_failed_time": null,
+    "stats_reset": "2026-12-02T19:07:22.093098+00:00"
+  },
+  "checkpoints": {
+    "timed": 0,
+    "requested": 1,
+    "write_ms": 1,
+    "sync_ms": 1,
+    "buffers": 0,
+    "stats_reset": "2026-12-02T19:07:22.093098+00:00"
+  },
+  "io": [
+    {
+      "backend_type": "client backend",
+      "object": "relation",
+      "context": "bulkread",
+      "reads": 1183,
+      "writes": 1183,
+      "extends": null,
+      "hits": 4886917,
+      "evictions": 1183,
+      "fsyncs": null
+    },
+    {
+      "backend_type": "client backend",
+      "object": "relation",
+      "context": "normal",
+      "reads": 4657,
+      "writes": 3426,
+      "extends": 17894,
+      "hits": 11514431,
+      "evictions": 5766,
+      "fsyncs": 0
+    },
+    {
+      "backend_type": "client backend",
+      "object": "relation",
+      "context": "vacuum",
+      "reads": 1844,
+      "writes": 1356,
+      "extends": 0,
+      "hits": 39550,
+      "evictions": 166,
+      "fsyncs": null
+    },
+    {
+      "backend_type": "autovacuum launcher",
+      "object": "relation",
+      "context": "normal",
+      "reads": 1,
+      "writes": 0,
+      "extends": null,
+      "hits": 0,
+      "evictions": 0,
+      "fsyncs": 0
+    },
+    {
+      "backend_type": "autovacuum worker",
+      "object": "relation",
+      "context": "normal",
+      "reads": 323,
+      "writes": 40,
+      "extends": 12,
+      "hits": 11171,
+      "evictions": 145,
+      "fsyncs": 0
+    },
+    {
+      "backend_type": "autovacuum worker",
+      "object": "relation",
+      "context": "vacuum",
+      "reads": 759,
+      "writes": 448,
+      "extends": 0,
+      "hits": 2220,
+      "evictions": 286,
+      "fsyncs": null
+    },
+    {
+      "backend_type": "background worker",
+      "object": "relation",
+      "context": "bulkread",
+      "reads": 2097,
+      "writes": 2094,
+      "extends": null,
+      "hits": 7161715,
+      "evictions": 2097,
+      "fsyncs": null
+    },
+    {
+      "backend_type": "background worker",
+      "object": "relation",
+      "context": "normal",
+      "reads": 920,
+      "writes": 911,
+      "extends": 0,
+      "hits": 1802570,
+      "evictions": 916,
+      "fsyncs": 0
+    },
+    {
+      "backend_type": "background worker",
+      "object": "relation",
+      "context": "vacuum",
+      "reads": 1079,
+      "writes": 559,
+      "extends": 0,
+      "hits": 432,
+      "evictions": 505,
+      "fsyncs": null
+    },
+    {
+      "backend_type": "standalone backend",
+      "object": "relation",
+      "context": "bulkwrite",
+      "reads": 0,
+      "writes": 0,
+      "extends": 8,
+      "hits": 7,
+      "evictions": 0,
+      "fsyncs": null
+    },
+    {
+      "backend_type": "standalone backend",
+      "object": "relation",
+      "context": "normal",
+      "reads": 537,
+      "writes": 1023,
+      "extends": 674,
+      "hits": 90495,
+      "evictions": 0,
+      "fsyncs": 0
+    },
+    {
+      "backend_type": "standalone backend",
+      "object": "relation",
+      "context": "vacuum",
+      "reads": 9,
+      "writes": 0,
+      "extends": 0,
+      "hits": 927,
+      "evictions": 0,
+      "fsyncs": null
+    },
+    {
+      "backend_type": "background writer",
+      "object": "relation",
+      "context": "normal",
+      "reads": null,
+      "writes": 7021,
+      "extends": null,
+      "hits": null,
+      "evictions": null,
+      "fsyncs": 0
+    }
+  ],
+  "locks": [
+    {
+      "mode": "ExclusiveLock",
+      "granted": true,
+      "n": 3
+    },
+    {
+      "mode": "AccessShareLock",
+      "granted": true,
+      "n": 1
+    }
+  ],
+  "tables": [
+    {
+      "relid": 16438,
+      "schema": "public",
+      "name": "orders",
+      "relkind": "r",
+      "relpersistence": "p",
+      "relispartition": false,
+      "reltuples": 400000,
+      "relpages": 10910,
+      "total_bytes": 121257984,
+      "table_bytes": 89374720,
+      "toast_bytes": 8192,
+      "index_bytes": 31825920,
+      "xid_age": 65,
+      "mxid_age": 0,
+      "reloptions": [
+        "autovacuum_enabled=false"
+      ],
+      "rls": false,
+      "has_pk": true,
+      "seq_scan": 3312,
+      "seq_tup_read": 442400000,
+      "idx_scan": 300300,
+      "n_tup_ins": 450000,
+      "n_tup_upd": 200000,
+      "n_tup_del": 0,
+      "n_tup_hot_upd": 0,
+      "n_live_tup": 450000,
+      "n_dead_tup": 0,
+      "n_mod_since_analyze": 50000,
+      "last_vacuum": "2026-12-02T19:11:22.593005+00:00",
+      "last_autovacuum": null,
+      "last_analyze": "2026-12-02T19:11:22.634212+00:00",
+      "last_autoanalyze": null,
+      "vacuum_count": 1,
+      "autovacuum_count": 0,
+      "analyze_count": 2,
+      "autoanalyze_count": 0,
+      "heap_blks_read": 3285,
+      "heap_blks_hit": 14648101,
+      "idx_blks_read": 3522,
+      "idx_blks_hit": 3153905
+    },
+    {
+      "relid": 16456,
+      "schema": "public",
+      "name": "order_items",
+      "relkind": "r",
+      "relpersistence": "p",
+      "relispartition": false,
+      "reltuples": 300000,
+      "relpages": 1911,
+      "total_bytes": 29212672,
+      "table_bytes": 15654912,
+      "toast_bytes": 8192,
+      "index_bytes": 13516800,
+      "xid_age": 59,
+      "mxid_age": 0,
+      "reloptions": null,
+      "rls": false,
+      "has_pk": true,
+      "seq_scan": 2206,
+      "seq_tup_read": 330900000,
+      "idx_scan": 0,
+      "n_tup_ins": 300000,
+      "n_tup_upd": 0,
+      "n_tup_del": 0,
+      "n_tup_hot_upd": 0,
+      "n_live_tup": 300000,
+      "n_dead_tup": 0,
+      "n_mod_since_analyze": 0,
+      "last_vacuum": null,
+      "last_autovacuum": "2026-12-02T19:08:23.160103+00:00",
+      "last_analyze": "2026-12-02T19:08:01.569847+00:00",
+      "last_autoanalyze": null,
+      "vacuum_count": 0,
+      "autovacuum_count": 1,
+      "analyze_count": 1,
+      "autoanalyze_count": 0,
+      "heap_blks_read": 1915,
+      "heap_blks_hit": 2715475,
+      "idx_blks_read": 827,
+      "idx_blks_hit": 451846
+    },
+    {
+      "relid": 16428,
+      "schema": "public",
+      "name": "customers",
+      "relkind": "r",
+      "relpersistence": "p",
+      "relispartition": false,
+      "reltuples": 50000,
+      "relpages": 368,
+      "total_bytes": 4194304,
+      "table_bytes": 3014656,
+      "toast_bytes": 8192,
+      "index_bytes": 1138688,
+      "xid_age": 67,
+      "mxid_age": 0,
+      "reloptions": null,
+      "rls": false,
+      "has_pk": true,
+      "seq_scan": 2,
+      "seq_tup_read": 50000,
+      "idx_scan": 450002,
+      "n_tup_ins": 50000,
+      "n_tup_upd": 0,
+      "n_tup_del": 0,
+      "n_tup_hot_upd": 0,
+      "n_live_tup": 50000,
+      "n_dead_tup": 0,
+      "n_mod_since_analyze": 0,
+      "last_vacuum": null,
+      "last_autovacuum": "2026-12-02T19:08:23.353206+00:00",
+      "last_analyze": "2026-12-02T19:08:01.639125+00:00",
+      "last_autoanalyze": null,
+      "vacuum_count": 0,
+      "autovacuum_count": 1,
+      "analyze_count": 1,
+      "autoanalyze_count": 0,
+      "heap_blks_read": 778,
+      "heap_blks_hit": 1001433,
+      "idx_blks_read": 143,
+      "idx_blks_hit": 999596
+    },
+    {
+      "relid": 16469,
+      "schema": "public",
+      "name": "events",
+      "relkind": "r",
+      "relpersistence": "p",
+      "relispartition": false,
+      "reltuples": 20000,
+      "relpages": 187,
+      "total_bytes": 1572864,
+      "table_bytes": 1531904,
+      "toast_bytes": 8192,
+      "index_bytes": 0,
+      "xid_age": 57,
+      "mxid_age": 0,
+      "reloptions": null,
+      "rls": false,
+      "has_pk": false,
+      "seq_scan": 0,
+      "seq_tup_read": 0,
+      "idx_scan": null,
+      "n_tup_ins": 20000,
+      "n_tup_upd": 0,
+      "n_tup_del": 0,
+      "n_tup_hot_upd": 0,
+      "n_live_tup": 20000,
+      "n_dead_tup": 0,
+      "n_mod_since_analyze": 0,
+      "last_vacuum": null,
+      "last_autovacuum": "2026-12-02T19:08:23.210828+00:00",
+      "last_analyze": "2026-12-02T19:08:01.597279+00:00",
+      "last_autoanalyze": "2026-12-02T19:08:23.247995+00:00",
+      "vacuum_count": 0,
+      "autovacuum_count": 1,
+      "analyze_count": 1,
+      "autoanalyze_count": 1,
+      "heap_blks_read": 190,
+      "heap_blks_hit": 20934,
+      "idx_blks_read": null,
+      "idx_blks_hit": null
+    }
+  ],
+  "bloat": [
+    {
+      "schema": "public",
+      "name": "orders",
+      "relpages": 10910,
+      "expected_pages": 6905
+    },
+    {
+      "schema": "public",
+      "name": "order_items",
+      "relpages": 1911,
+      "expected_pages": 1837
+    }
+  ],
+  "indexes": [
+    {
+      "indexrelid": 16445,
+      "relid": 16438,
+      "schema": "public",
+      "table_name": "orders",
+      "name": "orders_pkey",
+      "method": "btree",
+      "bytes": 19103744,
+      "idx_scan": 300000,
+      "idx_tup_read": 300000,
+      "idx_tup_fetch": 300000,
+      "is_unique": true,
+      "is_primary": true,
+      "is_valid": true,
+      "is_ready": true,
+      "backs_constraint": true,
+      "indkey": "1",
+      "indclass": "1978",
+      "exprs": "",
+      "pred": "",
+      "def": "CREATE UNIQUE INDEX orders_pkey ON public.orders USING btree (id)",
+      "idx_blks_read": 1621,
+      "idx_blks_hit": 2106847
+    },
+    {
+      "indexrelid": 16452,
+      "relid": 16438,
+      "schema": "public",
+      "table_name": "orders",
+      "name": "orders_customer_idx",
+      "method": "btree",
+      "bytes": 7634944,
+      "idx_scan": 300,
+      "idx_tup_read": 2700,
+      "idx_tup_fetch": 0,
+      "is_unique": false,
+      "is_primary": false,
+      "is_valid": true,
+      "is_ready": true,
+      "backs_constraint": false,
+      "indkey": "2",
+      "indclass": "1978",
+      "exprs": "",
+      "pred": "",
+      "def": "CREATE INDEX orders_customer_idx ON public.orders USING btree (customer_id)",
+      "idx_blks_read": 1417,
+      "idx_blks_hit": 751064
+    },
+    {
+      "indexrelid": 16462,
+      "relid": 16456,
+      "schema": "public",
+      "table_name": "order_items",
+      "name": "order_items_pkey",
+      "method": "btree",
+      "bytes": 6758400,
+      "idx_scan": 0,
+      "idx_tup_read": 0,
+      "idx_tup_fetch": 0,
+      "is_unique": true,
+      "is_primary": true,
+      "is_valid": true,
+      "is_ready": true,
+      "backs_constraint": true,
+      "indkey": "1",
+      "indclass": "3124",
+      "exprs": "",
+      "pred": "",
+      "def": "CREATE UNIQUE INDEX order_items_pkey ON public.order_items USING btree (id)",
+      "idx_blks_read": 3,
+      "idx_blks_hit": 451846
+    },
+    {
+      "indexrelid": 16485,
+      "relid": 16456,
+      "schema": "public",
+      "table_name": "order_items",
+      "name": "order_items_order_id_idx",
+      "method": "btree",
+      "bytes": 6758400,
+      "idx_scan": 0,
+      "idx_tup_read": 0,
+      "idx_tup_fetch": 0,
+      "is_unique": false,
+      "is_primary": false,
+      "is_valid": true,
+      "is_ready": true,
+      "backs_constraint": false,
+      "indkey": "2",
+      "indclass": "1978",
+      "exprs": "",
+      "pred": "",
+      "def": "CREATE INDEX order_items_order_id_idx ON public.order_items USING btree (order_id)",
+      "idx_blks_read": 824,
+      "idx_blks_hit": 0
+    },
+    {
+      "indexrelid": 16454,
+      "relid": 16438,
+      "schema": "public",
+      "table_name": "orders",
+      "name": "orders_note_idx",
+      "method": "btree",
+      "bytes": 5087232,
+      "idx_scan": 0,
+      "idx_tup_read": 0,
+      "idx_tup_fetch": 0,
+      "is_unique": false,
+      "is_primary": false,
+      "is_valid": true,
+      "is_ready": true,
+      "backs_constraint": false,
+      "indkey": "4",
+      "indclass": "3126",
+      "exprs": "",
+      "pred": "",
+      "def": "CREATE INDEX orders_note_idx ON public.orders USING btree (note)",
+      "idx_blks_read": 484,
+      "idx_blks_hit": 295994
+    },
+    {
+      "indexrelid": 16435,
+      "relid": 16428,
+      "schema": "public",
+      "table_name": "customers",
+      "name": "customers_pkey",
+      "method": "btree",
+      "bytes": 1138688,
+      "idx_scan": 450002,
+      "idx_tup_read": 450002,
+      "idx_tup_fetch": 450000,
+      "is_unique": true,
+      "is_primary": true,
+      "is_valid": true,
+      "is_ready": true,
+      "backs_constraint": true,
+      "indkey": "1",
+      "indclass": "1978",
+      "exprs": "",
+      "pred": "",
+      "def": "CREATE UNIQUE INDEX customers_pkey ON public.customers USING btree (id)",
+      "idx_blks_read": 143,
+      "idx_blks_hit": 999596
+    }
+  ],
+  "fk_unindexed": [],
+  "sequences": [
+    {
+      "schema": "public",
+      "name": "customers_id_seq",
+      "data_type": "integer",
+      "last_value": 50000,
+      "max_value": 2147483647,
+      "increment_by": 1,
+      "table_name": "customers",
+      "column_name": "id",
+      "column_type": "integer"
+    },
+    {
+      "schema": "public",
+      "name": "order_items_id_seq",
+      "data_type": "bigint",
+      "last_value": 300000,
+      "max_value": 9223372036854775807,
+      "increment_by": 1,
+      "table_name": "order_items",
+      "column_name": "id",
+      "column_type": "bigint"
+    },
+    {
+      "schema": "public",
+      "name": "orders_id_seq",
+      "data_type": "integer",
+      "last_value": 1900050000,
+      "max_value": 2147483647,
+      "increment_by": 1,
+      "table_name": "orders",
+      "column_name": "id",
+      "column_type": "integer"
+    }
+  ],
+  "column_types": [
+    {
+      "schema": "public",
+      "table_name": "customers",
+      "column_name": "created_at",
+      "type": "timestamp without time zone"
+    },
+    {
+      "schema": "public",
+      "table_name": "events",
+      "column_name": "occurred_at",
+      "type": "timestamp without time zone"
+    },
+    {
+      "schema": "public",
+      "table_name": "orders",
+      "column_name": "created_at",
+      "type": "timestamp without time zone"
+    },
+    {
+      "schema": "public",
+      "table_name": "orders",
+      "column_name": "payload",
+      "type": "json"
+    }
+  ],
+  "extended_stats": {
+    "count": 0
+  },
+  "roles": [
+    {
+      "rolname": "app_admin",
+      "rolsuper": true,
+      "rolcreaterole": false,
+      "rolcreatedb": false,
+      "rolreplication": false,
+      "rolbypassrls": false,
+      "rolcanlogin": true,
+      "rolvaliduntil": null,
+      "rolconnlimit": -1
+    },
+    {
+      "rolname": "postgres",
+      "rolsuper": true,
+      "rolcreaterole": true,
+      "rolcreatedb": true,
+      "rolreplication": true,
+      "rolbypassrls": true,
+      "rolcanlogin": true,
+      "rolvaliduntil": null,
+      "rolconnlimit": -1
+    }
+  ],
+  "public_schema": {
+    "exists": true,
+    "public_can_create": false
+  },
+  "hba": [
+    {
+      "line_number": 117,
+      "type": "local",
+      "database": [
+        "all"
+      ],
+      "user_name": [
+        "all"
+      ],
+      "address": null,
+      "netmask": null,
+      "auth_method": "trust",
+      "error": null
+    },
+    {
+      "line_number": 119,
+      "type": "host",
+      "database": [
+        "all"
+      ],
+      "user_name": [
+        "all"
+      ],
+      "address": "127.0.0.1",
+      "netmask": "255.255.255.255",
+      "auth_method": "trust",
+      "error": null
+    },
+    {
+      "line_number": 121,
+      "type": "host",
+      "database": [
+        "all"
+      ],
+      "user_name": [
+        "all"
+      ],
+      "address": "::1",
+      "netmask": "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+      "auth_method": "trust",
+      "error": null
+    },
+    {
+      "line_number": 124,
+      "type": "local",
+      "database": [
+        "replication"
+      ],
+      "user_name": [
+        "all"
+      ],
+      "address": null,
+      "netmask": null,
+      "auth_method": "trust",
+      "error": null
+    },
+    {
+      "line_number": 125,
+      "type": "host",
+      "database": [
+        "replication"
+      ],
+      "user_name": [
+        "all"
+      ],
+      "address": "127.0.0.1",
+      "netmask": "255.255.255.255",
+      "auth_method": "trust",
+      "error": null
+    },
+    {
+      "line_number": 126,
+      "type": "host",
+      "database": [
+        "replication"
+      ],
+      "user_name": [
+        "all"
+      ],
+      "address": "::1",
+      "netmask": "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+      "auth_method": "trust",
+      "error": null
+    },
+    {
+      "line_number": 128,
+      "type": "host",
+      "database": [
+        "all"
+      ],
+      "user_name": [
+        "all"
+      ],
+      "address": "all",
+      "netmask": null,
+      "auth_method": "scram-sha-256",
+      "error": null
+    }
+  ],
+  "statements": [
+    {
+      "queryid": "-496292007361859637",
+      "role": "postgres",
+      "calls": 1101,
+      "total_ms": 12378.29024100001,
+      "mean_ms": 11.242770427792916,
+      "rows": 1101,
+      "shared_blks_hit": 12008630,
+      "shared_blks_read": 3280,
+      "temp_blks_written": 0,
+      "query": "SELECT count(*) FROM orders WHERE status = $1"
+    },
+    {
+      "queryid": "349662820053640777",
+      "role": "postgres",
+      "calls": 1101,
+      "total_ms": 9107.045261000003,
+      "mean_ms": 8.271612407811068,
+      "rows": 1101,
+      "shared_blks_hit": 2102100,
+      "shared_blks_read": 1911,
+      "temp_blks_written": 0,
+      "query": "SELECT count(*) FROM order_items WHERE sku = $1"
+    },
+    {
+      "queryid": "-5170602171036863946",
+      "role": "postgres",
+      "calls": 1,
+      "total_ms": 1990.74071,
+      "mean_ms": 1990.74071,
+      "rows": 200000,
+      "shared_blks_hit": 3086901,
+      "shared_blks_read": 935,
+      "temp_blks_written": 0,
+      "query": "UPDATE orders SET status = $1 WHERE id % $2 = $3"
+    },
+    {
+      "queryid": "5922260127779861640",
+      "role": "postgres",
+      "calls": 1,
+      "total_ms": 1723.684334,
+      "mean_ms": 1723.684334,
+      "rows": 400000,
+      "shared_blks_hit": 3368077,
+      "shared_blks_read": 6,
+      "temp_blks_written": 684,
+      "query": "INSERT INTO orders (customer_id, status, note, payload) SELECT $1 + (g % $2), CASE WHEN g % $3 = $4 THEN $5 ELSE $6 END, repeat($7, $8), $9::json FROM generate_"
+    },
+    {
+      "queryid": "155946521219332760",
+      "role": "postgres",
+      "calls": 1,
+      "total_ms": 1290.173125,
+      "mean_ms": 1290.173125,
+      "rows": 300000,
+      "shared_blks_hit": 2855738,
+      "shared_blks_read": 4,
+      "temp_blks_written": 513,
+      "query": "INSERT INTO order_items (order_id, sku, qty) SELECT $1 + (g % $2), $3 || (g % $4), $5 + g % $6 FROM generate_series($7, $8) g"
+    },
+    {
+      "queryid": "2150325423679724817",
+      "role": "postgres",
+      "calls": 1,
+      "total_ms": 259.288,
+      "mean_ms": 259.288,
+      "rows": 50000,
+      "shared_blks_hit": 654029,
+      "shared_blks_read": 526,
+      "temp_blks_written": 0,
+      "query": "INSERT INTO orders (customer_id, status) SELECT $1 + g % $2, $3 FROM generate_series($4, $5) g"
+    },
+    {
+      "queryid": "1498711483175839800",
+      "role": "postgres",
+      "calls": 1,
+      "total_ms": 196.824751,
+      "mean_ms": 196.824751,
+      "rows": 0,
+      "shared_blks_hit": 18460,
+      "shared_blks_read": 298,
+      "temp_blks_written": 0,
+      "query": "ANALYZE"
+    },
+    {
+      "queryid": "7308424603257225681",
+      "role": "postgres",
+      "calls": 1,
+      "total_ms": 110.759083,
+      "mean_ms": 110.759083,
+      "rows": 0,
+      "shared_blks_hit": 41640,
+      "shared_blks_read": 2705,
+      "temp_blks_written": 0,
+      "query": "VACUUM (ANALYZE) orders"
+    },
+    {
+      "queryid": "-3377379502483900011",
+      "role": "postgres",
+      "calls": 1,
+      "total_ms": 97.868958,
+      "mean_ms": 97.868958,
+      "rows": 10,
+      "shared_blks_hit": 10913,
+      "shared_blks_read": 368,
+      "temp_blks_written": 0,
+      "query": "SELECT c.email, count(*) FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY 1 ORDER BY 2 DESC LIMIT $1"
+    },
+    {
+      "queryid": "5934437257124613479",
+      "role": "postgres",
+      "calls": 1,
+      "total_ms": 87.03025,
+      "mean_ms": 87.03025,
+      "rows": 0,
+      "shared_blks_hit": 4185,
+      "shared_blks_read": 833,
+      "temp_blks_written": 734,
+      "query": "CREATE INDEX CONCURRENTLY order_items_order_id_idx ON order_items (order_id)"
+    },
+    {
+      "queryid": "-1748951052683504086",
+      "role": "postgres",
+      "calls": 1,
+      "total_ms": 82.38425,
+      "mean_ms": 82.38425,
+      "rows": 0,
+      "shared_blks_hit": 7434,
+      "shared_blks_read": 0,
+      "temp_blks_written": 4893,
+      "query": "CREATE INDEX orders_note_idx ON orders (note)"
+    },
+    {
+      "queryid": "-8282488717743394875",
+      "role": "postgres",
+      "calls": 1,
+      "total_ms": 76.53295899999999,
+      "mean_ms": 76.53295899999999,
+      "rows": 50000,
+      "shared_blks_hit": 200487,
+      "shared_blks_read": 1,
+      "temp_blks_written": 0,
+      "query": "INSERT INTO customers (email) SELECT $1 || g || $2 FROM generate_series($3, $4) g"
+    },
+    {
+      "queryid": "5995490298396580349",
+      "role": "postgres",
+      "calls": 1,
+      "total_ms": 60.863458,
+      "mean_ms": 60.863458,
+      "rows": 0,
+      "shared_blks_hit": 7393,
+      "shared_blks_read": 0,
+      "temp_blks_written": 979,
+      "query": "CREATE INDEX orders_customer_idx ON orders (customer_id)"
+    },
+    {
+      "queryid": "-8300359569558422217",
+      "role": "postgres",
+      "calls": 1,
+      "total_ms": 57.374917,
+      "mean_ms": 57.374917,
+      "rows": 0,
+      "shared_blks_hit": 7393,
+      "shared_blks_read": 0,
+      "temp_blks_written": 979,
+      "query": "CREATE INDEX orders_customer_idx2 ON orders (customer_id)"
+    },
+    {
+      "queryid": "-2684317773273612309",
+      "role": "postgres",
+      "calls": 1,
+      "total_ms": 28.014042,
+      "mean_ms": 28.014042,
+      "rows": 20000,
+      "shared_blks_hit": 20370,
+      "shared_blks_read": 0,
+      "temp_blks_written": 0,
+      "query": "INSERT INTO events SELECT now() - (g || $1)::interval, $2 || (g % $3), md5(g::text) FROM generate_series($4, $5) g"
+    },
+    {
+      "queryid": "-3790038546857850628",
+      "role": "postgres",
+      "calls": 1,
+      "total_ms": 19.37925,
+      "mean_ms": 19.37925,
+      "rows": 0,
+      "shared_blks_hit": 3434,
+      "shared_blks_read": 124,
+      "temp_blks_written": 0,
+      "query": "CREATE EXTENSION IF NOT EXISTS pg_stat_statements"
+    },
+    {
+      "queryid": "-2328705345741096759",
+      "role": "postgres",
+      "calls": 301,
+      "total_ms": 4.109600999999998,
+      "mean_ms": 0.013653159468438538,
+      "rows": 2708,
+      "shared_blks_hit": 3563,
+      "shared_blks_read": 0,
+      "temp_blks_written": 0,
+      "query": "SELECT * FROM orders WHERE customer_id = $1"
+    },
+    {
+      "queryid": "2403681111309852769",
+      "role": "postgres",
+      "calls": 1,
+      "total_ms": 3.9087920000000005,
+      "mean_ms": 3.9087920000000005,
+      "rows": 1,
+      "shared_blks_hit": 0,
+      "shared_blks_read": 0,
+      "temp_blks_written": 0,
+      "query": "SELECT pg_create_logical_replication_slot($1, $2)"
+    },
+    {
+      "queryid": "6980627720718340056",
+      "role": "postgres",
+      "calls": 1,
+      "total_ms": 3.091417,
+      "mean_ms": 3.091417,
+      "rows": 0,
+      "shared_blks_hit": 9,
+      "shared_blks_read": 4,
+      "temp_blks_written": 0,
+      "query": "CREATE ROLE app_admin LOGIN SUPERUSER PASSWORD 'not-used'"
+    },
+    {
+      "queryid": "-1003031388082890961",
+      "role": "postgres",
+      "calls": 1,
+      "total_ms": 3.045167,
+      "mean_ms": 3.045167,
+      "rows": 0,
+      "shared_blks_hit": 313,
+      "shared_blks_read": 14,
+      "temp_blks_written": 0,
+      "query": "DROP INDEX CONCURRENTLY orders_customer_idx2"
+    },
+    {
+      "queryid": "4575862574903126761",
+      "role": "postgres",
+      "calls": 1,
+      "total_ms": 1.32275,
+      "mean_ms": 1.32275,
+      "rows": 0,
+      "shared_blks_hit": 678,
+      "shared_blks_read": 33,
+      "temp_blks_written": 0,
+      "query": "CREATE TABLE customers (id serial PRIMARY KEY, email text NOT NULL, created_at timestamp NOT NULL DEFAULT now())"
+    },
+    {
+      "queryid": "5128841515876744661",
+      "role": "postgres",
+      "calls": 1,
+      "total_ms": 1.017291,
+      "mean_ms": 1.017291,
+      "rows": 0,
+      "shared_blks_hit": 733,
+      "shared_blks_read": 9,
+      "temp_blks_written": 0,
+      "query": "CREATE TABLE orders (id serial PRIMARY KEY, customer_id int NOT NULL REFERENCES customers(id), status text NOT NULL, note text, payload json, created_at timesta"
+    },
+    {
+      "queryid": "5908698274439244447",
+      "role": "postgres",
+      "calls": 5,
+      "total_ms": 0.733541,
+      "mean_ms": 0.1467082,
+      "rows": 5,
+      "shared_blks_hit": 0,
+      "shared_blks_read": 0,
+      "temp_blks_written": 0,
+      "query": "SELECT json_build_object($1, sum(size), $2, count(*)) FROM pg_ls_waldir()"
+    },
+    {
+      "queryid": "-6656897209019997388",
+      "role": "postgres",
+      "calls": 1,
+      "total_ms": 0.714917,
+      "mean_ms": 0.714917,
+      "rows": 0,
+      "shared_blks_hit": 668,
+      "shared_blks_read": 0,
+      "temp_blks_written": 0,
+      "query": "CREATE TABLE order_items (id bigserial PRIMARY KEY, order_id int NOT NULL REFERENCES orders(id), sku text NOT NULL, qty int NOT NULL)"
+    },
+    {
+      "queryid": "1297438870591130568",
+      "role": "postgres",
+      "calls": 5,
+      "total_ms": 0.580164,
+      "mean_ms": 0.11603280000000002,
+      "rows": 5,
+      "shared_blks_hit": 60,
+      "shared_blks_read": 0,
+      "temp_blks_written": 0,
+      "query": "SELECT json_build_object($1, num_timed, $2, num_requested, $3, write_time, $4, sync_time, $5, buffers_written, $6, stats_reset) FROM pg_stat_checkpointer"
+    },
+    {
+      "queryid": "-4495112315520037220",
+      "role": "postgres",
+      "calls": 5,
+      "total_ms": 0.47525,
+      "mean_ms": 0.09505,
+      "rows": 5,
+      "shared_blks_hit": 20,
+      "shared_blks_read": 0,
+      "temp_blks_written": 0,
+      "query": "SELECT json_build_object( $1, current_setting($2), $3, current_setting($4)::int, $5, current_database(), $6, current_user, $7, (SELECT rolsuper FROM pg_roles WH"
+    },
+    {
+      "queryid": "1184471010248509851",
+      "role": "postgres",
+      "calls": 5,
+      "total_ms": 0.449583,
+      "mean_ms": 0.0899166,
+      "rows": 5,
+      "shared_blks_hit": 33,
+      "shared_blks_read": 2,
+      "temp_blks_written": 0,
+      "query": "SELECT json_build_object($1, EXISTS (SELECT $2 FROM pg_namespace WHERE nspname = $3), $4, CASE WHEN EXISTS (SELECT $5 FROM pg_namespace WHERE nspname = $6) THEN"
+    },
+    {
+      "queryid": "-5676835886693086500",
+      "role": "postgres",
+      "calls": 1,
+      "total_ms": 0.445166,
+      "mean_ms": 0.445166,
+      "rows": 0,
+      "shared_blks_hit": 250,
+      "shared_blks_read": 0,
+      "temp_blks_written": 0,
+      "query": "CREATE TABLE events (occurred_at timestamp NOT NULL, kind text NOT NULL, body text)"
+    },
+    {
+      "queryid": "1546864606196172865",
+      "role": "postgres",
+      "calls": 5,
+      "total_ms": 0.327709,
+      "mean_ms": 0.0655418,
+      "rows": 5,
+      "shared_blks_hit": 35,
+      "shared_blks_read": 0,
+      "temp_blks_written": 0,
+      "query": "SELECT json_build_object($1, CASE WHEN pg_is_in_recovery() THEN extract($2 FROM now() - pg_last_xact_replay_timestamp()) END, $3, (SELECT row_to_json(c) FROM pg"
+    },
+    {
+      "queryid": "-3186334257126309132",
+      "role": "postgres",
+      "calls": 5,
+      "total_ms": 0.23183299999999998,
+      "mean_ms": 0.046366599999999994,
+      "rows": 5,
+      "shared_blks_hit": 0,
+      "shared_blks_read": 0,
+      "temp_blks_written": 0,
+      "query": "SELECT row_to_json(w) FROM pg_stat_wal w"
+    },
+    {
+      "queryid": "-7190246831130104110",
+      "role": "postgres",
+      "calls": 5,
+      "total_ms": 0.22183399999999998,
+      "mean_ms": 0.0443668,
+      "rows": 5,
+      "shared_blks_hit": 0,
+      "shared_blks_read": 0,
+      "temp_blks_written": 0,
+      "query": "SELECT json_build_object($1, system_identifier::text) FROM pg_control_system()"
+    },
+    {
+      "queryid": "3931667839045649485",
+      "role": "postgres",
+      "calls": 4,
+      "total_ms": 0.178126,
+      "mean_ms": 0.0445315,
+      "rows": 4,
+      "shared_blks_hit": 0,
+      "shared_blks_read": 0,
+      "temp_blks_written": 0,
+      "query": "SELECT row_to_json(i) FROM pg_stat_statements_info i"
+    },
+    {
+      "queryid": "8935319226398215681",
+      "role": "postgres",
+      "calls": 5,
+      "total_ms": 0.16750099999999998,
+      "mean_ms": 0.0335002,
+      "rows": 5,
+      "shared_blks_hit": 0,
+      "shared_blks_read": 0,
+      "temp_blks_written": 0,
+      "query": "SELECT row_to_json(a) FROM pg_stat_archiver a"
+    },
+    {
+      "queryid": "571219868447422895",
+      "role": "postgres",
+      "calls": 5,
+      "total_ms": 0.15374900000000002,
+      "mean_ms": 0.0307498,
+      "rows": 5,
+      "shared_blks_hit": 15,
+      "shared_blks_read": 0,
+      "temp_blks_written": 0,
+      "query": "SELECT json_build_object($1, count(*)) FROM pg_statistic_ext"
+    },
+    {
+      "queryid": "6477271352880829836",
+      "role": "postgres",
+      "calls": 5,
+      "total_ms": 0.12370900000000001,
+      "mean_ms": 0.0247418,
+      "rows": 5,
+      "shared_blks_hit": 5,
+      "shared_blks_read": 0,
+      "temp_blks_written": 0,
+      "query": "SELECT count(*) FROM pg_extension WHERE extname = $1"
+    },
+    {
+      "queryid": "5417284191249330872",
+      "role": "postgres",
+      "calls": 5,
+      "total_ms": 0.098874,
+      "mean_ms": 0.0197748,
+      "rows": 5,
+      "shared_blks_hit": 5,
+      "shared_blks_read": 0,
+      "temp_blks_written": 0,
+      "query": "SELECT string_agg(quote_literal(rolname), $1) FROM pg_roles WHERE rolname IN ($2, $3)"
+    },
+    {
+      "queryid": "-4906069486014956349",
+      "role": "postgres",
+      "calls": 1,
+      "total_ms": 0.093582,
+      "mean_ms": 0.093582,
+      "rows": 3,
+      "shared_blks_hit": 0,
+      "shared_blks_read": 0,
+      "temp_blks_written": 0,
+      "query": "select state, count(*) from pg_stat_activity group by 1"
+    },
+    {
+      "queryid": "7335221679991148407",
+      "role": "postgres",
+      "calls": 5,
+      "total_ms": 0.047086,
+      "mean_ms": 0.0094172,
+      "rows": 5,
+      "shared_blks_hit": 0,
+      "shared_blks_read": 0,
+      "temp_blks_written": 0,
+      "query": "SELECT current_setting($1)"
+    },
+    {
+      "queryid": "2800308901962295548",
+      "role": "postgres",
+      "calls": 1,
+      "total_ms": 0.013625000000000002,
+      "mean_ms": 0.013625000000000002,
+      "rows": 1,
+      "shared_blks_hit": 0,
+      "shared_blks_read": 0,
+      "temp_blks_written": 0,
+      "query": "select $1"
+    },
+    {
+      "queryid": "5185388268750907434",
+      "role": "postgres",
+      "calls": 1,
+      "total_ms": 0.01175,
+      "mean_ms": 0.01175,
+      "rows": 1,
+      "shared_blks_hit": 0,
+      "shared_blks_read": 0,
+      "temp_blks_written": 0,
+      "query": "select version()"
+    },
+    {
+      "queryid": "4003417198352353327",
+      "role": "postgres",
+      "calls": 1,
+      "total_ms": 0.008749999999999999,
+      "mean_ms": 0.008749999999999999,
+      "rows": 1,
+      "shared_blks_hit": 1,
+      "shared_blks_read": 0,
+      "temp_blks_written": 0,
+      "query": "SELECT setval($1, $2)"
+    },
+    {
+      "queryid": "-3560200806914842915",
+      "role": "postgres",
+      "calls": 1,
+      "total_ms": 0.008417,
+      "mean_ms": 0.008417,
+      "rows": 1,
+      "shared_blks_hit": 1,
+      "shared_blks_read": 0,
+      "temp_blks_written": 0,
+      "query": "SELECT $1 FROM pg_database WHERE datname = $2"
+    },
+    {
+      "queryid": "-5382546113403842070",
+      "role": "postgres",
+      "calls": 1,
+      "total_ms": 0.008291999999999999,
+      "mean_ms": 0.008291999999999999,
+      "rows": 1,
+      "shared_blks_hit": 0,
+      "shared_blks_read": 0,
+      "temp_blks_written": 0,
+      "query": "SELECT txid_current()"
+    },
+    {
+      "queryid": "11701968915743190",
+      "role": "postgres",
+      "calls": 1,
+      "total_ms": 0.001625,
+      "mean_ms": 0.001625,
+      "rows": 0,
+      "shared_blks_hit": 0,
+      "shared_blks_read": 0,
+      "temp_blks_written": 0,
+      "query": "BEGIN"
+    }
+  ],
+  "statements_info": {
+    "dealloc": 0,
+    "stats_reset": "2026-12-02T19:07:22.386818+00:00"
+  },
+  "errors": {},
+  "findings": [
+    {
+      "id": "S2",
+      "sev": "critical",
+      "object": "public.orders_id_seq (orders.id integer)",
+      "value": 88.4,
+      "msg": "88.4% of the ID range used: inserts fail at 2147483647. Migrate the column to bigint"
+    },
+    {
+      "id": "X3",
+      "sev": "critical",
+      "object": "pg_hba.conf line 119",
+      "value": "127.0.0.1",
+      "msg": "trust authentication over the network: no password required"
+    },
+    {
+      "id": "X3",
+      "sev": "critical",
+      "object": "pg_hba.conf line 121",
+      "value": "::1",
+      "msg": "trust authentication over the network: no password required"
+    },
+    {
+      "id": "X3",
+      "sev": "critical",
+      "object": "pg_hba.conf line 125",
+      "value": "127.0.0.1",
+      "msg": "trust authentication over the network: no password required"
+    },
+    {
+      "id": "X3",
+      "sev": "critical",
+      "object": "pg_hba.conf line 126",
+      "value": "::1",
+      "msg": "trust authentication over the network: no password required"
+    },
+    {
+      "id": "B1",
+      "sev": "warning",
+      "object": "archive_mode",
+      "value": "off",
+      "msg": "No WAL archiving: no point-in-time recovery unless the platform does backups itself. Confirm how backups are taken"
+    },
+    {
+      "id": "G2",
+      "sev": "warning",
+      "object": "shared_buffers",
+      "value": "128MB",
+      "msg": "shared_buffers is still the 128MB default; typical is ~25% of RAM"
+    },
+    {
+      "id": "I5",
+      "sev": "warning",
+      "object": "public.order_items",
+      "value": 2206,
+      "msg": "2206 sequential scans averaging 150000 rows on a 300000-row table: likely a missing index"
+    },
+    {
+      "id": "K2",
+      "sev": "warning",
+      "object": "pid 3379 (postgres/psql)",
+      "value": 176,
+      "msg": "Idle in transaction for 2 min: holds locks and blocks vacuum cleanup"
+    },
+    {
+      "id": "R1",
+      "sev": "warning",
+      "object": "slot old_cdc",
+      "value": 0,
+      "msg": "Inactive logical slot retains 25 MB of WAL (wal_status reserved): drop it if its consumer is gone"
+    },
+    {
+      "id": "S1",
+      "sev": "warning",
+      "object": "public.events",
+      "value": 20000,
+      "msg": "No primary key: logical replication can't update/delete its rows, and duplicates go unnoticed"
+    },
+    {
+      "id": "X1",
+      "sev": "warning",
+      "object": "role app_admin",
+      "value": null,
+      "msg": "Extra login superuser: apps should not connect as superuser"
+    },
+    {
+      "id": "X4",
+      "sev": "warning",
+      "object": "ssl",
+      "value": "off",
+      "msg": "SSL is off while listening on the network"
+    },
+    {
+      "id": "G4",
+      "sev": "info",
+      "object": "random_page_cost",
+      "value": "4",
+      "msg": "random_page_cost is the spinning-disk default 4; on SSD/cloud storage 1.1 is usual"
+    },
+    {
+      "id": "G5",
+      "sev": "info",
+      "object": "log_min_duration_statement",
+      "value": "-1",
+      "msg": "log_min_duration_statement = -1: this signal is not being recorded"
+    },
+    {
+      "id": "G8",
+      "sev": "info",
+      "object": "maintenance_work_mem",
+      "value": "64MB",
+      "msg": "maintenance_work_mem is the 64MB default: slow index builds and vacuums on large tables"
+    },
+    {
+      "id": "I1",
+      "sev": "info",
+      "object": "public.order_items_order_id_idx",
+      "value": 6,
+      "msg": "No scans yet, 6 MB, but stats history is of unknown length (never reset; server up 0 days): confirm with a later run before dropping"
+    },
+    {
+      "id": "I1",
+      "sev": "info",
+      "object": "public.orders_note_idx",
+      "value": 4,
+      "msg": "No scans yet, 4 MB, but stats history is of unknown length (never reset; server up 0 days): confirm with a later run before dropping"
+    },
+    {
+      "id": "Q1",
+      "sev": "info",
+      "object": "queryid -496292007361859637",
+      "value": 44.8,
+      "msg": "44.8% of total query time (1101 calls, 11.2 ms avg): SELECT count(*) FROM orders WHERE status = $1"
+    },
+    {
+      "id": "Q1",
+      "sev": "info",
+      "object": "queryid 349662820053640777",
+      "value": 33,
+      "msg": "33% of total query time (1101 calls, 8.2 ms avg): SELECT count(*) FROM order_items WHERE sku = $1"
+    },
+    {
+      "id": "S3",
+      "sev": "info",
+      "object": "3 column(s)",
+      "value": "public.customers.created_at, public.events.occurred_at, public.orders.created_at",
+      "msg": "timestamp without time zone: values are ambiguous across time zones; prefer timestamptz"
+    },
+    {
+      "id": "S4",
+      "sev": "info",
+      "object": "1 column(s)",
+      "value": "public.orders.payload",
+      "msg": "json instead of jsonb: no indexing, reparsed on every access"
+    },
+    {
+      "id": "T2",
+      "sev": "info",
+      "object": "public.orders",
+      "value": 0,
+      "msg": "Only 0% HOT updates on an update-heavy table: consider fillfactor 80-90 or fewer indexed columns"
+    },
+    {
+      "id": "W4",
+      "sev": "info",
+      "object": "wal_compression",
+      "value": "off",
+      "msg": "wal_compression is off: full-page images inflate WAL"
+    }
+  ]
+}
