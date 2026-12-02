@@ -43,6 +43,8 @@ No built-in diff exists. Copy the before version to a scratch directory (`git ar
 | Case at 100% in both versions | No headroom: it only guards against regressions. |
 | Δ near zero and the `Skill` grader fails | The skill didn't trigger: fix the `description`, not the body. |
 | Another skill fired instead (check which `Skill` calls the transcript shows) | You measured that skill, not yours. Org-managed and user plugins compete in real use too: sharpen the `description`, or reword the case if the overlap is legitimate. |
+| Graders say "skipped: cost ceiling" | No result: `--max-cost-usd` ran out before judging. Raise it; a run in flight can still overshoot it. |
+| The agent says the sandbox blocked it | Runs are sandboxed, so skills that read the whole machine (home folder, system caches) can't be scored here; test them by hand. |
 | A difference smaller than the noise | No result. 95% noise on a difference of two pass rates is about `2 × sqrt(2·p·(1−p)/n)`, with `n` graded checks per version: at p = 0.75 and n = 360, ±6 points. |
 | A difference above the noise, in one case | Read both transcripts before believing it; find the sentence in the diff that explains it. |
 
