@@ -1,10 +1,13 @@
 #!/usr/bin/env bash
 set -e
-D=$1; rm -rf "$D"; mkdir -p "$D"; cd "$D"
+# Usage: fixture.sh <dir>  -> <dir>/repo plus siblings (remote.git, wt-*)
+#        fixture.sh         -> repo in the current directory, siblings in a temp dir (claude plugin eval scaffold)
+if [ -n "${1:-}" ]; then D=$1; rm -rf "$D"; mkdir -p "$D"; R="$D/repo"; else R=$PWD; D=$(mktemp -d); fi
+cd "$D"
 export GIT_AUTHOR_NAME=T GIT_AUTHOR_EMAIL=t@x GIT_COMMITTER_NAME=T GIT_COMMITTER_EMAIL=t@x
 g(){ git -c push.negotiate=false "$@"; }
 c(){ echo "$1" > "$1"; git add "$1"; GIT_COMMITTER_DATE="${2:-}" GIT_AUTHOR_DATE="${2:-}" git commit -qm "$1"; }
-git init -q --bare -b main remote.git; git init -q -b main repo; cd repo; git remote add origin ../remote.git
+git init -q --bare -b main remote.git; git init -q -b main "$R"; cd "$R"; git remote add origin "$D/remote.git"
 c init 2025-01-01T00:00:00
 git switch -qc feat/merged; c merged1 2025-02-01T00:00:00; git switch -q main; git merge -q --no-ff feat/merged -m "merge feat/merged"
 git switch -qc feat/squash; c sq1; c sq2; git switch -q main; git merge -q --squash feat/squash >/dev/null; git commit -qm "squash feat/squash"
@@ -23,6 +26,6 @@ git tag -a v1.0.0 -m "v1.0.0" main~3; git tag -a v1.1.0 -m "v1.1.0" main; git ta
 git tag @scope/retry@1.0.0 main; git tag latest main
 g push -q origin v1.0.0 v1.1.0 @scope/retry@1.0.0
 git fetch -q --prune --no-prune-tags
-git worktree add -q ../wt-active feat/active; echo dirt >> ../wt-active/active1
-git worktree add -q -b wt/tmp ../wt-gone; rm -rf ../wt-gone
+git worktree add -q "$D/wt-active" feat/active; echo dirt >> "$D/wt-active/active1"
+git worktree add -q -b wt/tmp "$D/wt-gone"; rm -rf "$D/wt-gone"
 echo x > stashme; git add stashme; git stash -q
