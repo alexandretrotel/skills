@@ -11,7 +11,7 @@ When an agent calls this skill on its own (not the user), don't stop to report t
 
 ## 1. Find the skills
 
-Use the skills this session lists (the harness's available skills and their descriptions); that is the source of truth, not your memory of the collection. Consider the skills of this collection: `define-goal`, `discover-solutions`, `choose-solution`, `think-first-principles`, `build-agency`, `derive-skills`, `find-evidence`, `use-official-skills`, `evaluate-skills`, `design-cli`, `design-components`, `summarize-content`, `infer-writing-style`, `clean-git`, `update-dependencies`, `add-linters`, `diagnose-postgres`, `clean-my-mac`. Skills listed in the session but missing here are new: use them too.
+Use the skills this session lists (the harness's available skills and their descriptions); that is the source of truth, not your memory of the collection. Consider the skills of this collection: `define-goal`, `discover-solutions`, `choose-solution`, `think-first-principles`, `build-agency`, `derive-skills`, `find-evidence`, `use-official-skills`, `evaluate-skills`, `design-cli`, `design-components`, `summarize-content`, `infer-writing-style`, `clean-git`, `update-dependencies`, `enforce-code-quality`, `diagnose-postgres`, `clean-my-mac`. Skills listed in the session but missing here are new: use them too.
 
 Workflows (several skills in sequence) are in `references/workflows.md`. Prefer a workflow when the job spans several stages, a single skill when one fits. Habits (skills to run daily, weekly, monthly or yearly) are there too: when you recommend one and the harness can schedule tasks, offer to schedule it.
 

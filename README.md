@@ -58,7 +58,7 @@ In Claude Code, plugin skills are namespaced (`/alexandretrotel:find-evidence`) 
 |---|---|
 | [clean-git](skills/clean-git/) | Removes merged or abandoned local branches, worktrees, stashes and tags with evidence. Never touches the remote. |
 | [update-dependencies](skills/update-dependencies/) | Updates dependencies and toolchain pins in any ecosystem. Respects release-age cutoffs, vets majors, asks before changing runtimes. |
-| [add-linters](skills/add-linters/) | Adds the fastest maintained linter, formatter and quality checks for every file type in a repo (oxlint, oxfmt, fallow, ruff, ty, clippy, golangci-lint, zizmor…), wired into scripts, hooks and CI, with existing issues baselined. |
+| [enforce-code-quality](skills/enforce-code-quality/) | Adds the fastest maintained linter, formatter and quality checks for every file type in a repo (oxlint, oxfmt, fallow, ruff, ty, clippy, golangci-lint, zizmor…), wired into scripts, hooks and CI, with existing issues baselined. |
 | [diagnose-postgres](skills/diagnose-postgres/) | Read-only Postgres health check (indexes, vacuum and wraparound, WAL, replication, locks, schema, security, backups) that saves each run and shows what was resolved, what got worse, and the deadlines. Fixes only what you approve. |
 | [clean-my-mac](skills/clean-my-mac/) | Audits memory, CPU, battery, disk, caches, apps and background processes, then cleans only what you approve. |
 
@@ -79,7 +79,7 @@ Skills that work better together. Run them in order; each one hands its output t
 | Challenge how it's always done | `think-first-principles` rebuilds the options → `find-evidence` checks the 2–3 facts the pick rests on |
 | Build a CLI or UI kit | `use-official-skills` loads the stack's own guidance → `design-cli` or `design-components` → `find-evidence` on the installed APIs |
 | Fix a slow or growing Postgres | `diagnose-postgres` snapshot → `use-official-skills` for the vendor's Postgres skill → apply approved fixes → `diagnose-postgres` again to compare |
-| Keep a repo healthy | `clean-git` → `update-dependencies` → `add-linters` for any file type left unchecked → `use-official-skills` (audit) on CLAUDE.md, rules and local skills |
+| Keep a repo healthy | `clean-git` → `update-dependencies` → `enforce-code-quality` for any file type left unchecked → `use-official-skills` (audit) on CLAUDE.md, rules and local skills |
 | Improve a skill | `summarize-content` tightens the SKILL.md → `evaluate-skills` compares before and after |
 | Automate what you repeat | `derive-skills` finds your routines and the form each needs → build the one you confirm → `evaluate-skills` tests it |
 

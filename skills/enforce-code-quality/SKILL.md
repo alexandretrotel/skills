@@ -1,9 +1,9 @@
 ---
-name: add-linters
+name: enforce-code-quality
 description: Add or modernize linters, formatters and code-quality checks in a project, for every language and file type it contains, picking the most recent, fastest maintained tool for each (oxlint with type-aware rules through tsrs, oxfmt, fallow and react-doctor for JS/TS, or bun fmt and bun check in Bun projects; ruff and ty for Python; clippy with workspace lints, rustfmt, cargo-deny and cargo-shear for Rust; golangci-lint v2 for Go; actionlint and zizmor for GitHub Actions; tombi, rumdl, yamllint, shellcheck, shfmt, hadolint, sqlfluff and squawk, mago, RuboCop, detekt, SwiftLint, clang-tidy and more; typos, betterleaks and osv-scanner everywhere). Detects what exists, keeps what the team chose unless a migration is clearly worth it, configures strict but sane rules, wires scripts, git hooks and CI, baselines existing code so only new issues fail, and runs everything once. Use this whenever the user asks to "add linting", "set up a linter/formatter", "add oxlint", "replace ESLint/Prettier", "code quality", "set up clippy", "ruff", "pre-commit hooks", "lint in CI", "what linters should I use", or starts a new project. Use it even when they name only one language or one tool.
 ---
 
-# Add linters
+# Enforce code quality
 
 Every file type in the repo gets a formatter, a linter and, where the language has them, type checks and deeper analysis (dead code, dependencies, security). Fast tools get run; slow ones get skipped. Picks and settings are in `references/tools.md`.
 
