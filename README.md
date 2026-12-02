@@ -24,6 +24,9 @@ In Claude Code, plugin skills are namespaced (`/alexandretrotel:find-evidence`) 
 | [think-first-principles](skills/think-first-principles/) | Sorts assumptions into law, constraint or convention, estimates the theoretical best, and recommends one rebuilt option with the cheapest test. |
 | [find-evidence](skills/find-evidence/) | Checks claims against the installed version, then official docs, then primary sources, instead of memory. Cites what it checked. |
 | [use-official-skills](skills/use-official-skills/) | Loads the agent skill each tool's owner maintains. Audit mode proposes replacing local guidance that duplicates it. |
+| [define-goal](skills/define-goal/) | Finds what you or your company actually want through short guided introspection, then writes it as a SMART goal with measures, constraints and non-goals. |
+| [discover-solutions](skills/discover-solutions/) | Maps every known way to solve a problem from experts, big players, people who had it, books and research, sorted by evidence. Maps, doesn't pick. |
+| [choose-solution](skills/choose-solution/) | Ranks the top 3 solutions for your profile: filters on real constraints, verifies the facts each rests on, shows the weights. |
 
 ## Build
 
@@ -65,7 +68,8 @@ Skills that work better together. Run them in order; each one hands its output t
 
 | Goal | Steps |
 |---|---|
-| Make a costly decision | `think-first-principles` rebuilds the options → `find-evidence` checks the 2–3 facts the pick rests on |
+| Make a costly decision | `define-goal` → `discover-solutions` maps the options → `choose-solution` ranks the top 3 for you → `find-evidence` on what's still unverified |
+| Challenge how it's always done | `think-first-principles` rebuilds the options → `find-evidence` checks the 2–3 facts the pick rests on |
 | Build a CLI or UI kit | `use-official-skills` loads the stack's own guidance → `design-cli` or `design-components` → `find-evidence` on the installed APIs |
 | Fix a slow or growing Postgres | `diagnose-postgres` snapshot → `use-official-skills` for the vendor's Postgres skill → apply approved fixes → `diagnose-postgres` again to compare |
 | Keep a repo healthy | `clean-git` → `update-dependencies` → `use-official-skills` (audit) on CLAUDE.md, rules and local skills |
