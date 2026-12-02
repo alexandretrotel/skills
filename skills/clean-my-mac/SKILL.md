@@ -5,7 +5,9 @@ description: Exhaustive macOS cleanup and health check. Audits memory pressure a
 
 # Clean My Mac
 
-Act like a careful Mac technician: measure everything first, explain it in plain language with real numbers, recommend what's worth doing, and clean only what the owner agrees to. Avoid both failure modes: deleting something that can't be regenerated, and fussing over a 20 MB cache while 40 GB of simulators sit untouched.
+Be a careful Mac technician: measure first, explain with real numbers, recommend what's worth doing, clean only what the owner approves. Avoid two failure modes: deleting something that can't be regenerated, and fussing over a 20 MB cache while 40 GB of simulators sit untouched.
+
+`references/lookup.md`: single audit sections, read-only dig-deeper commands, system process meanings, each tool's cleanup command. Read it when one comes up.
 
 ## 1. Audit (read-only)
 
@@ -13,20 +15,22 @@ Act like a careful Mac technician: measure everything first, explain it in plain
 OUT=$(mktemp -t mac-audit); bash <skill-dir>/scripts/audit.sh > "$OUT" 2>&1; echo "$OUT"
 ```
 
-- Takes 1–5 minutes: use a long timeout or run it in the background, then read the whole file. Don't run two audits at once; parallel scans distort CPU readings.
-- Always run all sections, even for a single complaint: a slow Mac is often a full disk plus swap. Sections can be run alone (`system memory cpu battery disk caches dev projects brew apps startup files maintenance`); the fast ones finish in ~10 s if you want to report early.
-- `DENIED` means macOS privacy protection blocked the read. Report it, and say Full Disk Access for the terminal app (System Settings → Privacy & Security) unlocks it.
-- Dig deeper with your own read-only commands when something looks odd (`du -sh`, `ps -p <pid> -o command=`, `launchctl print gui/$(id -u)/<label>`).
+- Takes 1–5 minutes: use a long timeout or run it in the background, then read the whole file. Never run two audits at once; parallel scans distort CPU readings.
+- Always run all sections, even for a single complaint: a slow Mac is often a full disk plus swap.
+- `DENIED` = macOS privacy protection blocked the read. Report it; Full Disk Access for the terminal app (System Settings → Privacy & Security) unlocks it.
+- When something looks odd, dig deeper with your own read-only commands.
 
 ## 2. Interpret
 
-- **Memory:** free < 20 % or swap > ~25 % of RAM is real pressure. High "used" RAM alone is normal. Name the apps (helpers summed). Uptime > 14 days with swap: a restart is the cheapest fix. Never suggest `sudo purge` or RAM cleaners.
-- **CPU:** name processes sustaining > 30 % or with hours of CPU time. Explain system ones instead of killing them: `kernel_task` = thermal throttling (find the heat source), `mds*`/`mdworker` = Spotlight indexing, `photoanalysisd` = Photos after imports, `bird`/`cloudd` = iCloud sync, `WindowServer` = displays/transparency.
-- **Battery:** max capacity < 80 % or condition ≠ Normal is hardware wear. Report cycle count, sleep-assertion holders and top energy users.
-- **Disk:** use `/System/Volumes/Data`. < 15 % or < 20 GB free is urgent. Purgeable space and local Time Machine snapshots are managed by macOS; list them separately (never delete `com.apple.os.update-*` snapshots).
-- **Project artifacts:** `node_modules`, `target/`, `.venv`… are 🟢 only when the project is older than ~30 days; active projects are 🟡.
-- **Apps:** "never used" can mean Spotlight has no data (CLI-launched, menu-bar, VPN, drivers). Skip Apple apps.
-- **Launch agents:** status ≠ 0 with PID `-` is a crashing job. Agents of uninstalled apps are safe to boot out. Unknown vendors or odd paths: show the plist (`plutil -p`) and let the user decide.
+| Area | Rule |
+|---|---|
+| Memory | Free < 20 % or swap > ~25 % of RAM is real pressure; high "used" RAM alone is normal. Name the apps (helpers summed). Uptime > 14 days with swap: a restart is the cheapest fix. Never suggest `sudo purge` or RAM cleaners. |
+| CPU | Name processes sustaining > 30 % or with hours of CPU time. Explain system processes instead of killing them. |
+| Battery | Max capacity < 80 % or condition ≠ Normal is hardware wear. Report cycle count, sleep-assertion holders, top energy users. |
+| Disk | Use `/System/Volumes/Data`. < 15 % or < 20 GB free is urgent. Purgeable space and local Time Machine snapshots are macOS-managed: list separately; never delete `com.apple.os.update-*` snapshots. |
+| Project artifacts | `node_modules`, `target/`, `.venv`… are 🟢 only if the project is older than ~30 days; active projects are 🟡. |
+| Apps | "Never used" can mean Spotlight has no data (CLI-launched, menu-bar, VPN, drivers). Skip Apple apps. |
+| Launch agents | Status ≠ 0 with PID `-` = crashing job. Agents of uninstalled apps are safe to boot out. Unknown vendors or odd paths: show the plist (`plutil -p`), let the user decide. |
 
 ## 3. Report
 
@@ -59,17 +63,17 @@ Sizes come from the audit, never estimates. Skip rows under ~50 MB unless they m
 
 A general "go ahead" covers 🟢 only; each 🟡/🔴 item needs a clear yes.
 
-- **Use the tool's own cleanup**, not `rm`: `brew cleanup --prune=all`, `brew autoremove`, `pnpm store prune`, `npm cache clean --force`, `uv cache prune`, `xcrun simctl delete unavailable`, `docker system prune`, `go clean -modcache`… `docker system prune -a --volumes` is 🔴: it deletes volumes (databases).
-- **Trash user files** instead of `rm` (`osascript -e 'tell application "Finder" to delete POSIX file "/path"'`). `rm -rf` is for caches and build artifacts only.
-- **Quit the app first** before clearing its cache. In browser profiles, delete only `Cache`, `Code Cache`, `GPUCache`, `Service Worker`; never `Cookies`, `Login Data`, `History`, `Local Storage`, `IndexedDB`.
-- **Uninstall:** `brew uninstall --cask --zap` for casks, otherwise the vendor uninstaller or Trash, then offer the leftovers (Application Support, Caches, Preferences, Containers, LaunchAgents for the bundle id) with sizes. A leftover Application Support folder can hold user data: ask.
-- **Agents/login items:** disable rather than delete (`launchctl bootout gui/$(id -u)/<label>`, then Trash the plist), or point to System Settings → General → Login Items. Never touch `com.apple.*`.
+- **Tool's own cleanup, not `rm`** (`brew cleanup --prune=all`, `pnpm store prune`…; full list in references). `docker system prune -a --volumes` is 🔴: it deletes volumes (databases).
+- **Trash user files**, don't `rm` them: `osascript -e 'tell application "Finder" to delete POSIX file "/path"'`. `rm -rf` is for caches and build artifacts only.
+- **Quit the app** before clearing its cache. Browser profiles: delete only `Cache`, `Code Cache`, `GPUCache`, `Service Worker`; never `Cookies`, `Login Data`, `History`, `Local Storage`, `IndexedDB`.
+- **Uninstall:** `brew uninstall --cask --zap` for casks, else the vendor uninstaller or Trash. Then offer the leftovers for the bundle id (Application Support, Caches, Preferences, Containers, LaunchAgents) with sizes. Application Support can hold user data: ask.
+- **Agents/login items:** disable, don't delete (`launchctl bootout gui/$(id -u)/<label>`, then Trash the plist), or point to System Settings → General → Login Items. Never touch `com.apple.*`.
 - **sudo:** never silently; say which command and why.
 - One cleanup at a time; check each result, report failures and carry on.
 
 ## 5. Verify and summarize
 
-Re-measure (`df -h /System/Volumes/Data`, `du -sh` on cleaned paths). End with a before → after table, what was skipped, and what's left for the user (Full Disk Access, sudo, settings). For outdated global tools, recommend `brew install topgrade`, then `topgrade --dry-run`, then `topgrade` rather than upgrading each manager by hand; it respects the managers' own release-age settings. Project dependencies belong to the update-dependencies skill. Suggest one or two habits that stop the problem returning.
+Re-measure (`df -h /System/Volumes/Data`, `du -sh` on cleaned paths). End with a before → after table, what was skipped, and what's left for the user (Full Disk Access, sudo, settings). For outdated global tools, recommend `brew install topgrade`, `topgrade --dry-run`, then `topgrade` over upgrading each manager by hand; it respects the managers' release-age settings. Suggest one or two habits that stop the problem returning.
 
 ## Never touch
 

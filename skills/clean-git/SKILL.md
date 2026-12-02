@@ -5,11 +5,11 @@ description: Clean up a Git repository locally. Finds stale or abandoned worktre
 
 # Clean Git
 
-Look at everything, judge each ref from evidence, remove only what is clearly dead, ask about the rest. The worst outcome is destroying the only copy of some work. The second worst is listing 80 branches without saying which can go.
+Audit everything, judge each ref from evidence, remove only what is clearly dead, ask about the rest. Worst outcome: destroying the only copy of some work. Second worst: listing 80 branches without saying which can go.
 
-**Local only.** It reads the remote as evidence but never changes it: no `git push --delete`, no remote tags, no pull requests. If the user asks for remote or GitHub cleanup, say that's out of scope and list the remote branches that look dead so they can handle them.
+**Local only.** The remote is evidence, never a target: no `git push --delete`, no remote tags, no pull requests. If asked for remote or GitHub cleanup, say it's out of scope and list the remote branches that look dead so the user can handle them.
 
-**Never touch** the default branch, the current branch, a branch checked out in a worktree (remove the worktree first, with approval), or long-lived branches (`release/*`, `develop`, `staging`…). **Never run** `git gc --prune=now`, `git reflog expire`, `git clean -fdx`, `git worktree remove --force`, `git stash clear`, or rewrite history: the reflog is what makes local deletions recoverable.
+**Never touch** the default branch, the current branch, a branch checked out in a worktree (remove the worktree first, with approval), or long-lived branches (`release/*`, `develop`, `staging`…). **Never run** `git gc --prune=now`, `git reflog expire`, `git clean -fdx`, `git worktree remove --force`, `git stash clear`, or rewrite history: the reflog makes local deletions recoverable.
 
 ## 1. Audit (read-only)
 
@@ -29,12 +29,12 @@ It writes one unreferenced commit object per branch for squash detection (`git g
 
 ## 2. Classify
 
-**Safe, do it after showing the report** (unless the user said report-only):
-- `git worktree prune` for `missing-dir` worktrees, unless locked or on what looks like an unmounted drive.
-- Delete local branches that are `merged`, and not current, in a worktree, or long-lived.
+**Safe: do it after showing the report** (unless the user said report-only):
+- `git worktree prune` for `missing-dir` worktrees, unless locked or apparently on an unmounted drive.
+- Delete `merged` local branches that aren't current, in a worktree, or long-lived.
 
-**Recommend, needs a yes:**
-- `squash-merged` or `rebased` branches (needs `-D`), including `upstream-gone` ones.
+**Recommend: needs a yes:**
+- `squash-merged` or `rebased` branches (need `-D`), `upstream-gone` ones included.
 - Unmerged branches flagged `fully-on-remote`: the local copy is redundant, but the work isn't on base.
 - Clean, idle worktrees whose branch is merged.
 - Local-only tags with throwaway names, or local-only non-version tags.
@@ -42,10 +42,10 @@ It writes one unreferenced commit object per branch for squash detection (`git g
 **Needs a decision:**
 - `unmerged` branches, especially `never-pushed` (the only copy) or `upstream-gone`. Offer to keep them or push a backup first.
 - Worktrees that are dirty, have untracked files, an operation in progress, or a lock.
-- `version-like` tags that exist only locally: maybe an unpushed release.
-- Every stash: show what's in it (`git stash show -p stash@{n} | head -40`).
+- Local-only `version-like` tags: maybe an unpushed release.
+- Every stash: show its content (`git stash show -p stash@{n} | head -40`).
 
-Tags already on the remote: keep, just count them. Deleting them locally is useless, the next fetch restores them.
+Tags already on the remote: keep and just count them; a local delete is undone by the next fetch.
 
 ## 3. Report
 
@@ -66,11 +66,11 @@ N worktrees · N branches · N tags · N stashes
 Tags kept (on remote): v1.0.0, v1.1.0
 ```
 
-Ask one batched question ("yes 1–4, keep 5"). If the repo is tidy, say so in two lines.
+Ask one batched question ("yes 1–4, keep 5"). A tidy repo gets a two-line report.
 
 ## 4. Execute what was approved
 
-Worktrees → branches → tags → stashes (removing a worktree frees its branch).
+Order: worktrees → branches → tags → stashes (removing a worktree frees its branch).
 
 ```bash
 git worktree prune -v
@@ -81,11 +81,11 @@ git tag -d <t>...
 git stash drop stash@{n}        # highest index first
 ```
 
-Print `git rev-parse <ref>` before deleting anything unmerged, a tag or a stash, so it can be restored. If `git branch -d` refuses, re-check instead of switching to `-D`. If a step fails, stop and report.
+Before deleting anything unmerged, a tag or a stash, print `git rev-parse <ref>` so it can be restored. If `git branch -d` refuses, re-check instead of switching to `-D`. If a step fails, stop and report.
 
 ## 5. Summary
 
-What was removed (SHAs for anything unmerged), what was kept and why, what still waits on the user. Undo: `git branch <name> <sha>`, `git tag <name> <sha>`, `git stash apply <sha>`, or the reflog (~90 days).
+Removed (SHAs for anything unmerged), kept and why, still waiting on the user. Undo: `git branch <name> <sha>`, `git tag <name> <sha>`, `git stash apply <sha>`, or the reflog (~90 days).
 
 ## Next
 

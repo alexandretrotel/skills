@@ -5,23 +5,25 @@ description: Reason about a problem from first principles instead of by analogy.
 
 # First principles
 
-Reasoning by analogy ("we do it like X does", "that's how it's always been done") is fast and usually fine. It fails when the copied solution carries constraints that no longer apply, or when the goal changed. First-principles thinking strips a problem down to what is actually true, then rebuilds from there.
+Reasoning by analogy ("we do it like X does") is fast and usually fine. It fails when the copied solution carries constraints that no longer apply, or the goal changed. First principles strips a problem to what is actually true, then rebuilds.
 
-Two ways to get this wrong. **Fake first principles**: relabeling opinions or industry habits as "fundamentals", or decomposing a bit and then rebuilding the same thing. **Reckless first principles**: tearing down a convention without learning why it exists (Chesterton's fence), or reinventing what analogy already solved well. The point is a better answer, not a contrarian one: if the conventional solution survives scrutiny, say so.
+Two failure modes:
+- **Fake**: relabeling opinions or industry habits as "fundamentals", or decomposing a bit then rebuilding the same thing.
+- **Reckless**: tearing down a convention without learning why it exists (Chesterton's fence), or reinventing what analogy already solved well.
 
-## When the problem is vague
+The aim is a better answer, not a contrarian one: if the conventional solution survives scrutiny, say so.
 
-If you can't tell the goal, the stakes or the hard constraints, ask up to three questions in one message. Otherwise proceed and state your assumptions inline; the user can correct them.
+**Vague problem?** If you can't tell the goal, the stakes or the hard constraints, ask up to three questions in one message. Otherwise proceed and state assumptions inline for the user to correct.
 
 ## Method
 
 ### 1. State the goal, not the solution
 
-Rewrite the request as the outcome wanted, without naming any current means. "We need a faster Postgres" becomes "users see search results in under 200 ms". "Hire a designer" becomes "ship screens users understand without a walkthrough". Name how success is measured. If the stated goal is itself a means, ask "why?" until you reach something the user values for its own sake, and stop there.
+Rewrite the request as the outcome wanted, naming no current means: "we need a faster Postgres" becomes "users see search results in under 200 ms". Name how success is measured. If the goal is itself a means, ask "why?" until you reach something the user values for its own sake, and stop there.
 
 ### 2. Surface the assumptions
 
-List what the current or obvious approach takes for granted: tools, steps, costs, timelines, who does what, what users want, what "everyone knows". Look in particular for inherited numbers ("a release takes two weeks"), unchosen defaults, and solutions borrowed from a different context (bigger company, older tech, other market).
+List what the obvious approach takes for granted: tools, steps, costs, timelines, who does what, what users want, what "everyone knows". Look especially for inherited numbers ("a release takes two weeks"), unchosen defaults, and solutions borrowed from another context (bigger company, older tech, other market).
 
 ### 3. Sort each assumption
 
@@ -31,25 +33,23 @@ List what the current or obvious approach takes for granted: tools, steps, costs
 | **Constraint** | Real but changeable at a cost: law, contracts, budget, deadlines, existing users, team skills | Keep, but price it. What would removing it cost? |
 | **Convention** | Habit, preference, "best practice", how a competitor does it | Challenge. Keep only if it earns its place. |
 
-For each, ask: what's the evidence? Would it still hold if we started today? Who decided, and why? What if the opposite were true? Before dropping a convention, find the reason it exists; if the reason still applies, it's a constraint, not a convention.
-
-Stop decomposing when you hit a law or a number you can measure. Going deeper than that adds no leverage.
+Ask of each: what's the evidence? Would it hold if we started today? Before dropping a convention, find why it exists; if that reason still applies, it's a constraint. Stop decomposing at a law or a measurable number; deeper adds no leverage.
 
 ### 4. Find the theoretical best
 
-Estimate what the outcome would cost or take if only laws and priced constraints applied: the raw-material cost of the part, the bytes that actually need to move, the minimum number of people who must touch a decision, the latency set by the speed of light and disk. Do the arithmetic; show the numbers and where they come from. The gap between today and this floor is the size of the opportunity. A small gap means the current approach is near-optimal: say so and stop.
+Estimate the cost or time if only laws and priced constraints applied (raw-material cost, bytes that must move, minimum people who must touch a decision, latency set by light and disk). Show the arithmetic and sources. The gap to today is the opportunity; if it's small, the current approach is near-optimal: say so and stop.
 
 ### 5. Rebuild from the truths
 
-Using only the laws and constraints you kept, construct two or three solutions. Make at least one deliberately ignore how it's done today. For each: how it reaches the goal, which kept constraint it's most exposed to, and rough cost or effort. Include the conventional approach as a baseline when it survived step 3.
+From the kept laws and constraints only, build two or three solutions, at least one deliberately ignoring how it's done today. For each: how it reaches the goal, the kept constraint it's most exposed to, rough cost or effort. Include the conventional approach as baseline if it survived step 3.
 
 ### 6. Reality-check and decide
 
-For the leading option: what are the second-order effects? Why hasn't it been done already (often a good answer exists: find it)? What's the riskiest assumption left, and what's the cheapest experiment that would test it in days, not months? Recommend one option.
+For the leading option: second-order effects? Why hasn't it been done (often there's a good answer: find it)? Riskiest remaining assumption, and the cheapest experiment to test it in days, not months? Recommend one option.
 
 ## Output
 
-Use this structure. Open with a one-line answer so the reader gets the verdict before the reasoning. Keep the whole thing short, around 400–700 words: one line per table cell, only the 5–8 assumptions that carry the decision, and numbers instead of adjectives. The structure is what makes the reasoning checkable; length doesn't.
+Open with a one-line answer. Keep it around 400–700 words: one line per table cell, only the 5–8 assumptions that carry the decision, numbers instead of adjectives. The structure makes the reasoning checkable; length doesn't.
 
 ```
 **Short answer:** <the recommendation in one sentence>
@@ -77,9 +77,9 @@ Test first: <cheapest experiment, what result would confirm or kill it>.
 Would change my mind: <the fact that would flip this>.
 ```
 
-For a narrow request ("challenge this one assumption", "is this plan just copying X?"), skip the template and answer in under ~300 words: the verdict first, what the thing actually protects against or provides (its reasons to exist), which of those apply here and which are convention, a cheaper replacement if there is one, the cheapest test, and an offer of the full pass. No goal section, no big table.
+**Narrow request** ("challenge this one assumption", "is this plan just copying X?"): skip the template; answer in under ~300 words. Give, in order: the verdict, what the thing protects against or provides (its reasons to exist), which of those apply here and which are convention, a cheaper replacement if any, the cheapest test, and an offer of the full pass. No goal section, no big table.
 
-`references/questions.md` has a question bank per step and worked examples across domains. Read it when you're stuck on a step or the domain is unfamiliar.
+When stuck on a step or the domain is unfamiliar, read `references/questions.md` (question bank per step, worked examples across domains).
 
 ## Next
 

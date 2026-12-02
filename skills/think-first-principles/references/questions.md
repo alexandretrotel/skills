@@ -6,6 +6,7 @@
 - What would the user or customer notice if this were solved?
 - If we had this tomorrow, what would we do with it? (exposes the goal behind the goal)
 - What's the number that says we're done?
+- Example rewrite: "Hire a designer" becomes "ship screens users understand without a walkthrough".
 
 **Assumptions**
 - What are we taking as given that we never decided?
@@ -18,6 +19,8 @@
 - What breaks, concretely, if we drop this?
 - Is the limit in the world or in our process?
 - Why did someone put this fence here? Does that reason still hold?
+- Who decided, and why?
+- What if the opposite were true?
 
 **Theoretical best**
 - What are the irreducible inputs (materials, data, decisions, people) and what does each cost at market rate?

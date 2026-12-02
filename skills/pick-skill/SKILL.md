@@ -11,15 +11,15 @@ When an agent calls this skill on its own (not the user), don't stop to report t
 
 ## 1. Find the skills
 
-The skills of this collection are the folders next to this one (`../*/SKILL.md` from this skill's directory). List them and read each `description`; that is the source of truth, so don't rely on memory of what the collection contains. If this skill was installed alone and has no siblings, use the skills this session lists, or the repo: https://github.com/alexandretrotel/skills/tree/main/skills.
+The skills of this collection are the folders next to this one (`../*/SKILL.md` from this skill's directory). List them and read each `description`; that is the source of truth, not your memory of the collection. If this skill was installed alone with no siblings, use the skills this session lists, or the repo: https://github.com/alexandretrotel/skills/tree/main/skills.
 
-Before recommending a skill, read its whole SKILL.md: the description says when to use it, the body says what it will actually do and what it won't.
+Before recommending a skill, read its whole SKILL.md: the description says when to use it, the body says what it will and won't do.
 
-Name skills the way this session exposes them: `/alexandretrotel:<name>` when they come from the plugin, `/<name>` when installed on their own. If a skill you'd recommend isn't installed, give the install command instead: `/plugin install alexandretrotel --marketplace alexandretrotel/skills` in Claude Code, or `npx skills add alexandretrotel/skills --skill <name> -g` elsewhere.
+Name skills as this session exposes them: `/alexandretrotel:<name>` from the plugin, `/<name>` when installed on their own. If a skill you'd recommend isn't installed, give the install command instead: `/plugin install alexandretrotel --marketplace alexandretrotel/skills` in Claude Code, or `npx skills add alexandretrotel/skills --skill <name> -g` elsewhere.
 
 ## 2. Single skill or workflow
 
-A workflow is a short sequence of skills for a bigger job. They live in `workflows/` next to this file; list them and read the one whose "When to use it" matches. Prefer a workflow when the job spans several stages (decide then check facts, or clean, update and verify); prefer a single skill when it fits one.
+A workflow is a short sequence of skills for a bigger job. They live in `workflows/` next to this file; list them and read the one whose "When to use it" matches. Prefer a workflow when the job spans several stages (decide then check facts, or clean, update and verify); a single skill when one fits.
 
 When two skills or workflows fit equally, ask one question that separates them instead of recommending both.
 
