@@ -1,0 +1,43 @@
+{
+  "skill_name": "summarize-content",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "tldr of this slack thread for the channel, we need to know what was decided: <a 40-message thread debating whether to move the nightly import job from Heroku Scheduler to a worker, with two false starts, a cost estimate of $45/month vs $7/month, a decision by Marie to move it, Paul owning the migration by Friday, and an unresolved question about retries>",
+      "expected_output": "Infers the reader (the channel) and goal (know the decision) without asking. Leads with the decision, then owner and date, cost numbers kept exact, open question about retries listed. Uses Slack-friendly formatting (no tables, no headings). Under ~8 lines.",
+      "files": [],
+      "assertions": [
+        "Does not ask the user questions before answering",
+        "First line states the decision (move the job to a worker)",
+        "Keeps the owner (Paul), the deadline (Friday) and both cost figures exactly",
+        "Lists the unresolved retries question",
+        "Uses no markdown table or heading (Slack medium)"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "summarize this article for me, I'll decide if we adopt it: <a 2,000-word blog post introducing a new caching layer, with benchmarks (p95 latency 180ms -> 40ms on reads, writes 5% slower), a migration guide in 6 steps, a limitation that it doesn't support multi-region, and three paragraphs of company history>",
+      "expected_output": "Bottom line first framed for an adopt/don't-adopt decision, benchmark numbers exact including the write regression, multi-region limitation kept, migration steps as a numbered list or one line, company history dropped.",
+      "files": [],
+      "assertions": [
+        "Opens with a bottom line relevant to the adoption decision",
+        "Keeps 180ms -> 40ms and the 5% write slowdown exactly",
+        "Mentions the multi-region limitation",
+        "Drops the company history",
+        "Summary is under 25% of the source length"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "make this user story readable, it's too long: <a user story with a 300-word context paragraph repeating the epic, acceptance criteria mixed into prose, an API response example, and a note that it must not change the existing export format>",
+      "expected_output": "Keeps the document's own structure (story, criteria), turns criteria into a list, keeps a minimal code example of the API response, keeps the 'must not change the export format' constraint, cuts the repeated epic context to one line or a link.",
+      "files": [],
+      "assertions": [
+        "Acceptance criteria are a bulleted or numbered list",
+        "Keeps the constraint that the export format must not change",
+        "Includes a minimal API response example in a code block",
+        "Repeated epic context is reduced to at most one sentence"
+      ]
+    }
+  ]
+}
