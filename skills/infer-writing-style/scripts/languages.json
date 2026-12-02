@@ -1,0 +1,154 @@
+{
+  "en": {
+    "name": "English",
+    "function_words": "a about after all also although an and any are as at be because been before being but by can could did do does down each even ever every few for from had has have he her here him his how however i if in into is it its just like may me might more most much must my no nor not now of off often on once only or other our out over perhaps quite rather same she should since so some still such than that the their them then there these they this those though through thus to too under until up upon us very was we were what when where whether which while who whom whose why will with within without would yet you your",
+    "pronouns": {"first_singular": "i me my mine myself", "first_plural": "we us our ours ourselves", "second": "you your yours yourself yourselves", "third": "he him his himself she her hers herself they them their theirs themselves it its itself"},
+    "hedges": "maybe perhaps might possibly probably likely seems seem somewhat arguably|i think|i guess|sort of|kind of|a bit|fairly|roughly",
+    "boosters": "clearly obviously definitely certainly always never really very absolutely totally completely undoubtedly indeed|of course|in fact",
+    "conjunction_openers": "and but so or yet because",
+    "readability": {"name": "Flesch reading ease", "base": 206.835, "asl": 1.015, "asw": 84.6},
+    "vowels": "aeiouy"
+  },
+  "fr": {
+    "name": "French",
+    "function_words": "à au aux avec ce ces cet cette comme dans de des du elle elles en est et être eux il ils je la le les leur leurs lui ma mais me même mes moi mon ne ni nos notre nous on ou où par pas pour qu que qui sa sans se ses si son sont sur ta te tes toi ton tu un une vos votre vous y donc car or alors aussi bien très plus moins tout tous toute cela ça",
+    "pronouns": {"first_singular": "je j me m moi mon ma mes", "first_plural": "nous notre nos", "second": "tu te t toi ton ta tes vous votre vos", "third": "il ils elle elles lui leur leurs eux se son sa ses on"},
+    "hedges": "peut-être probablement sans doute semble semblent plutôt environ éventuellement|je pense|je crois|il me semble|un peu|en quelque sorte",
+    "boosters": "clairement évidemment certainement toujours jamais vraiment très absolument totalement complètement|bien sûr|en fait|sans aucun doute",
+    "conjunction_openers": "et mais donc or car alors puis",
+    "readability": {"name": "Kandel-Moles", "base": 207, "asl": 1.015, "asw": 73.6},
+    "vowels": "aeiouyàâäéèêëîïôöùûüÿœæ"
+  },
+  "es": {
+    "name": "Spanish",
+    "function_words": "a al algo como con cual cuando de del desde donde e el ella ellas ellos en entre era es esa ese eso esta este esto fue ha hay la las le les lo los más me mi mis muy ni no nos nosotros o para pero por porque que quien se sea si sin sobre su sus también te tu tus un una uno unos y ya yo usted ustedes todo todos así aunque",
+    "pronouns": {"first_singular": "yo me mi mis mío mía conmigo", "first_plural": "nosotros nosotras nos nuestro nuestra nuestros nuestras", "second": "tú tu tus te ti contigo vosotros vosotras os usted ustedes vuestro vuestra", "third": "él ella ellos ellas le les lo la los las se su sus"},
+    "hedges": "quizás quizá tal probablemente posiblemente parece parecen aproximadamente|creo que|un poco|de alguna manera|tal vez",
+    "boosters": "claramente obviamente definitivamente ciertamente siempre nunca realmente muy absolutamente totalmente completamente|por supuesto|de hecho|sin duda",
+    "conjunction_openers": "y pero así o aunque porque entonces",
+    "readability": {"name": "Fernández Huerta", "base": 206.84, "asl": 1.02, "asw": 60},
+    "vowels": "aeiouáéíóúü"
+  },
+  "de": {
+    "name": "German",
+    "function_words": "aber als also am an auch auf aus bei bin bis bist da damit dann das dass dein dem den der des dich die dir doch du durch ein eine einem einen einer er es euch für hab habe haben hat hatte ich ihr ihm ihn im in ist ja jetzt kann kein mich mir mit muss nach nicht noch nur ob oder ohne schon sehr sein sich sie sind so über um und uns unser vom von vor war was weil wenn wer wie wir wird zu zum zur",
+    "pronouns": {"first_singular": "ich mich mir mein meine meinen meinem meiner", "first_plural": "wir uns unser unsere unseren unserem", "second": "du dich dir dein deine ihr euch euer eure", "third": "er ihn ihm sein seine es sich"},
+    "hedges": "vielleicht wahrscheinlich möglicherweise eventuell scheint etwa ziemlich eher|ich denke|ich glaube|ein bisschen|irgendwie",
+    "boosters": "klar offensichtlich definitiv sicherlich immer nie wirklich sehr absolut völlig total|natürlich|in der tat|ohne zweifel",
+    "conjunction_openers": "und aber also oder doch denn weil",
+    "readability": {"name": "Amstad", "base": 180, "asl": 1, "asw": 58.5},
+    "vowels": "aeiouyäöü"
+  },
+  "it": {
+    "name": "Italian",
+    "function_words": "a ad al alla anche che chi ci come con cosa da dal dalla del della dei di dove e ed era è gli ha ho i il in io la le lei lo loro lui ma me mi mio molto ne né nel nella noi non o per perché più poi quando quello questa questo se si sono su sua suo ti tu tra un una uno voi già ancora così tutto",
+    "pronouns": {"first_singular": "io me mi mio mia miei mie", "first_plural": "noi ci nostro nostra nostri nostre", "second": "tu te ti tuo tua tuoi tue voi vi vostro vostra lei", "third": "lui lei lo la gli le loro si suo sua suoi sue"},
+    "hedges": "forse probabilmente possibilmente sembra sembrano circa piuttosto|penso che|credo che|un po'|in qualche modo",
+    "boosters": "chiaramente ovviamente sicuramente certamente sempre mai davvero molto assolutamente totalmente completamente|naturalmente|in effetti|senza dubbio",
+    "conjunction_openers": "e ma quindi o però perché allora",
+    "readability": {"name": "Flesch-Vacca", "base": 217, "asl": 1.3, "asw": 60},
+    "vowels": "aeiouàèéìíòóù"
+  },
+  "pt": {
+    "name": "Portuguese",
+    "function_words": "a ao aos as com como da das de do dos e ela elas ele eles em entre era essa esse esta este eu foi há isso já la lhe mais mas me meu minha muito na nas não nem no nos nós o os ou para pela pelo por porque que quem se sem ser seu sua também te tem um uma você vocês até ainda assim tudo",
+    "pronouns": {"first_singular": "eu me mim meu minha meus minhas comigo", "first_plural": "nós nos nosso nossa nossos nossas", "second": "tu te ti teu tua você vocês vosso vossa", "third": "ele ela eles elas lhe lhes o a os as se seu sua seus suas"},
+    "hedges": "talvez provavelmente possivelmente parece parecem aproximadamente|acho que|creio que|um pouco|de certa forma",
+    "boosters": "claramente obviamente definitivamente certamente sempre nunca realmente muito absolutamente totalmente completamente|é claro|de fato|sem dúvida",
+    "conjunction_openers": "e mas então ou porém porque",
+    "readability": {"name": "Flesch (Martins)", "base": 248.835, "asl": 1.015, "asw": 84.6},
+    "vowels": "aeiouáâãàéêíóôõú"
+  },
+  "nl": {
+    "name": "Dutch",
+    "function_words": "aan al als bij dan dat de die dit door een en er heb hebben het hij hoe hun ik in is je jij kan maar me met mij mijn na naar niet nog nu of om ons ook op over te tot u uit van veel voor was wat we wel wie wij worden zal ze zich zij zijn zo zou",
+    "pronouns": {"first_singular": "ik me mij mijn", "first_plural": "we wij ons onze", "second": "je jij jou jouw u uw jullie", "third": "hij hem zijn zij ze haar het hen hun zich"},
+    "hedges": "misschien waarschijnlijk mogelijk lijkt lijken ongeveer nogal eerder|ik denk|een beetje|een soort",
+    "boosters": "duidelijk natuurlijk zeker altijd nooit echt heel zeer absoluut helemaal totaal|inderdaad|zonder twijfel",
+    "conjunction_openers": "en maar dus of want toch",
+    "readability": {"name": "Douma", "base": 206.835, "asl": 0.93, "asw": 77},
+    "vowels": "aeiouyëïéè"
+  },
+  "pl": {
+    "name": "Polish",
+    "function_words": "a aby ale bo by był była było być co czy dla do go i ich ja jak jako jej jest jego jeszcze już ku lub ma mi mnie może na nas nie nim o od on ona one oni po pod przez przy się są ta tak także te tego tej to tu ty tylko w we wszystko z za ze że żeby",
+    "pronouns": {"first_singular": "ja mnie mi mną mój moja moje", "first_plural": "my nas nam nami nasz nasza nasze", "second": "ty ciebie cię tobie ci wy was wam twój twoja wasz", "third": "on ona ono oni one jego jej go mu ich im się swój"},
+    "hedges": "może chyba prawdopodobnie raczej około wydaje|myślę że|trochę|w pewnym sensie",
+    "boosters": "oczywiście zdecydowanie zawsze nigdy naprawdę bardzo absolutnie całkowicie|bez wątpienia|w rzeczywistości",
+    "conjunction_openers": "i ale więc lub a bo czy",
+    "readability": null,
+    "vowels": "aeiouyąęó"
+  },
+  "ru": {
+    "name": "Russian",
+    "function_words": "а без бы был была были было быть в вам вас вот все всё вы где да даже для до его ее её если есть ещё же за и из или им их к как когда кто ли меня мне мной мы на над не него нет ни но ну о об он она они оно от по под при про с со так также то тоже только ты у уже что чтобы это я",
+    "pronouns": {"first_singular": "я меня мне мной мой моя моё мои", "first_plural": "мы нас нам нами наш наша наше наши", "second": "ты тебя тебе тобой твой твоя вы вас вам вами ваш ваша", "third": "он она оно они его её ее ему ей им их ними себя свой"},
+    "hedges": "может возможно наверное вероятно кажется примерно довольно скорее|я думаю|немного|в каком-то смысле",
+    "boosters": "очевидно конечно определённо всегда никогда действительно очень абсолютно совершенно полностью|без сомнения|на самом деле",
+    "conjunction_openers": "и но а или так потому",
+    "readability": {"name": "Flesch (Oborneva)", "base": 206.835, "asl": 1.3, "asw": 60.1},
+    "vowels": "аеёиоуыэюя"
+  },
+  "tr": {
+    "name": "Turkish",
+    "function_words": "ama ancak bana ben beni benim bir biz bize bu bunu da daha de diye en gibi göre hem her için ile ise kadar ki kim mi mı mu mü ne o olan olarak ona onu onun sen sana seni siz şey şu ve veya ya çok değil",
+    "pronouns": {"first_singular": "ben beni bana benim bende", "first_plural": "biz bizi bize bizim", "second": "sen seni sana senin siz sizi size sizin", "third": "o onu ona onun onlar onları onlara onların"},
+    "hedges": "belki muhtemelen galiba sanırım herhalde yaklaşık|bence|biraz",
+    "boosters": "kesinlikle tabii elbette her zaman asla gerçekten çok tamamen|şüphesiz",
+    "conjunction_openers": "ve ama fakat ya ancak çünkü",
+    "readability": null,
+    "vowels": "aeıioöuü"
+  },
+  "ar": {
+    "name": "Arabic",
+    "function_words": "في من على إلى عن مع هذا هذه ذلك التي الذي هو هي أن إن كان لا ما لم لن قد ثم أو و ف بل كل بعض أي عند حتى بين لكن إذا لو أنا نحن أنت أنتم هم",
+    "pronouns": {"first_singular": "أنا", "first_plural": "نحن", "second": "أنت أنتم أنتن", "third": "هو هي هم هن"},
+    "hedges": "ربما قد يبدو تقريبا|أعتقد أن",
+    "boosters": "بالتأكيد دائما أبدا حقا جدا تماما|بلا شك",
+    "conjunction_openers": "و ف ثم لكن أو",
+    "readability": null,
+    "vowels": null
+  },
+  "hi": {
+    "name": "Hindi",
+    "function_words": "और का की के को में से है हैं था थी थे पर भी नहीं तो यह वह ये वे एक लिए कि जो हो कर रहा रही रहे गया गई मैं हम तुम आप उस इस उन इन ने",
+    "pronouns": {"first_singular": "मैं मुझे मेरा मेरी मेरे", "first_plural": "हम हमें हमारा हमारी हमारे", "second": "तुम तुम्हें तुम्हारा आप आपको आपका", "third": "वह वे उसे उसका उनका उन्हें"},
+    "hedges": "शायद संभवतः लगभग|मुझे लगता है",
+    "boosters": "निश्चित बिल्कुल हमेशा कभी सचमुच बहुत पूरी|बेशक",
+    "conjunction_openers": "और लेकिन पर तो या क्योंकि",
+    "readability": null,
+    "vowels": null
+  },
+  "zh": {
+    "name": "Chinese",
+    "cjk": true,
+    "function_words": "的 了 是 在 我 你 他 她 它 不 和 有 这 那 也 就 都 而 与 着 吧 呢 吗 啊 们 个 上 说 要 会 到 很 把 被 让 给 对 从 但 所 以 为 之 其",
+    "pronouns": {"first_singular": "我", "first_plural": "我们 咱们", "second": "你 您 你们", "third": "他 她 它 他们 她们 它们"},
+    "hedges": "可能 也许 大概 似乎 好像 或许 差不多|我觉得|有点",
+    "boosters": "显然 当然 肯定 一定 总是 从来 真的 非常 绝对 完全 确实",
+    "conjunction_openers": "但 所以 而且 因为 然后 可是 不过",
+    "readability": null,
+    "vowels": null
+  },
+  "ja": {
+    "name": "Japanese",
+    "cjk": true,
+    "function_words": "の に は を た が で て と し も な い か ら れ さ ある する です ます この その あの こと もの よう ない から まで より",
+    "pronouns": {"first_singular": "私 僕 俺 わたし", "first_plural": "私たち 我々 僕ら", "second": "あなた 君 お前", "third": "彼 彼女 彼ら"},
+    "hedges": "かもしれない たぶん おそらく らしい ようだ みたい|と思う",
+    "boosters": "明らかに もちろん 必ず いつも 決して 本当に とても 絶対 完全に",
+    "conjunction_openers": "しかし でも だから そして それで また",
+    "readability": null,
+    "vowels": null
+  },
+  "ko": {
+    "name": "Korean",
+    "function_words": "이 그 저 것 수 등 및 또는 그리고 하지만 그러나 그래서 때문에 위해 대한 있다 없다 하다 되다 않다 같은 더 잘 안 못 다 좀 아주 정말",
+    "pronouns": {"first_singular": "나 내 저 제", "first_plural": "우리 저희", "second": "너 네 당신 여러분", "third": "그 그녀 그들"},
+    "hedges": "아마 어쩌면 아마도 같다 듯|것 같아요|조금",
+    "boosters": "분명히 물론 반드시 항상 절대 정말 매우 완전히 확실히",
+    "conjunction_openers": "그리고 하지만 그러나 그래서 그런데 또",
+    "readability": null,
+    "vowels": null
+  }
+}

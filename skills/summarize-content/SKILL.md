@@ -106,4 +106,4 @@ Open: <what's undecided or uncertain>
 
 ## Next
 
-If the summary feeds a decision, `think-first-principles` can test it. If a number or claim in the source looks wrong, check it with `find-evidence` before passing it on. If you're not sure what to run, use `pick-skill`.
+If the summary feeds a decision, `think-first-principles` can test it. If a number or claim in the source looks wrong, check it with `find-evidence` before passing it on. To write it in someone's voice, `infer-writing-style`. If you're not sure what to run, use `pick-skill`.

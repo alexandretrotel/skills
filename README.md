@@ -47,6 +47,7 @@ In Claude Code, plugin skills are namespaced (`/alexandretrotel:find-evidence`) 
 | [design-cli](skills/design-cli/) | Designs or reworks a CLI following [clig.dev](https://clig.dev/): spec first, probes the real binary, fixes gaps without breaking existing scripts. |
 | [design-components](skills/design-components/) | Builds or reworks UI components following [components.build](https://www.components.build/): API first, composable parts, accessible by default, fixes gaps without breaking call sites. |
 | [summarize-content](skills/summarize-content/) | Condenses any content for its reader: bottom line first, only what's new and decision-changing, laid out for scanning. |
+| [infer-writing-style](skills/infer-writing-style/) | Fingerprints how someone writes, in 15 languages: measured habits, quoted evidence and testable rules, validated on a test passage and saved for reuse. |
 
 ## Leave it cleaner
 
