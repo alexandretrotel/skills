@@ -64,3 +64,7 @@ Fix Broken and Missing unless the user asked for report-only; ask before Polish 
 - Data migrations (e.g. moving a dotfile to XDG) must not lose existing data: read the old location as a fallback or move it.
 
 Then rerun the probe and the project's tests and callers, and report before vs after.
+
+## Next
+
+Check the argument-parsing library and any API you build on against the installed version with `/evidence`. Unsure the tool should exist in this shape? `/first-principles` first. Not sure what to run? `/pick-skill`.

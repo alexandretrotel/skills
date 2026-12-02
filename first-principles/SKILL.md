@@ -80,3 +80,7 @@ Would change my mind: <the fact that would flip this>.
 For a narrow request ("challenge this one assumption", "is this plan just copying X?"), skip the template and answer in under ~300 words: the verdict first, what the thing actually protects against or provides (its reasons to exist), which of those apply here and which are convention, a cheaper replacement if there is one, the cheapest test, and an offer of the full pass. No goal section, no big table.
 
 `references/questions.md` has a question bank per step and worked examples across domains. Read it when you're stuck on a step or the domain is unfamiliar.
+
+## Next
+
+Check the two or three facts the recommendation rests on with `/evidence` before acting on it. Building a tool as a result? `/design-cli`. Not sure what to run? `/pick-skill`.

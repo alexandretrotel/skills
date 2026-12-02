@@ -86,3 +86,7 @@ Print `git rev-parse <ref>` before deleting anything unmerged, a tag or a stash,
 ## 5. Summary
 
 What was removed (SHAs for anything unmerged), what was kept and why, what still waits on the user. Undo: `git branch <name> <sha>`, `git tag <name> <sha>`, `git stash apply <sha>`, or the reflog (~90 days).
+
+## Next
+
+Once the branches reflect reality, `/update-dependencies` is the usual next upkeep step. Not sure what to run? `/pick-skill`.

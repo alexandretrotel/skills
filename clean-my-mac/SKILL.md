@@ -74,3 +74,7 @@ Re-measure (`df -h /System/Volumes/Data`, `du -sh` on cleaned paths). End with a
 ## Never touch
 
 Unless the user names the specific item: Photos library, Messages, Mail, iCloud Drive/`CloudStorage`, Keychains, containers of installed apps, iOS and Time Machine backups, `/System`, `com.apple.*` agents, language files inside apps (breaks signatures), and any project content that isn't a regenerable artifact. Never disable SIP, Gatekeeper, FileVault or Spotlight as a "speed-up". If there's no Time Machine destination, say so before recommending any 🔴 deletion.
+
+## Next
+
+Project dependencies belong to `/update-dependencies`; stale local branches and worktrees to `/clean-git`. Not sure what to run? `/pick-skill`.

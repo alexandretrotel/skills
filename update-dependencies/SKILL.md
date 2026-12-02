@@ -87,3 +87,7 @@ GitHub Actions (not applied): actions/checkout v4 → v5 · pnpm/action-setup v4
 ```
 
 Drop empty sections.
+
+## Next
+
+Messy branches or worktrees? Run `/clean-git` first. Global and machine-wide tools are out of scope: `/clean-my-mac` covers those. Not sure what to run? `/pick-skill`.
