@@ -1,6 +1,6 @@
 # Skills
 
-Skills to think before acting, build tools, and maintain projects and machines. Not sure which one fits? Run `pick-skill` and describe your situation.
+Skills that make an agent think before it acts, check its facts, build to proven standards, and leave things cleaner than it found them. Not sure which one fits? Run `pick-skill` and describe your situation.
 
 ## Install
 
@@ -21,39 +21,34 @@ In Claude Code, plugin skills are namespaced (`/alexandretrotel:find-evidence`) 
 
 | Skill | What it does |
 |---|---|
-| [think-first-principles](skills/think-first-principles/) | Sorts assumptions into law, constraint or convention, estimates the theoretical best, and recommends one rebuilt option with the cheapest test. |
-| [find-evidence](skills/find-evidence/) | Checks claims against the installed version, then official docs, then primary sources, instead of memory. Cites what it checked. |
-| [use-official-skills](skills/use-official-skills/) | Loads the agent skill each tool's owner maintains. Audit mode proposes replacing local guidance that duplicates it. |
 | [define-goal](skills/define-goal/) | Finds what you or your company actually want through short guided introspection, then writes it as a SMART goal with measures, constraints and non-goals. |
 | [discover-solutions](skills/discover-solutions/) | Maps every known way to solve a problem from experts, big players, people who had it, books and research, sorted by evidence. Maps, doesn't pick. |
 | [choose-solution](skills/choose-solution/) | Ranks the top 3 solutions for your profile: filters on real constraints, verifies the facts each rests on, shows the weights. |
+| [think-first-principles](skills/think-first-principles/) | Sorts assumptions into law, constraint or convention, estimates the theoretical best, and recommends one rebuilt option with the cheapest test. |
 
-## Build
+## Check before trusting
+
+| Skill | What it does |
+|---|---|
+| [find-evidence](skills/find-evidence/) | Checks claims against the installed version, then official docs, then primary sources, instead of memory. Cites what it checked. |
+| [use-official-skills](skills/use-official-skills/) | Loads the agent skill each tool's owner maintains. Audit mode proposes replacing local guidance that duplicates it. |
+| [evaluate-skills](skills/evaluate-skills/) | Tests a skill, or a change to it, with `claude plugin eval`: fixes broken cases, runs with and without the plugin, and says whether a difference beats the noise. |
+
+## Make it well
 
 | Skill | What it does |
 |---|---|
 | [design-cli](skills/design-cli/) | Designs or reworks a CLI following [clig.dev](https://clig.dev/): spec first, probes the real binary, fixes gaps without breaking existing scripts. |
 | [design-components](skills/design-components/) | Builds or reworks UI components following [components.build](https://www.components.build/): API first, composable parts, accessible by default, fixes gaps without breaking call sites. |
-| [evaluate-skills](skills/evaluate-skills/) | Tests a skill, or a change to it, with `claude plugin eval`: fixes broken cases, runs with and without the plugin, and says whether a difference beats the noise. |
-
-## Write and communicate
-
-| Skill | What it does |
-|---|---|
 | [summarize-content](skills/summarize-content/) | Condenses any content for its reader: bottom line first, only what's new and decision-changing, laid out for scanning. |
 
-## Maintain a project
+## Leave it cleaner
 
 | Skill | What it does |
 |---|---|
 | [clean-git](skills/clean-git/) | Removes merged or abandoned local branches, worktrees, stashes and tags with evidence. Never touches the remote. |
 | [update-dependencies](skills/update-dependencies/) | Updates dependencies and toolchain pins in any ecosystem. Respects release-age cutoffs, vets majors, asks before changing runtimes. |
 | [diagnose-postgres](skills/diagnose-postgres/) | Read-only Postgres health check (indexes, vacuum and wraparound, WAL, replication, locks, schema, security, backups) that saves each run and shows what was resolved, what got worse, and the deadlines. Fixes only what you approve. |
-
-## Maintain the machine
-
-| Skill | What it does |
-|---|---|
 | [clean-my-mac](skills/clean-my-mac/) | Audits memory, CPU, battery, disk, caches, apps and background processes, then cleans only what you approve. |
 
 ## Find the right one
