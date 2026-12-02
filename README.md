@@ -17,7 +17,9 @@ Use one install method per harness, not both, or every skill shows up twice.
 
 In Claude Code, plugin skills are namespaced (`/alexandretrotel:find-evidence`) and still trigger on their own when a request matches.
 
-## Think before acting
+## Skills
+
+### Think before acting
 
 | Skill | What it does |
 |---|---|
@@ -26,14 +28,14 @@ In Claude Code, plugin skills are namespaced (`/alexandretrotel:find-evidence`) 
 | [choose-solution](skills/choose-solution/) | Ranks the top 3 solutions for your profile: filters on real constraints, verifies the facts each rests on, shows the weights. |
 | [think-first-principles](skills/think-first-principles/) | Sorts assumptions into law, constraint or convention, estimates the theoretical best, and recommends one rebuilt option with the cheapest test. |
 
-## Act on it
+### Act on it
 
 | Skill | What it does |
 |---|---|
 | [build-agency](skills/build-agency/) | Trains high agency: a short profile of what you postpone and fear, the trap you fall into, then one uncomfortable-but-safe step done in the session and followed up next time. |
 | [derive-skills](skills/derive-skills/) | Finds what you do again and again from your agent history or a short interview, asks what you actually want gone, and picks the right form: rule, script, skill, hook, schedule or connector. |
 
-## Check before trusting
+### Check before trusting
 
 | Skill | What it does |
 |---|---|
@@ -41,7 +43,7 @@ In Claude Code, plugin skills are namespaced (`/alexandretrotel:find-evidence`) 
 | [use-official-skills](skills/use-official-skills/) | Loads the agent skill each tool's owner maintains. Audit mode proposes replacing local guidance that duplicates it. |
 | [evaluate-skills](skills/evaluate-skills/) | Tests a skill, or a change to it, with `claude plugin eval`: fixes broken cases, runs with and without the plugin, and says whether a difference beats the noise. |
 
-## Make it well
+### Make it well
 
 | Skill | What it does |
 |---|---|
@@ -50,7 +52,7 @@ In Claude Code, plugin skills are namespaced (`/alexandretrotel:find-evidence`) 
 | [summarize-content](skills/summarize-content/) | Condenses any content for its reader: bottom line first, only what's new and decision-changing, laid out for scanning. |
 | [infer-writing-style](skills/infer-writing-style/) | Fingerprints how someone writes, in 15 languages: measured habits, quoted evidence and testable rules, validated on a test passage and saved for reuse. |
 
-## Leave it cleaner
+### Leave it cleaner
 
 | Skill | What it does |
 |---|---|
@@ -59,7 +61,7 @@ In Claude Code, plugin skills are namespaced (`/alexandretrotel:find-evidence`) 
 | [diagnose-postgres](skills/diagnose-postgres/) | Read-only Postgres health check (indexes, vacuum and wraparound, WAL, replication, locks, schema, security, backups) that saves each run and shows what was resolved, what got worse, and the deadlines. Fixes only what you approve. |
 | [clean-my-mac](skills/clean-my-mac/) | Audits memory, CPU, battery, disk, caches, apps and background processes, then cleans only what you approve. |
 
-## Find the right one
+### Find the right one
 
 | Skill | What it does |
 |---|---|
