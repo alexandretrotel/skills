@@ -1,6 +1,6 @@
 # Skills
 
-Personal agent skills, grouped by stage of work. Not sure which one fits? Run `pick-skill` and describe your situation.
+Skills to think before acting, build tools, and maintain projects and machines. Not sure which one fits? Run `pick-skill` and describe your situation.
 
 ## Install
 
