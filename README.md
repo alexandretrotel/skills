@@ -30,6 +30,7 @@ In Claude Code, plugin skills are namespaced (`/alexandretrotel:find-evidence`) 
 | Skill | What it does |
 |---|---|
 | [design-cli](skills/design-cli/) | Designs or reworks a CLI following [clig.dev](https://clig.dev/): spec first, probes the real binary, fixes gaps without breaking existing scripts. |
+| [evaluate-skills](skills/evaluate-skills/) | Tests a skill, or a change to it, with `claude plugin eval`: fixes broken cases, runs with and without the plugin, and says whether a difference beats the noise. |
 
 ## Write and communicate
 
