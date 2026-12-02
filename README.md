@@ -4,25 +4,18 @@ Personal agent skills, grouped by the stage of work they help with. Not sure whi
 
 ## Install
 
-Install with the [skills CLI](https://github.com/vercel-labs/skills):
+The repo is a plugin for the major agent harnesses, and plain skills for everything else. Use one install method per harness, not both, or every skill shows up twice.
 
-```bash
-npx skills add alexandretrotel/skills
-```
+| Harness | Install |
+|---|---|
+| Claude Code | `/plugin install alexandretrotel --marketplace alexandretrotel/skills` |
+| Codex | `codex plugin marketplace add alexandretrotel/skills`, then install `alexandretrotel` from `/plugins` |
+| GitHub Copilot CLI | `copilot plugin install alexandretrotel/skills` |
+| Gemini CLI | `gemini extensions install https://github.com/alexandretrotel/skills --auto-update` |
+| Cursor and other [Agent Plugins](https://agent-plugins.org) clients | Load the repo as a plugin; it ships a root `plugin.json` |
+| Any other agent | `npx skills add alexandretrotel/skills` (add `--skill evidence -g` for one skill, globally) |
 
-Install a single skill globally:
-
-```bash
-npx skills add alexandretrotel/skills --skill evidence -g
-```
-
-Or, in Claude Code, install them all as a plugin:
-
-```
-/plugin install alexandretrotel --marketplace alexandretrotel/skills
-```
-
-Plugin skills are namespaced, so you call them as `/alexandretrotel:evidence`, `/alexandretrotel:pick-skill`, and so on. Claude still picks them up on its own when a request matches. Use one install method, not both, or every skill shows up twice.
+In Claude Code, plugin skills are namespaced: `/alexandretrotel:evidence`, `/alexandretrotel:pick-skill`, and so on. They still trigger on their own when a request matches.
 
 ## Think before acting
 
