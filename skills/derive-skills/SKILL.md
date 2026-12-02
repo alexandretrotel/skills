@@ -11,7 +11,7 @@ Two failures. **Automating everything**: a skill for a task done twice, or for o
 
 ## 1. Gather
 
-- **History**, if the harness keeps it: `python3 scripts/routines.py` (paths relative to this skill's directory) reads Claude Code, Codex and Gemini CLI session stores locally, or files you pass, and prints recurring requests with count, cadence, projects and examples. Default window 90 days (`--since 30d`, `--since all`). Ask before reading history the user didn't mention.
+- **History**, if the harness keeps it: `python3 <skill-dir>/scripts/routines.py` reads Claude Code, Codex and Gemini CLI session stores locally, or files you pass, and prints recurring requests with count, cadence, projects and examples. Default window 90 days (`--since 30d`, `--since all`). Ask before reading history the user didn't mention.
 - **What's already known**: memory, CLAUDE.md or AGENTS.md, installed skills, and connectors the session has (calendar, mail, issue tracker) if the user agrees.
 - **No history, or too little** (under ~3 weeks): interview, two rounds at most. "Walk me through a typical workday." "What do you do every week without fail?" "What happens monthly or quarterly: reports, reviews, renewals, check-ups?" "What do you keep re-explaining to me?"
 

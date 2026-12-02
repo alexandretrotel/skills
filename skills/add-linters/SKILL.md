@@ -12,10 +12,10 @@ Two failures. **Tool churn**: replacing a working setup because a newer tool exi
 ## 1. Detect
 
 ```
-bash scripts/detect.sh [dir]
+bash <skill-dir>/scripts/detect.sh [dir]
 ```
 
-(path relative to this skill's directory). It lists file counts per language, existing lint/format/hook/CI configs, manifests and package.json scripts. Also read CI workflows and the hook config to see what actually runs.
+It lists file counts per language, existing lint/format/hook/CI configs, manifests and package.json scripts. Also read CI workflows and the hook config to see what actually runs.
 
 ## 2. Plan per file type
 

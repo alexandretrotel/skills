@@ -11,7 +11,7 @@ Two failures. **Averaging**: one blurred profile from emails, essays and tweets,
 
 ## 0. Reuse first
 
-Run `python3 scripts/style.py list` (paths relative to this skill's directory). If the writer and register exist, load `fingerprint.md` from `style.py path <writer> --register <register>` and use it; re-run the analysis only if the user asks or brings new samples.
+Run `python3 <skill-dir>/scripts/style.py list`. If the writer and register exist, load `fingerprint.md` from `style.py path <writer> --register <register>` and use it; re-run the analysis only if the user asks or brings new samples.
 
 ## 1. Gather samples
 
@@ -22,7 +22,7 @@ Run `python3 scripts/style.py list` (paths relative to this skill's directory). 
 ## 2. Measure
 
 ```
-python3 scripts/style.py measure <files or dirs> [--lang <code>]
+python3 <skill-dir>/scripts/style.py measure <files or dirs> [--lang <code>]
 ```
 
 The language is detected per file; mixed languages trigger a warning, so split them. Metrics are comparable within a language, not across: see `references/dimensions.md` for what each means and the per-language caveats.
@@ -50,7 +50,7 @@ Confidence: <words measured, registers covered, what's missing>
 Write a ~300-word passage on a topic the samples don't cover, following the fingerprint. Then:
 
 ```
-python3 scripts/style.py compare <metrics.json or writer/register> <test passage>
+python3 <skill-dir>/scripts/style.py compare <metrics.json or writer/register> <test passage>
 ```
 
 Function-word similarity above 0.9 and few metrics off means the rules hold. Fix the rules behind each metric that's off, rewrite, compare again (two rounds at most). Offer a blind test: the user picks the real paragraph between theirs and yours.
@@ -60,7 +60,7 @@ Function-word similarity above 0.9 and few metrics off means the rules hold. Fix
 Show the fingerprint, then save it where the user agrees (default):
 
 ```
-python3 scripts/style.py save "<writer>" <samples> --register <register> --fingerprint fingerprint.md --consent self|given|public-work
+python3 <skill-dir>/scripts/style.py save "<writer>" <samples> --register <register> --fingerprint fingerprint.md --consent self|given|public-work
 ```
 
 This stores `metrics.json`, `fingerprint.md` and `meta.json` (source hashes, consent, date) in `$XDG_DATA_HOME/writing-styles/<writer>/<register>/` (default `~/.local/share/`). Samples are copied only with `--keep-samples`. Tell the user the path: any agent or skill can read `fingerprint.md` to write in that voice later.
