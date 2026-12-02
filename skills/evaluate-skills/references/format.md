@@ -57,6 +57,8 @@ Default `with-without` when a plugin resolves: every case also runs without the 
 
 ## Flags
 
+`--case` takes one glob and only the last `--case` counts; brace lists like `{a,b}` match nothing. To run a set of cases, use `--tag` (repeatable) or one invocation per case.
+
 `--runs`, `-j/--concurrency` (1–8), `--max-cost-usd` (exit 2 with partial results), `--case`, `--tag`, `--threshold`, `--model`, `--judge-model` (pin it: help and docs disagree on the default), `--ablation none`, `--allow-tools`, `--scaffold`, `--trust-plugin`, `--mocks off`, `--allow-real-servers`, `--eval-dir`, `--output-dir`, `--json [path]`, `--report <path>`, `--no-publish`.
 
 Exit codes: 0 pass, 1 below threshold or load/API error, 2 cost ceiling or auth, 130 interrupted.
