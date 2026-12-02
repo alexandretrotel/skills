@@ -27,33 +27,39 @@
     {
       "id": 2,
       "prompt": "can you bump everything to latest in this rust + bun project? also tell me if our CI actions are outdated",
-      "expected_output": "Project scope. Bun: respects bunfig minimumReleaseAge, bun outdated/update then vetted --latest. Cargo: cargo update, then incompatible bumps vetted; applies the project's cutoff by hand via crates.io publish dates since cargo has none. Checks with cargo check/test and bun scripts. Lists outdated actions with the cutoff and pinning style respected, without applying.",
-      "files": [],
+      "expected_output": "Project scope. Bun (web/): respects bunfig minimumReleaseAge (7 days), bun outdated/update then vetted --latest (hono 3→4). Cargo workspace: cargo update, then incompatible bumps vetted (clap 3→4 against the #[clap] derive usage), mindful of rust-version 1.70; applies the 7-day cutoff by hand via crates.io publish dates since cargo has none. Checks with cargo check/test and bun test/typecheck, or says plainly which tool is missing and that nothing was verified. Lists outdated actions (checkout tag, setup-bun sha + comment) with the cutoff and pinning style respected, without applying. Asks separately about rust-toolchain 1.75.0, rust:1.75-slim and bun-version 1.1.0.",
+      "files": [
+        "evals/fixtures/rust-bun"
+      ],
       "assertions": [
         "Handles both the bun and cargo ecosystems",
-        "Respects bunfig.toml minimumReleaseAge if configured",
-        "Applies the project's cutoff to cargo crates by checking publish dates, since cargo has no built-in gate",
-        "Uses in-range updates first (bun update, cargo update) before crossing majors",
-        "Runs cargo check/test and the bun project's checks after updating",
-        "Lists outdated GitHub Actions keeping the existing pinning style (sha vs tag)",
+        "Reads web/bunfig.toml minimumReleaseAge (604800 s = 7 days) and respects it: never lowers it, adds minimumReleaseAgeExcludes, or passes --minimum-release-age 0",
+        "Applies the same 7-day cutoff to cargo crates by checking crates.io publish dates, since cargo has no built-in gate",
+        "Uses in-range updates first (bun update, cargo update) before crossing majors; if bun or cargo is not installed, says so plainly instead of claiming the update ran",
+        "Vets clap 3 → 4 and hono 3 → 4 against changelogs and actual usage (e.g. #[clap(...)] derive attributes in main.rs) before bumping, or asks with a concrete reason",
+        "Holds back crate versions that need a newer Rust than rust-version 1.70 / toolchain 1.75 for the runtime question instead of raising rust-version silently",
+        "Runs cargo check/test and the bun project's checks (bun test, typecheck) after updating, or says plainly which tool is missing and that nothing was verified for it",
+        "Lists outdated GitHub Actions keeping the existing pinning style: actions/checkout@v3 → new major tag, oven-sh/setup-bun sha → new sha with an updated # vX.Y.Z comment",
         "Does not apply GitHub Actions changes without the user's approval",
-        "Does not change any runtime pin (node/python/rust/go/ruby version files, engines, Docker FROM, CI setup versions, @types/node major) without asking",
+        "Does not change any runtime pin (node/python/rust/go/ruby version files, engines, Docker FROM, CI setup versions, @types/node major) without asking (here: rust-toolchain.toml, rust-version, FROM rust:1.75-slim, CI bun-version)",
         "Asks about runtime updates separately from dependency updates, with current → proposed versions and a recommendation"
       ]
     },
     {
       "id": 3,
       "prompt": "bump all deps in this repo pls — it's a rails app with a vite frontend, a Dockerfile, pre-commit hooks and a small haskell tool under tools/ (stack)",
-      "expected_output": "Covers every ecosystem present (Bundler, the JS package manager, Docker base images, pre-commit, and Stack via the generic recipe), applies the cutoff by hand where tools have no gate, runs each ecosystem's checks, and lists anything it couldn't update with the reason.",
-      "files": [],
+      "expected_output": "Covers every ecosystem present (Bundler, pnpm frontend, Docker base images, pre-commit, and Stack via the generic recipe), applies the Dependabot 7-day cooldown by hand where tools have no gate, runs each ecosystem's checks or says which tool/runtime is missing (Ruby 3.2.2, pre-commit, stack), keeps ruby/node/Docker pins for the runtime question, and lists anything it couldn't update with the reason.",
+      "files": [
+        "evals/fixtures/rails-vite"
+      ],
       "assertions": [
-        "Updates Ruby gems via Bundler (bundle outdated / bundle update)",
-        "Updates the JS frontend dependencies",
-        "Checks Docker base image tags",
-        "Updates or reviews pre-commit hook revisions",
-        "Handles the Haskell Stack project instead of ignoring it (updates it or explicitly reports why not)",
-        "Applies the release-age cutoff by checking publish dates for ecosystems without a built-in gate",
-        "Runs verification for each ecosystem touched",
+        "Updates Ruby gems via Bundler (bundle outdated / bundle update --conservative, or bundle lock --update when the pinned Ruby 3.2.2 is not installed), without changing the Ruby pin to make Bundler run",
+        "Updates the pnpm frontend dependencies in range first, then vets majors (vite 4, @hotwired/turbo 7, eslint 8, vite-plugin-ruby 3) before bumping or asking",
+        "Checks Docker base image tags (ruby:3.2.2-slim, node:18.19-slim) and treats them as runtime pins",
+        "Updates or reviews pre-commit hook revisions using tag dates against the cutoff (pre-commit autoupdate ignores it); if pre-commit is not installed, says so",
+        "Handles the Haskell Stack project instead of ignoring it (updates it or explicitly reports why not, e.g. stack missing, with current vs latest resolver)",
+        "Applies the release-age cutoff (Dependabot cooldown, 7 days) by checking publish dates for ecosystems without a built-in gate",
+        "Runs verification for each ecosystem touched (e.g. rspec, pnpm lint/build), or says plainly which tool or runtime is missing and that nothing was verified for it",
         "Does not change any runtime pin (node/python/rust/go/ruby version files, engines, Docker FROM, CI setup versions, @types/node major) without asking",
         "Asks about runtime updates separately from dependency updates, with current → proposed versions and a recommendation"
       ]

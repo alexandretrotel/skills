@@ -1,0 +1,10 @@
+name: slugify
+version: 0.1.0
+dependencies:
+  - base >= 4.7 && < 5
+  - text
+
+executables:
+  slugify:
+    main: Main.hs
+    source-dirs: app

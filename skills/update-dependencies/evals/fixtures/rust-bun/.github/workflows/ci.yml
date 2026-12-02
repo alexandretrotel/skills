@@ -1,0 +1,20 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - run: cargo test --workspace
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v3
+      - uses: oven-sh/setup-bun@e900e6b10896cd3a94ded8f5d6094c6547532020 # v1.1.0
+        with:
+          bun-version: 1.1.0
+      - run: bun install
+      - run: bun run typecheck && bun test
