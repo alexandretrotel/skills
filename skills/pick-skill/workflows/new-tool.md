@@ -20,7 +20,17 @@ With [first-principles](../../first-principles/). Is a new tool the right answer
 
 What you get: the real goal, the assumptions behind "write a CLI", two or three options with a recommendation and a cheap test.
 
-### 2. Check what you'll build on
+### 2. Load the official guidance
+
+With [use-official-skills](../../use-official-skills/). The teams behind your framework, libraries and services often publish agent skills; use theirs instead of improvising.
+
+```
+/use-official-skills we're building the dotsync cli in typescript with commander and simple-git
+```
+
+What you get: the owner's skill for each tool, loaded for this task, and a suggestion on whether to add it to the project.
+
+### 3. Check what you'll build on
 
 With [evidence](../../evidence/). Libraries change between versions; check the ones you'll use before writing against them.
 
@@ -30,7 +40,7 @@ With [evidence](../../evidence/). Libraries change between versions; check the o
 
 What you get: each API you'll call, confirmed against the installed version or its docs, with sources.
 
-### 3. Design and build the interface
+### 4. Design and build the interface
 
 With [design-cli](../../design-cli/). Spec first (commands, flags, output, exit codes), then implementation.
 
@@ -40,6 +50,6 @@ With [design-cli](../../design-cli/). Spec first (commands, flags, output, exit 
 
 What you get: an interface spec, then a CLI that follows clig.dev: help text, stdout/stderr split, exit codes, `--json`, `--dry-run` where it matters.
 
-### 4. Test it on real input
+### 5. Test it on real input
 
 Run the project's tests and the tool itself against real data, including a failing case. Fix what breaks.

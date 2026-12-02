@@ -19,12 +19,13 @@ In Claude Code, plugin skills are namespaced: `/alexandretrotel:evidence`, `/ale
 
 ## Think before acting
 
-Get the goal and the facts right before spending effort.
+Get the goal, the facts and the tool owners' guidance right before spending effort.
 
 | Skill | What it does |
 |---|---|
 | [first-principles](skills/first-principles/) | Reasons about a problem from first principles: states the real goal, sorts every assumption into law, constraint or convention, estimates the theoretical best with numbers, rebuilds two or three options from what's actually true, and recommends one with the cheapest test to run first. |
 | [evidence](skills/evidence/) | Checks claims against ground truth instead of memory: the installed version and its own files for code, then the official docs for that version read in their cheapest form (llms.txt, .md pages, grep), and primary sources for everything else (laws, rates, prices, specs). Cites what it checked and flags what it couldn't. Other skills lean on it. |
+| [use-official-skills](skills/use-official-skills/) | Uses the guidance each tool's owner maintains for agents: before a task, finds the official skill for every tool, app, format or library it touches (loaded, shipped with the installed package or MCP server, the vendor's plugin or repo, the org catalog) and loads it, one-shot by default. In audit mode, proposes replacing CLAUDE.md, AGENTS.md, rules and copied skills that duplicate officially maintained ones, keeping only your own decisions. |
 
 ## Build
 
@@ -57,7 +58,8 @@ A few skills in the order to run them, for a bigger job. Each page has when to u
 
 | Workflow | Skills | For |
 |---|---|---|
-| [New tool from scratch](skills/pick-skill/workflows/new-tool.md) | first-principles → evidence → design-cli | Taking a CLI or small tool from idea to shipped |
-| [Project upkeep](skills/pick-skill/workflows/project-upkeep.md) | clean-git → update-dependencies | Keeping a repo healthy between features |
+| [New tool from scratch](skills/pick-skill/workflows/new-tool.md) | first-principles → use-official-skills → evidence → design-cli | Taking a CLI or small tool from idea to shipped |
+| [Project upkeep](skills/pick-skill/workflows/project-upkeep.md) | clean-git → update-dependencies → use-official-skills (audit) | Keeping a repo healthy between features |
 | [Big decision](skills/pick-skill/workflows/big-decision.md) | first-principles → evidence | Architecture, tooling, pricing or hiring choices that are costly to reverse |
+| [Outsource my guidance](skills/pick-skill/workflows/outsource-guidance.md) | use-official-skills (audit) | Replacing hand-written or copied guidance with skills their owners maintain |
 | [Machine upkeep](skills/pick-skill/workflows/machine-upkeep.md) | clean-my-mac | A full disk, a slow Mac, or monthly hygiene |
