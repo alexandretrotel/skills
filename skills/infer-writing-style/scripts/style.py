@@ -114,16 +114,31 @@ def per_k(n, units):
     return round(1000 * n / max(1, units), 2)
 
 
+def join_wrapped(paragraph):
+    lines = [l.strip() for l in paragraph.splitlines() if l.strip()]
+    if not lines:
+        return []
+    out = [lines[0]]
+    for line in lines[1:]:
+        if len(out[-1]) >= 60 and line[0].islower():
+            out[-1] += " " + line
+        else:
+            out.append(line)
+    return out
+
+
 def split_sentences(paragraph):
     out = []
-    for piece in SENT_END_RE.split(re.sub(r"\s+", " ", paragraph)):
-        piece = piece.strip()
-        if not piece:
-            continue
-        if out and piece[0].islower():
-            out[-1] += " " + piece
-        else:
-            out.append(piece)
+    for line in join_wrapped(paragraph):
+        start = len(out)
+        for piece in SENT_END_RE.split(line):
+            piece = piece.strip()
+            if not piece:
+                continue
+            if len(out) > start and piece[0].islower():
+                out[-1] += " " + piece
+            else:
+                out.append(piece)
     return out
 
 
@@ -153,6 +168,8 @@ def measure(texts, forced=None):
         "bold": len(re.findall(r"\*\*[^*]+\*\*|__[^_]+__", body)),
         "links": len(re.findall(r"\[[^\]]+\]\([^)]+\)|https?://\S+", body)),
         "emoji": len(EMOJI_RE.findall(body)),
+        "hashtags": len(re.findall(r"(?<![\w&])#[^\W\d_][\w-]*", body)),
+        "mentions": len(re.findall(r"(?<![\w.])@[A-Za-z0-9_]{2,}", body)),
     }
     prose = "\n".join(re.sub(r"^\s*([-*+•]|\d+[.)]|#{1,6})\s+", "", l) for l in lines)
     if cjk:

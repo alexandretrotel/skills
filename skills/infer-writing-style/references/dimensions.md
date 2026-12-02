@@ -17,7 +17,7 @@ What to look for, and why it identifies a writer. Measured = `style.py measure` 
 | Apostrophes per 1k | Contractions in English, elisions in French or Italian: informality |
 | Vocabulary MATTR | Lexical variety, length-independent (window 500) |
 | Readability | Language-specific formula (Flesch, Kandel-Moles, Fernández Huerta, Amstad, Flesch-Vacca, Martins, Douma, Oborneva); none for languages without a standard syllable-based formula |
-| Markdown per 1k | Bullets, headings, bold, links, emoji |
+| Markdown per 1k | Bullets, headings, bold, links, emoji, hashtags, @mentions. Short lines count as sentences, so posts and chat measure line by line |
 | Signature phrases | Repeated 3-5-grams: catchphrases, but also topic words, so filter by hand |
 
 ## Read (Leech & Short's checklist, plus tone and structure)
