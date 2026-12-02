@@ -14,7 +14,7 @@ Audit everything, judge each ref from evidence, remove only what is clearly dead
 ## 1. Audit (read-only)
 
 ```bash
-git fetch --all --prune      # skip if offline, and say merge states may be stale
+git fetch --all --prune --no-prune-tags   # never prune tags: a fetch.pruneTags config would delete local-only tags before the audit sees them. Skip if offline, and say merge states may be stale
 bash <skill-dir>/scripts/audit.sh [--base <branch>] [--remote <name>]
 ```
 

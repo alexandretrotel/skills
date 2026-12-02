@@ -22,7 +22,7 @@ git config branch.feat/gone.remote origin; git config branch.feat/gone.merge ref
 git tag -a v1.0.0 -m "v1.0.0" main~3; git tag -a v1.1.0 -m "v1.1.0" main; git tag tmp-test feat/active; git tag backup-old old/unmerged
 git tag @scope/retry@1.0.0 main; git tag latest main
 g push -q origin v1.0.0 v1.1.0 @scope/retry@1.0.0
-git fetch -q --prune
+git fetch -q --prune --no-prune-tags
 git worktree add -q ../wt-active feat/active; echo dirt >> ../wt-active/active1
 git worktree add -q -b wt/tmp ../wt-gone; rm -rf ../wt-gone
 echo x > stashme; git add stashme; git stash -q
