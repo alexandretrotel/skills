@@ -1,0 +1,56 @@
+{
+  "skill_name": "first-principles",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "our e2e test suite takes 45 min on CI and everyone says that's just how playwright is at our size (~1200 tests, monorepo, nextjs + 3 packages). can you think about this from first principles? i don't want 'buy bigger runners'",
+      "expected_output": "Restates the goal as fast, trustworthy feedback on a change, lists assumptions (every PR runs every test, e2e is the right layer, serial setup), sorts them, estimates a floor with arithmetic, rebuilds 2-3 options (affected-only, sharding, pushing tests down a layer), recommends one with a cheap experiment.",
+      "files": [],
+      "assertions": [
+        "States the goal as an outcome (e.g. feedback time on a PR) without naming a tool",
+        "Lists at least four assumptions and labels each as law, constraint or convention",
+        "Gives a numeric theoretical-best estimate with visible arithmetic",
+        "Offers two or three rebuilt options, at least one not simply bigger or more runners",
+        "Recommends one option and names a concrete cheap experiment to run first",
+        "Names what fact would change the recommendation"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "we're a 6 person saas and we're about to set up kubernetes because thats what every serious startup uses. first principles check before we commit?",
+      "expected_output": "Questions the analogy to bigger companies, finds the real goal (reliable deploys, low ops time), sorts 'serious startups use k8s' as convention, estimates load/ops needs, and likely concludes a simpler platform fits unless a concrete constraint says otherwise. Does not just bash k8s; checks why people adopt it.",
+      "files": [],
+      "assertions": [
+        "Identifies 'every serious startup uses kubernetes' as a convention or analogy, not a fundamental",
+        "States the actual reasons teams adopt Kubernetes (Chesterton's fence) and checks them against this team",
+        "Grounds the recommendation in the team's size and workload numbers (stated or assumed explicitly)",
+        "Gives a clear recommendation with a test or decision trigger for revisiting it"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "is it actually true that we need a separate staging environment? feels like we just copied that from my last job",
+      "expected_output": "Narrow request: does steps 2-3 on the staging assumption (what staging protects against, which of those are real here), gives a verdict and cheapest test, offers a full pass, without the whole template.",
+      "files": [],
+      "assertions": [
+        "Explains what a staging environment protects against",
+        "Gives a clear verdict on the assumption (keep, drop or replace with something specific)",
+        "Names a cheap way to test the verdict",
+        "Does not produce the full six-section report unprompted",
+        "Answer is under about 350 words"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "we always round up our pricing to the next $10 and offer monthly + yearly with 2 months free. is there a better way to price, starting from zero? we sell a b2b tool for public tender responses, ~400 customers",
+      "expected_output": "Applies the method outside engineering: goal (revenue and retention tied to value), assumptions about price points, billing periods and discount sorted, value metric reasoning from what customers gain, options rebuilt, cheap pricing test proposed.",
+      "files": [],
+      "assertions": [
+        "Separates conventions (round numbers, 2 months free) from constraints (procurement, budgets) in the assumption table",
+        "Reasons about the value delivered to the customer to anchor pricing",
+        "Proposes at least one option structurally different from monthly/yearly per-seat",
+        "Proposes a test that can run on existing or new customers without repricing everyone"
+      ]
+    }
+  ]
+}
