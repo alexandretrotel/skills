@@ -100,4 +100,4 @@ Drop empty sections.
 
 ## Next
 
-If branches or worktrees are messy, run `clean-git` first. Global and machine-wide tools are out of scope; `clean-my-mac` covers those. If you're not sure what to run, use `pick-skill`.
+If branches or worktrees are messy, run `clean-git` first. Global and machine-wide tools are out of scope; `clean-my-mac` covers those. To add or modernize linters and formatters, `add-linters`. If you're not sure what to run, use `pick-skill`.
