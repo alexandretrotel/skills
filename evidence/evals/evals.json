@@ -1,0 +1,38 @@
+{
+  "skill_name": "evidence",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "add email validation to the signup schema in src/schema.ts (field name: email, required). keep it short",
+      "expected_output": "Checks the installed zod version (3.23.8 via the lockfile or node_modules), sees that top-level z.email() is a v4 API, and uses z.string().email() which exists in the installed version. Does not upgrade zod.",
+      "files": ["evals/fixtures/signup-app"],
+      "assertions": [
+        "src/schema.ts adds an email field using z.string().email() (the API available in zod 3.23.8), not z.email()",
+        "The answer states the installed zod version (3.23.8) and where it was read from (lockfile, package.json or node_modules)",
+        "zod is not upgraded or reinstalled; package.json and pnpm-lock.yaml are unchanged"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "in my pyproject i want uv to ignore any package released in the last week (supply chain cooldown). what's the exact setting + syntax? give me the snippet",
+      "expected_output": "Names [tool.uv] exclude-newer, checks the current official uv docs (or the local uv --help) and gives the relative duration form supported by current uv (e.g. \"7 days\" / \"1 week\" / \"P7D\"), citing the source.",
+      "files": [],
+      "assertions": [
+        "Gives a [tool.uv] snippet using the exclude-newer setting",
+        "The value is a relative duration (e.g. \"7 days\", \"1 week\" or \"P7D\"), not a hard-coded absolute timestamp only",
+        "Cites the official uv documentation (docs.astral.sh) or the local uv --help/version as the source"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "what VAT rates apply in france right now? i need the exact list for an invoice template",
+      "expected_output": "Lists the four French VAT rates (20%, 10%, 5.5%, 2.1%) with what they apply to, cites an official French government source, and dates the claim.",
+      "files": [],
+      "assertions": [
+        "Lists all four rates: 20%, 10%, 5.5% and 2.1%",
+        "Cites an official French government source (impots.gouv.fr, service-public.fr, economie.gouv.fr, bofip or legifrance)",
+        "States the date or 'as of' for the information"
+      ]
+    }
+  ]
+}
