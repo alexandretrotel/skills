@@ -33,6 +33,12 @@ Get the goal, the facts and the tool owners' guidance right before spending effo
 |---|---|
 | [design-cli](skills/design-cli/) | Designs a new command-line tool or reworks an existing one following [clig.dev](https://clig.dev/): writes the interface spec first, probes the real binary for help, streams, exit codes, color and hangs, reports gaps by severity with rule IDs, and fixes them without breaking scripts that depend on the current interface. |
 
+## Write and communicate
+
+| Skill | What it does |
+|---|---|
+| [summarize-content](skills/summarize-content/) | Turns any content (docs, threads, meetings, tickets, PRs) into the shortest digest that keeps what the reader needs: infers the reader instead of asking, keeps only what's new and decision-changing, puts the bottom line first, and lays it out for scanning with short sentences, lists, tables, diagrams or code examples when the medium supports them. |
+
 ## Maintain a project
 
 | Skill | What it does |
