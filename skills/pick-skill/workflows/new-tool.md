@@ -12,10 +12,10 @@ If you already know exactly what to build, skip step 1.
 
 ### 1. Question the tool
 
-With [first-principles](../../first-principles/). Is a new tool the right answer, or is it a script, a flag on an existing tool, or nothing?
+With [think-first-principles](../../think-first-principles/). Is a new tool the right answer, or is it a script, a flag on an existing tool, or nothing?
 
 ```
-/first-principles i want to write a cli to sync my dotfiles between machines, is that the right move or is there a simpler way
+/think-first-principles i want to write a cli to sync my dotfiles between machines, is that the right move or is there a simpler way
 ```
 
 What you get: the real goal, the assumptions behind "write a CLI", two or three options with a recommendation and a cheap test.
@@ -32,10 +32,10 @@ What you get: the owner's skill for each tool, loaded for this task, and a sugge
 
 ### 3. Check what you'll build on
 
-With [evidence](../../evidence/). Libraries change between versions; check the ones you'll use before writing against them.
+With [find-evidence](../../find-evidence/). Libraries change between versions; check the ones you'll use before writing against them.
 
 ```
-/evidence check the installed version and current API of the arg parser and the git library we'll use
+/find-evidence check the installed version and current API of the arg parser and the git library we'll use
 ```
 
 What you get: each API you'll call, confirmed against the installed version or its docs, with sources.

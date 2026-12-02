@@ -30,4 +30,4 @@ Use /<skill>: <one sentence on why it fits this situation>.
 Then: /<next skill> <when to run it>.
 ```
 
-For a workflow, list its steps with the user's own subject filled into each prompt, for example `/evidence check the zod version and the email API we'll use`.
+For a workflow, list its steps with the user's own subject filled into each prompt, for example `/find-evidence check the zod version and the email API we'll use`.

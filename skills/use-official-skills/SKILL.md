@@ -21,7 +21,7 @@ Two failure modes. **Improvising** when the owner published guidance. **Hoarding
    - **The owner's channels**: the harness's plugin or skill catalog (in Claude Code, the plugin marketplace and any skill search tool available); the vendor's GitHub org (`npx skills add <org>/<repo> --list`, `npx skills find <tool> --owner <org>`); the vendor's docs, especially pages about AI or agents and `llms.txt`. Find the org from the package's `repository` field or the product's domain, not from a search result's name.
    - **Your organization's catalog** for internal tools and processes: managed or team plugins, shared skill repos.
 
-3. **Check it before trusting it.** The publisher owns the tool (GitHub org or domain matches). It targets your version, API version, plan or edition: prefer a copy shipped with the installed tool, then one pinned to your version, then the default branch. If it targets another major version, say so; the `evidence` skill can confirm the details that differ.
+3. **Check it before trusting it.** The publisher owns the tool (GitHub org or domain matches). It targets your version, API version, plan or edition: prefer a copy shipped with the installed tool, then one pinned to your version, then the default branch. If it targets another major version, say so; the `find-evidence` skill can confirm the details that differ.
 
 4. **Load it, one-shot by default.** Read its `SKILL.md` (or `npx skills use <source>@<skill>`) and follow it for this task. Don't install anything without asking; see scope below.
 
@@ -62,4 +62,4 @@ Prefer subscriptions (plugins with auto-update, package-shipped skills, `skills 
 
 ## Next
 
-If a detail in the official skill seems wrong for your version, check it with `evidence`. If you're not sure what to run, use `pick-skill`.
+If a detail in the official skill seems wrong for your version, check it with `find-evidence`. If you're not sure what to run, use `pick-skill`.

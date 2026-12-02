@@ -10,20 +10,20 @@ Architecture, tooling, pricing, hiring, process: any choice that's expensive to 
 
 ### 1. Reason from first principles
 
-With [first-principles](../../first-principles/).
+With [think-first-principles](../../think-first-principles/).
 
 ```
-/first-principles we're 4 people and about to move to kubernetes because that's what serious startups do, sanity check?
+/think-first-principles we're 4 people and about to move to kubernetes because that's what serious startups do, sanity check?
 ```
 
 What you get: the real goal, assumptions sorted into law, constraint or convention, a theoretical best with numbers, rebuilt options and a recommendation with a cheap test.
 
 ### 2. Check the load-bearing facts
 
-With [evidence](../../evidence/). Pick the two or three facts the recommendation depends on (prices, limits, versions, rules) and check them at the source.
+With [find-evidence](../../find-evidence/). Pick the two or three facts the recommendation depends on (prices, limits, versions, rules) and check them at the source.
 
 ```
-/evidence check current pricing and limits for the two hosting options you recommended
+/find-evidence check current pricing and limits for the two hosting options you recommended
 ```
 
 What you get: each fact confirmed or corrected, with a source and a date.

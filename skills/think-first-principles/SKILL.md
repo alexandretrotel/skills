@@ -1,5 +1,5 @@
 ---
-name: first-principles
+name: think-first-principles
 description: Reason about a problem from first principles instead of by analogy. States the real goal, lists the assumptions hiding in the current approach, sorts each into physical law, real constraint or mere convention, breaks the problem down to what is actually true, estimates the theoretical best with numbers, then rebuilds two or three solutions from those truths and picks one with the cheapest test to run first. Works for engineering, architecture, product, pricing, cost, process, career and personal decisions. Use this whenever the user says "first principles", "from scratch", "rethink", "question our assumptions", "why do we even do X", "is there a fundamentally better way", "everyone does it this way but", "10x not 10%", or is stuck on a problem whose cost, speed or design everyone treats as fixed. Use it even if they only ask to challenge one assumption or sanity-check a plan that copies how others do it.
 ---
 
@@ -83,4 +83,4 @@ For a narrow request ("challenge this one assumption", "is this plan just copyin
 
 ## Next
 
-Before acting on the recommendation, check the two or three facts it rests on with the `evidence` skill. If the answer is to build a tool, use `design-cli`. If you're not sure what to run, use `pick-skill`.
+Before acting on the recommendation, check the two or three facts it rests on with the `find-evidence` skill. If the answer is to build a tool, use `design-cli`. If you're not sure what to run, use `pick-skill`.

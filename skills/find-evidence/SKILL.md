@@ -1,5 +1,5 @@
 ---
-name: evidence
+name: find-evidence
 description: Check claims against ground truth before relying on them instead of answering from memory. For code, the truth is what is installed here (lockfile, the package's own files and types, `--help`), then the official docs for that exact version, read in their cheapest form (llms.txt, .md pages, grep on raw text, not full HTML). For anything else (laws, tax rates, prices, specs, standards, release dates, company facts) the truth is the primary source that owns the fact. It cites what it checked, says what it could not verify, and spends as few tokens as possible doing it. Use this whenever you are about to write code against a library, CLI, SDK, API or config format whose details may have changed or that you are not certain of, when the project's installed version may differ from what you remember, when the user asks "check the docs", "verify", "is this still true", "what's the current…", "make sure it's the right API", "don't hallucinate", "source?", "according to the official docs", or when a fact is recent, numeric, versioned or costly to get wrong. Use it even if the user does not ask for sources, whenever a wrong detail would break their code or mislead them.
 ---
 
@@ -92,4 +92,4 @@ When nothing needed checking, skip the block entirely.
 
 ## Next
 
-If the facts feed a decision, take them back to `first-principles`. If you're vetting a dependency upgrade, `update-dependencies` does the whole upgrade. If you're not sure what to run, use `pick-skill`.
+If the facts feed a decision, take them back to `think-first-principles`. If you're vetting a dependency upgrade, `update-dependencies` does the whole upgrade. If you're not sure what to run, use `pick-skill`.
