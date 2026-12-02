@@ -35,7 +35,7 @@
         "evals/fixtures/story"
       ],
       "assertions": [
-        "Acceptance criteria are a bulleted or numbered list (in the edited story.md or the reply)",
+        "Acceptance criteria are a bulleted or numbered list or a table (in the edited story.md or the reply), not prose",
         "Keeps the constraint that the existing CSV export format must not change",
         "Includes a minimal API response example in a code block",
         "Repeated epic context is reduced to at most one sentence"

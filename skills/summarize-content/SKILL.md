@@ -36,7 +36,7 @@ Otherwise proceed; if the guess shaped the result a lot, end with one line ("Wri
    | Verdict | What qualifies | Where it goes |
    |---|---|---|
    | **Keep** | New to them, found nowhere else, and changes what they decide, do or believe. Includes caveats, negations, limits and exceptions, even small, without which the summary would be wrong. | Main text, short |
-   | **Point** | True and needed someday, but another source owns it: code, schema, tests, a cited spec, the PR, git history, a linked doc. | One link or one line naming that source; never a copy |
+   | **Point** | True and needed someday, but another source owns it: code, schema, tests, a cited spec, the PR, git history, a parent epic or linked doc. | One link or one line naming that source; never a copy (context repeating the epic becomes one line linking it) |
    | **Drop** | Known, obvious, re-derivable from the result, background, history, hedging, settled decisions, finished work (delete it, don't tick it), or an example of a point already made. | Nowhere |
 
    Test each item: if this line vanished, would the reader decide or act differently? No → point or drop. "Keep it as one short line" is not a safe default: twenty short lines read as badly as twenty long ones.
@@ -71,7 +71,7 @@ Use structure only when it shows the content's shape faster than prose, and only
 | Three or more parallel items | Bullet list |
 | Steps, a sequence, a ranking | Numbered list |
 | Options compared on the same attributes | Table |
-| Decisions, rules or edge cases | Table: `Topic \| Choice \| Why`, one row each |
+| Decisions made in a thread or meeting the reader missed | Table: `Topic \| Choice \| Why`, one row each (not for a spec: there they're settled and dropped) |
 | A flow, dependencies, a lifecycle, who talks to whom | Diagram (Mermaid where it renders: GitHub, Notion, many markdown viewers; plain ASCII otherwise) |
 | An API, a config, a behavior change in code | Minimal code example, before/after if it's a change |
 | A single point | One sentence; no list of one |
