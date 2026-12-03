@@ -5,7 +5,7 @@ Agent skills live in `skills/<name>/` (`SKILL.md`, optional `references/` and `s
 ## Workflow
 
 - Create and edit skills with Anthropic's `skill-creator` skill ([anthropics/skills](https://github.com/anthropics/skills)). Where it differs from this file, this file wins. Convert its evals into `evals/<name>/`.
-- Run `bash scripts/check-skills.sh` before committing. It must pass.
+- Install the tools with `brew bundle` and `pnpm install`. Run `pnpm check` before committing. It must pass.
 
 ## What earns a skill its place
 
