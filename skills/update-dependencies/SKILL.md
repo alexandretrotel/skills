@@ -1,11 +1,11 @@
 ---
 name: update-dependencies
-description: Update the current project's dependencies and its package manager / toolchain pins to the latest versions, whatever the ecosystem (JavaScript, Rust, Python, Go, Ruby, PHP, JVM, .NET, Swift, Dart, Elixir, Nix, Docker base images, pre-commit hooks…), and suggest GitHub Actions bumps. It respects supply-chain release-age cutoffs (pnpm minimumReleaseAge, npm min-release-age, uv exclude-newer, Dependabot/Renovate cooldown, and any equivalent) and never bypasses them. It investigates anything left behind, bumps what is safe and asks about risky majors. Runtimes (Node, Python, Rust, Go, Java…) are kept separate and only changed after asking the user. Use this whenever the user says "update deps", "bump dependencies", "upgrade packages", "pnpm update", "cargo update", "bundle update", "self-update", "are my deps up to date", "bump to latest", "update github actions", or asks to upgrade a package in the current project. Use it even when they name only one tool or one package. Project scope only, so it does not update global or machine-wide tools.
+description: Update the current project's dependencies and its package manager / toolchain pins to the latest versions, whatever the ecosystem (JavaScript, Rust, Python, Go, Ruby, PHP, JVM, .NET, Swift, Dart, Elixir, Nix, Docker base images, pre-commit hooks…), and suggest GitHub Actions bumps. It respects any release-age cutoff the project or user sets. It investigates anything left behind, bumps what is safe and asks about risky majors. Runtimes (Node, Python, Rust, Go, Java…) are kept separate and only changed after asking the user. Use this whenever the user says "update deps", "bump dependencies", "upgrade packages", "pnpm update", "cargo update", "bundle update", "self-update", "are my deps up to date", "bump to latest", "update github actions", or asks to upgrade a package in the current project. Use it even when they name only one tool or one package. Project scope only, so it does not update global or machine-wide tools.
 ---
 
 # Update dependencies
 
-Move everything to the latest version past the supply-chain cooldown, explain what didn't move, bump what's safe, ask about the rest. Avoid two failures: **an unvetted major breaking the project**, and **defeating the user's cutoff** to get a version a day early.
+Move everything to the latest version, explain what didn't move, bump what's safe, ask about the rest. The failure to avoid: **an unvetted major breaking the project**.
 
 ## Scope
 
@@ -23,15 +23,10 @@ git ls-files | grep -E 'package\.json|lock|Cargo\.toml|pyproject\.toml|go\.mod|G
 
 - An open PR already does this update: say so before changing anything. Dirty tree: say so; don't commit unless asked.
 - From that list and the user config, note manifests, lockfiles, package-manager and runtime pins, cutoff settings, workflow `uses:` and verification scripts. Cover every ecosystem present; name any you skip and why.
-- `references/managers.md` has each manager's cutoff setting and gotchas; for an unlisted one, read its `--help` and docs.
+- `references/managers.md` has each manager's settings and gotchas; for an unlisted one, read its `--help` and docs.
+- If a release-age cutoff is set (pnpm `minimumReleaseAge`, uv `exclude-newer`, Renovate or Dependabot cooldown…), take it into account and don't bypass it: no lowering it, no exclusions, no flag that skips it unless the user asks. A version it holds back gets one line in the report.
 
-## 2. The cutoff is a hard constraint
-
-Most malicious versions are caught within days; the cutoff is the user's defense. Value: project > user config > manager default; Dependabot `cooldown` and Renovate `minimumReleaseAge` are the user's policy too. No built-in gate (cargo, go, Actions…): apply the strictest declared cutoff from publish dates by hand; no date found, say so.
-
-Never lower or remove it, never add exclusions, never pass a flag that zeroes it, decline prompts offering exclusions. "Latest" means latest past the cutoff. A version held back only by the cutoff gets one line in the report. If the user explicitly asks to bypass it for one package, do only that and say what it means.
-
-## 3. Update in range, then triage leftovers
+## 2. Update in range, then triage leftovers
 
 1. `outdated` (recursive for workspaces): the "before" list.
 2. Update **within declared ranges** (`pnpm update -r`, `cargo update`, `uv lock --upgrade`, `bundle update --conservative`…), no questions. Exact-pin ecosystems skip this.
@@ -56,13 +51,13 @@ Never lower or remove it, never add exclusions, never pass a flag that zeroes it
 
 Batch all questions in one message.
 
-## 4. Package-manager pin
+## 3. Package-manager pin
 
-Bump existing pins to the latest past the cutoff, by command (`pnpm self-update` when `packageManager` exists, `yarn set version latest`, `./gradlew wrapper --gradle-version <v>`, `bundle update --bundler`) or by editing the pin. Don't add pins unasked. Vet a package-manager major like any major (lockfile format, new defaults, CI images).
+Bump existing pins to the latest, by command (`pnpm self-update` when `packageManager` exists, `yarn set version latest`, `./gradlew wrapper --gradle-version <v>`, `bundle update --bundler`) or by editing the pin. Don't add pins unasked. Vet a package-manager major like any major (lockfile format, new defaults, CI images).
 
-## 5. Runtimes: ask, then apply
+## 4. Runtimes: ask, then apply
 
-Per pinned runtime: every place it's pinned (flag disagreements), newest patch / minor / major past the cutoff, EOL and LTS ([endoflife.date](https://endoflife.date)), dependency and deploy-target support, held-back updates it unblocks. Ask once:
+Per pinned runtime: every place it's pinned (flag disagreements), newest patch / minor / major, EOL and LTS ([endoflife.date](https://endoflife.date)), dependency and deploy-target support, held-back updates it unblocks. Ask once:
 
 ```
 Runtimes (not changed — your call):
@@ -72,11 +67,11 @@ Runtimes (not changed — your call):
 
 On a yes: update every place at once, apply the held-back updates, verify. A raised minimum (engines floor, `requires-python`, MSRV) is breaking for a published library: say so separately.
 
-## 6. GitHub Actions: suggest only
+## 5. GitHub Actions: suggest only
 
-For each `uses: owner/repo@ref` (skip `docker://` and `./`), find the newest release past the cutoff (`gh api repos/O/R/releases/latest`, or `git ls-remote --tags`). Keep the pinning style: `@v4` → new major only; exact tag → newest tag; `@<sha> # v4.1.0` → new sha **and** comment. Never downgrade SHAs to tags. For majors, check the workflow's inputs still exist. Flag workflow toolchain versions that now disagree with the pins. Apply only when the user says so.
+For each `uses: owner/repo@ref` (skip `docker://` and `./`), find the newest release (`gh api repos/O/R/releases/latest`, or `git ls-remote --tags`). Keep the pinning style: `@v4` → new major only; exact tag → newest tag; `@<sha> # v4.1.0` → new sha **and** comment. Never downgrade SHAs to tags. For majors, check the workflow's inputs still exist. Flag workflow toolchain versions that now disagree with the pins. Apply only when the user says so.
 
-## 7. Verify and report
+## 6. Verify and report
 
 Reinstall cleanly; run lint, typecheck, test, build. On a break, find the bump: fix it if small and clearly right, else revert that bump and report. Don't leave the project red. In the report, drop empty sections.
 
