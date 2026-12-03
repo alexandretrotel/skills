@@ -23,5 +23,5 @@ Skills worth running on a schedule. If your harness can schedule tasks (Claude C
 |---|---|
 | Day | `build-agency`: follow up yesterday's step, do today's |
 | Week | `clean-git` and `update-dependencies` on active repos; `diagnose-postgres` to compare with last week; `clean-my-mac` |
-| Month | `derive-skills` on the month's history; `use-official-skills` audit of your rules and skills |
+| Month | `derive-skills` on the month's history; `use-official-skills` audit of your rules and skills; `migrate-post-quantum` to compare with last month's snapshot |
 | Year | `define-goal` to revisit what you're aiming for |

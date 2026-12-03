@@ -60,6 +60,7 @@ In Claude Code, plugin skills are namespaced (`/alexandretrotel:find-evidence`) 
 | [update-dependencies](skills/update-dependencies/) | Updates dependencies and toolchain pins in any ecosystem. Respects release-age cutoffs, vets majors, asks before changing runtimes. |
 | [enforce-code-quality](skills/enforce-code-quality/) | Adds the fastest maintained linter, formatter and quality checks for every file type in a repo (oxlint, oxfmt, fallow, ruff, ty, clippy, golangci-lint, zizmor…), wired into scripts, hooks and CI, with existing issues baselined. |
 | [diagnose-postgres](skills/diagnose-postgres/) | Read-only Postgres health check (indexes, vacuum and wraparound, WAL, replication, locks, schema, security, backups) that saves each run and shows what was resolved, what got worse, and the deadlines. Fixes only what you approve. |
+| [migrate-post-quantum](skills/migrate-post-quantum/) | Inventories post-quantum readiness on your machine and in a project (SSH, TLS, runtimes, VPNs, GPG and age keys, endpoints), splits what you control from what you don't, fixes with approval, and tracks progress run over run. |
 | [clean-my-mac](skills/clean-my-mac/) | Audits memory, CPU, battery, disk, caches, apps and background processes, then cleans only what you approve. |
 
 ### Find the right one
@@ -91,7 +92,7 @@ Skills worth running on a schedule. If your harness can schedule tasks (Claude C
 |---|---|
 | Day | `build-agency`: follow up yesterday's step, do today's |
 | Week | `clean-git` and `update-dependencies` on active repos; `diagnose-postgres` to compare with last week; `clean-my-mac` |
-| Month | `derive-skills` on the month's history; `use-official-skills` audit of your rules and skills |
+| Month | `derive-skills` on the month's history; `use-official-skills` audit of your rules and skills; `migrate-post-quantum` to compare with last month's snapshot |
 | Year | `define-goal` to revisit what you're aiming for |
 
 Not sure where to start? `pick-skill` picks the skill or workflow for your situation.

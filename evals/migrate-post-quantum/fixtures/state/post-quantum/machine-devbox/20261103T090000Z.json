@@ -1,0 +1,89 @@
+{
+  "kind": "machine",
+  "scope": "machine-devbox",
+  "path": "",
+  "label": "first",
+  "taken_at": "2026-11-03T09:00:00Z",
+  "items": [
+    {
+      "id": "ssh-client",
+      "area": "ssh",
+      "name": "SSH client",
+      "control": "yours",
+      "status": "classical",
+      "priority": 1,
+      "evidence": "OpenSSH_10.2p1; first kex curve25519-sha256 (KexAlgorithms override in ~/.ssh/config)",
+      "fix": "Remove the KexAlgorithms line or put mlkem768x25519-sha256 first"
+    },
+    {
+      "id": "age",
+      "area": "at-rest",
+      "name": "age keys",
+      "control": "yours",
+      "status": "pq-available",
+      "priority": 2,
+      "evidence": "age v1.3.2; identities: ~/.config/sops/age/keys.txt; PQ 0, classic 1",
+      "fix": "age-keygen -pq, re-encrypt, keep the old identity"
+    },
+    {
+      "id": "runtime:python",
+      "area": "tls",
+      "name": "python3",
+      "control": "yours",
+      "status": "pq",
+      "priority": 1,
+      "evidence": "Python 3.13.1 linked OpenSSL 3.5.4",
+      "fix": ""
+    },
+    {
+      "id": "runtime:node",
+      "area": "tls",
+      "name": "node",
+      "control": "yours",
+      "status": "classical",
+      "priority": 1,
+      "evidence": "node v20.18.0 (OpenSSL 3.0.15)",
+      "fix": "Upgrade to Node 24.5+ or 22.20+"
+    },
+    {
+      "id": "probe:tls:api.payments-vendor.example:443",
+      "area": "endpoint",
+      "name": "api.payments-vendor.example:443",
+      "control": "third-party",
+      "status": "classical",
+      "priority": 1,
+      "evidence": "Negotiated group X25519",
+      "fix": "Ask the vendor for X25519MLKEM768"
+    },
+    {
+      "id": "probe:tls:db.internal:5432",
+      "area": "endpoint",
+      "name": "db.internal:5432",
+      "control": "yours",
+      "status": "classical",
+      "priority": 1,
+      "evidence": "Negotiated group X25519 (OpenSSL 3.0 on db host)",
+      "fix": "Upgrade the DB host's OpenSSL to 3.5+"
+    },
+    {
+      "id": "ssh-key:id_ed25519.pub",
+      "area": "signatures",
+      "name": "SSH key id_ed25519.pub",
+      "control": "yours",
+      "status": "no-pq-yet",
+      "priority": 3,
+      "evidence": "ssh-ed25519",
+      "fix": "No PQ SSH keys yet; track"
+    },
+    {
+      "id": "vpn:wireguard",
+      "area": "vpn",
+      "name": "WireGuard",
+      "control": "yours",
+      "status": "classical",
+      "priority": 1,
+      "evidence": "wg0: 1 peer, no PresharedKey",
+      "fix": "Add a PresharedKey per peer or use Rosenpass"
+    }
+  ]
+}

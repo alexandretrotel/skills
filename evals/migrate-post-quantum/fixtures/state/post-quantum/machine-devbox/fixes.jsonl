@@ -1,0 +1,2 @@
+{"at":"2026-11-10T18:00:00Z","id":"ssh-client","what":"removed KexAlgorithms override from ~/.ssh/config"}
+{"at":"2026-11-20T10:00:00Z","id":"runtime:node","what":"fnm install 24"}
