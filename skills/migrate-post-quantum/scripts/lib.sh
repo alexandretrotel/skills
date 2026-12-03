@@ -13,7 +13,8 @@ item() {
 modern_openssl() {
   local c v
   for c in "${PQ_OPENSSL:-}" /opt/homebrew/bin/openssl /usr/local/bin/openssl /usr/bin/openssl openssl; do
-    [ -n "$c" ] && command -v "$c" >/dev/null 2>&1 || continue
+    [ -n "$c" ] || continue
+    command -v "$c" >/dev/null 2>&1 || continue
     v=$("$c" version 2>/dev/null)
     case "$v" in
       OpenSSL\ *) ver_ge "$(echo "$v" | awk '{print $2}')" 3.5 && {

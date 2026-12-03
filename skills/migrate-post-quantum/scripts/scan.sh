@@ -12,14 +12,27 @@ Inventories cryptography for post-quantum readiness and prints a summary.
 USAGE
 }
 
-[ $# -ge 1 ] || { usage; exit 2; }
-case "$1" in -h | --help) usage; exit 0 ;; esac
-command -v jq >/dev/null || { echo "scan.sh: jq is required" >&2; exit 2; }
+[ $# -ge 1 ] || {
+  usage
+  exit 2
+}
+case "$1" in -h | --help)
+  usage
+  exit 0
+  ;;
+esac
+command -v jq >/dev/null || {
+  echo "scan.sh: jq is required" >&2
+  exit 2
+}
 kind=$1
 shift
 dir=""
 if [ "$kind" = project ]; then
-  [ $# -ge 1 ] || { usage; exit 2; }
+  [ $# -ge 1 ] || {
+    usage
+    exit 2
+  }
   dir=$(cd "$1" && pwd) || exit 2
   shift
 elif [ "$kind" != machine ]; then
@@ -30,11 +43,27 @@ fi
 json=0 probe_cfg=0 probe_eps=0 targets=()
 while [ $# -gt 0 ]; do
   case "$1" in
-    --json) json=1; shift ;;
-    --probe) targets+=("$2"); shift 2 ;;
-    --probe-ssh-config) probe_cfg=1; shift ;;
-    --probe-endpoints) probe_eps=1; shift ;;
-    *) echo "scan.sh: unknown option $1" >&2; usage; exit 2 ;;
+    --json)
+      json=1
+      shift
+      ;;
+    --probe)
+      targets+=("$2")
+      shift 2
+      ;;
+    --probe-ssh-config)
+      probe_cfg=1
+      shift
+      ;;
+    --probe-endpoints)
+      probe_eps=1
+      shift
+      ;;
+    *)
+      echo "scan.sh: unknown option $1" >&2
+      usage
+      exit 2
+      ;;
   esac
 done
 

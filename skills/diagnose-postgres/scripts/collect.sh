@@ -15,19 +15,44 @@ TXT
 LABEL="" DIR="" TO_STDOUT=0
 while [ $# -gt 0 ]; do
   case $1 in
-    --label) LABEL=$2; shift 2 ;;
-    --dir) DIR=$2; shift 2 ;;
-    --stdout) TO_STDOUT=1; shift ;;
-    -h|--help) usage; exit 0 ;;
-    --) shift; break ;;
-    *) echo "collect.sh: unexpected '$1' (put psql connection args after --)" >&2; exit 2 ;;
+    --label)
+      LABEL=$2
+      shift 2
+      ;;
+    --dir)
+      DIR=$2
+      shift 2
+      ;;
+    --stdout)
+      TO_STDOUT=1
+      shift
+      ;;
+    -h | --help)
+      usage
+      exit 0
+      ;;
+    --)
+      shift
+      break
+      ;;
+    *)
+      echo "collect.sh: unexpected '$1' (put psql connection args after --)" >&2
+      exit 2
+      ;;
   esac
 done
-command -v psql >/dev/null || { echo "collect.sh: psql not found" >&2; exit 1; }
-command -v jq >/dev/null || { echo "collect.sh: jq not found" >&2; exit 1; }
+command -v psql >/dev/null || {
+  echo "collect.sh: psql not found" >&2
+  exit 1
+}
+command -v jq >/dev/null || {
+  echo "collect.sh: jq not found" >&2
+  exit 1
+}
 
 HERE=$(cd "$(dirname "$0")" && pwd)
-TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
+TMP=$(mktemp -d)
+trap 'rm -rf "$TMP"' EXIT
 export PGOPTIONS="${PGOPTIONS:-} -c default_transaction_read_only=on -c statement_timeout=30s -c lock_timeout=1s -c idle_in_transaction_session_timeout=60s -c timezone=UTC"
 export PGAPPNAME=diagnose-postgres
 PSQL=(psql -X -A -t -q -v ON_ERROR_STOP=1 "$@")
@@ -36,10 +61,10 @@ SECTIONS=()
 run() {
   local name=$1 sql=$2 out
   if out=$("${PSQL[@]}" -c "$sql" 2>"$TMP/$name.err") && [ -n "$out" ] && echo "$out" | jq -e . >/dev/null 2>&1; then
-    echo "$out" > "$TMP/$name.json"
+    echo "$out" >"$TMP/$name.json"
   else
-    jq -n --arg e "$(head -c 300 "$TMP/$name.err")" '$e' > "$TMP/$name.error"
-    echo null > "$TMP/$name.json"
+    jq -n --arg e "$(head -c 300 "$TMP/$name.err")" '$e' >"$TMP/$name.error"
+    echo null >"$TMP/$name.json"
   fi
   SECTIONS+=("$name")
 }
@@ -49,10 +74,13 @@ agg() { echo "SELECT coalesce(json_agg(diag_pg), '[]'::json) FROM ($1) diag_pg";
 REDACT="left(regexp_replace(regexp_replace(regexp_replace(query, '''([^'']|'''')*''', '?', 'g'), '\m[0-9]+(\.[0-9]+)?\M', '?', 'g'), '\s+', ' ', 'g'), 160)"
 
 VNUM=$("${PSQL[@]}" -c "SELECT current_setting('server_version_num')" 2>"$TMP/connect.err") || {
-  echo "collect.sh: cannot connect: $(head -c 300 "$TMP/connect.err")" >&2; exit 1; }
+  echo "collect.sh: cannot connect: $(head -c 300 "$TMP/connect.err")" >&2
+  exit 1
+}
 VNUM=${VNUM//[^0-9]/}
 
-if [ "$VNUM" -ge 130000 ]; then NEXT_XID="pg_snapshot_xmax(pg_current_snapshot())::text::bigint"
+if [ "$VNUM" -ge 130000 ]; then
+  NEXT_XID="pg_snapshot_xmax(pg_current_snapshot())::text::bigint"
 else NEXT_XID="txid_snapshot_xmax(txid_current_snapshot())"; fi
 
 run meta "SELECT json_build_object(
@@ -233,23 +261,37 @@ if [ "${HAS_PGSS:-0}" = "1" ]; then
 fi
 
 PROG="{" FILES=()
-for s in "${SECTIONS[@]}"; do PROG+="\"$s\": \$$s[0], "; FILES+=(--slurpfile "$s" "$TMP/$s.json"); done
+for s in "${SECTIONS[@]}"; do
+  PROG+="\"$s\": \$${s}[0], "
+  FILES+=(--slurpfile "$s" "$TMP/$s.json")
+done
 ERRS=()
 for s in "${SECTIONS[@]}"; do [ -f "$TMP/$s.error" ] && ERRS+=(--slurpfile "e_$s" "$TMP/$s.error"); done
 EPROG="{"
-for s in "${SECTIONS[@]}"; do [ -f "$TMP/$s.error" ] && EPROG+="\"$s\": \$e_$s[0], "; done
+for s in "${SECTIONS[@]}"; do [ -f "$TMP/$s.error" ] && EPROG+="\"$s\": \$e_${s}[0], "; done
 PROG+="\"errors\": ${EPROG%, }}}"
-jq -n "${FILES[@]}" ${ERRS[@]+"${ERRS[@]}"} "$PROG" > "$TMP/raw.json" || { echo "collect.sh: failed to assemble snapshot" >&2; exit 1; }
+jq -n "${FILES[@]}" ${ERRS[@]+"${ERRS[@]}"} "$PROG" >"$TMP/raw.json" || {
+  echo "collect.sh: failed to assemble snapshot" >&2
+  exit 1
+}
 
-jq -f "$HERE/findings.jq" "$TMP/raw.json" > "$TMP/findings.json" || { echo "collect.sh: findings evaluation failed" >&2; exit 1; }
-jq --slurpfile f "$TMP/findings.json" '. + {findings: $f[0]}' "$TMP/raw.json" > "$TMP/snapshot.json"
+jq -f "$HERE/findings.jq" "$TMP/raw.json" >"$TMP/findings.json" || {
+  echo "collect.sh: findings evaluation failed" >&2
+  exit 1
+}
+jq --slurpfile f "$TMP/findings.json" '. + {findings: $f[0]}' "$TMP/raw.json" >"$TMP/snapshot.json"
 
-if [ "$TO_STDOUT" = 1 ]; then cat "$TMP/snapshot.json"; exit 0; fi
+if [ "$TO_STDOUT" = 1 ]; then
+  cat "$TMP/snapshot.json"
+  exit 0
+fi
 
 SYSID=$(jq -r '.control.system_identifier // empty' "$TMP/snapshot.json")
 DB=$(jq -r '.meta.database' "$TMP/snapshot.json")
-HOSTID=$(jq -r '.meta.server_addr // empty' "$TMP/snapshot.json"); HOSTID=${HOSTID:-${PGHOST:-local}}
-PORT=$(jq -r '.meta.server_port // empty' "$TMP/snapshot.json"); PORT=${PORT:-${PGPORT:-5432}}
+HOSTID=$(jq -r '.meta.server_addr // empty' "$TMP/snapshot.json")
+HOSTID=${HOSTID:-${PGHOST:-local}}
+PORT=$(jq -r '.meta.server_port // empty' "$TMP/snapshot.json")
+PORT=${PORT:-${PGPORT:-5432}}
 if [ -n "$SYSID" ]; then CID="$SYSID-$DB"; else CID="$HOSTID-$PORT-$DB"; fi
 CID=$(printf '%s' "$CID" | tr -c 'A-Za-z0-9._-' '_')
 DIR=${DIR:-${XDG_STATE_HOME:-$HOME/.local/state}/diagnose-postgres/$CID}

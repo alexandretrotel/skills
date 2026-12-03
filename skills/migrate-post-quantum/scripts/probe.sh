@@ -13,9 +13,9 @@ tls() {
   }
   out=$(timeout 10 "$openssl" s_client -connect "$host:$port" -servername "$host" -groups X25519MLKEM768:X25519:P-256 </dev/null 2>&1)
   group=$(printf '%s\n' "$out" | grep -oE '(Negotiated TLS1.3 group|Server Temp Key|Peer Temp Key): [A-Za-z0-9_, -]+' | head -1 | sed 's/.*: //')
-  if [ -z "$group" ] && ! printf '%s' "$out" | grep -q 'CONNECTED'; then
+  if [ -z "$group" ] && ! grep -q 'CONNECTED' <<<"$out"; then
     item "tls:$1" endpoint "TLS $1" $T unknown 1 "unreachable"
-  elif printf '%s' "$group" | grep -qi 'mlkem'; then
+  elif grep -qi 'mlkem' <<<"$group"; then
     item "tls:$1" endpoint "TLS $1" $T pq 1 "negotiated $group"
   else
     item "tls:$1" endpoint "TLS $1" $T classical 1 "negotiated ${group:-classical}" "Not yours to fix: ask the operator, turn PQ on if it's your CDN or load balancer, or prefer a PQ-ready vendor"

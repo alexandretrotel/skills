@@ -12,7 +12,7 @@ else
   files() { find . -type f -not -path '*/node_modules/*' -not -path '*/.git/*' -not -path '*/target/*' -not -path '*/.venv/*' | sed 's|^\./||'; }
 fi
 ALL=$(files)
-has() { printf '%s\n' "$ALL" | grep -qE "$1"; }
+has() { grep -qE "$1" <<<"$ALL"; }
 first() { printf '%s\n' "$ALL" | grep -E "$1" | head -1; }
 
 go_mod() {
@@ -56,7 +56,7 @@ rust_tls() {
 python_tls() {
   has '(^|/)(pyproject\.toml|requirements[^/]*\.txt)$' || return 0
   local v
-  v=$(grep -hoE 'cryptography[=>~ ]+[0-9.]+' $(printf '%s\n' "$ALL" | grep -E '(^|/)(pyproject\.toml|requirements[^/]*\.txt|uv\.lock)$') 2>/dev/null | head -1)
+  v=$(printf '%s\n' "$ALL" | grep -E '(^|/)(pyproject\.toml|requirements[^/]*\.txt|uv\.lock)$' | while IFS= read -r f; do grep -hoE 'cryptography[=>~ ]+[0-9.]+' "$f" 2>/dev/null; done | head -1)
   item python:tls dependency "Python TLS" $Y unknown 1 "uses the OpenSSL Python links (${v:-cryptography not pinned})" "Run on a Python linked to OpenSSL 3.5+; check the deploy image too"
 }
 
@@ -66,7 +66,8 @@ docker_bases() {
     while read -r img; do
       case "$img" in
         node:1[0-9]* | node:2[0-1]* | python:3.[0-9]-* | golang:1.1* | golang:1.2[0-3]* | *:latest | ubuntu:2[0-3]* | debian:bookworm* | debian:12*)
-          item "docker:$f:$img" dependency "Base image $img ($f)" $Y classical 1 "$img" "Use a base with OpenSSL 3.5+ (Debian 13, Ubuntu 26.04, Alpine 3.22+) or a recent language image; pin it" ;;
+          item "docker:$f:$img" dependency "Base image $img ($f)" $Y classical 1 "$img" "Use a base with OpenSSL 3.5+ (Debian 13, Ubuntu 26.04, Alpine 3.22+) or a recent language image; pin it"
+          ;;
         *) item "docker:$f:$img" dependency "Base image $img ($f)" $Y unknown 1 "$img" "Check its OpenSSL version: docker run --rm <image> openssl version" ;;
       esac
     done < <(awk 'toupper($1) == "FROM" {print $2}' "$f" | grep -v '^\$')

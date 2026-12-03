@@ -13,7 +13,7 @@ ssh_client() {
   case "$first" in
     mlkem* | sntrup*) item ssh-client ssh "OpenSSH client key exchange" $Y pq 1 "$v; first kex $first" ;;
     *)
-      if ssh -Q kex | grep -q mlkem768x25519; then
+      if grep -q mlkem768x25519 < <(ssh -Q kex); then
         item ssh-client ssh "OpenSSH client key exchange" $Y pq-available 1 "$v; first kex $first" "Remove the KexAlgorithms override in ~/.ssh/config, or put mlkem768x25519-sha256,sntrup761x25519-sha512 first"
       else
         item ssh-client ssh "OpenSSH client key exchange" $Y classical 1 "$v; no PQ kex offered" "Upgrade OpenSSH to 10.0+ (mlkem768x25519-sha256 default)"
@@ -23,13 +23,15 @@ ssh_client() {
 }
 
 ssh_server() {
-  local files kex
-  files=$(ls /etc/ssh/sshd_config /etc/ssh/sshd_config.d/*.conf 2>/dev/null)
-  [ -n "$files" ] || return 0
-  kex=$(grep -hiE '^\s*KexAlgorithms' $files 2>/dev/null | head -1 | awk '{print $2}')
+  local f kex confs=()
+  for f in /etc/ssh/sshd_config /etc/ssh/sshd_config.d/*.conf; do
+    [ -f "$f" ] && confs+=("$f")
+  done
+  [ "${#confs[@]}" -gt 0 ] || return 0
+  kex=$(grep -hiE '^\s*KexAlgorithms' "${confs[@]}" 2>/dev/null | head -1 | awk '{print $2}')
   if [ -z "$kex" ]; then
     item sshd ssh "OpenSSH server key exchange" $Y pq 1 "no KexAlgorithms override; server default of $(ssh -V 2>&1 | awk '{sub(/,$/, "", $1); print $1}')"
-  elif echo "$kex" | grep -qE '^[-+^]?(mlkem|sntrup)'; then
+  elif grep -qE '^[-+^]?(mlkem|sntrup)' <<<"$kex"; then
     item sshd ssh "OpenSSH server key exchange" $Y pq 1 "KexAlgorithms $kex"
   else
     item sshd ssh "OpenSSH server key exchange" $Y classical 1 "KexAlgorithms $kex" "Prepend mlkem768x25519-sha256,sntrup761x25519-sha512 in sshd_config, test from a second session, then reload sshd"
@@ -131,7 +133,7 @@ gpg_keys() {
   algos=$(gpg --list-secret-keys --with-colons 2>/dev/null | awk -F: '$1 == "ssb" || $1 == "sec" {print $1 "=" $4}' | sort | uniq -c | tr -s ' ' | tr '\n' ',' | sed 's/,$//')
   if [ -z "$algos" ]; then
     item gpg at-rest "GnuPG keys" $Y n/a 2 "gpg $v, no secret keys"
-  elif echo "$algos" | grep -q 'ssb=8'; then
+  elif grep -q 'ssb=8' <<<"$algos"; then
     item gpg at-rest "GnuPG encryption keys" $Y pq 2 "gpg $v; $algos"
   elif ver_ge "$v" 2.5; then
     item gpg at-rest "GnuPG encryption keys" $Y pq-available 2 "gpg $v; $algos (algo ids: 1 RSA, 18 ECDH, 22 EdDSA, 8 Kyber)" "Add a Kyber (ML-KEM) encryption subkey: gpg --quick-add-key <fpr> ky768_cv25519 encr"
@@ -169,7 +171,7 @@ vpn() {
   command -v wg >/dev/null && item vpn:wireguard vpn "WireGuard" $Y classical 1 "$(wg --version 2>/dev/null | head -1)" "Add a 256-bit PresharedKey per peer, or run Rosenpass for a rotating PQ PSK"
   command -v tailscale >/dev/null && item vpn:tailscale vpn "Tailscale" third-party unknown 1 "$(tailscale version 2>/dev/null | head -1)" "Check Tailscale's current PQ status; it's WireGuard underneath"
   if command -v mullvad >/dev/null; then
-    if mullvad tunnel get 2>/dev/null | grep -qiE 'quantum.*(on|yes|true)'; then item vpn:mullvad vpn "Mullvad" $Y pq 1 "quantum-resistant tunnel on"; else item vpn:mullvad vpn "Mullvad" $Y pq-available 1 "quantum-resistant tunnel off" "mullvad tunnel set quantum-resistant on"; fi
+    if grep -qiE 'quantum.*(on|yes|true)' < <(mullvad tunnel get 2>/dev/null); then item vpn:mullvad vpn "Mullvad" $Y pq 1 "quantum-resistant tunnel on"; else item vpn:mullvad vpn "Mullvad" $Y pq-available 1 "quantum-resistant tunnel off" "mullvad tunnel set quantum-resistant on"; fi
   fi
   command -v swanctl >/dev/null && item vpn:strongswan vpn "strongSwan IKEv2" $Y unknown 1 "$(swanctl --version 2>/dev/null | head -1)" "strongSwan 6+: add ke1_mlkem768 to proposals (RFC 9370)"
   command -v openvpn >/dev/null && item vpn:openvpn vpn "OpenVPN" $Y unknown 1 "$(openvpn --version 2>/dev/null | head -1)" "Needs OpenSSL 3.5+ and tls-groups X25519MLKEM768:X25519"
@@ -186,7 +188,7 @@ signing() {
 
 disk() {
   command -v fdesetup >/dev/null || return 0
-  if fdesetup status 2>/dev/null | grep -q "On"; then
+  if grep -q "On" < <(fdesetup status 2>/dev/null); then
     item filevault at-rest "FileVault" $Y pq 0 "AES-XTS (symmetric, not at risk)"
   else
     item filevault at-rest "FileVault" $Y classical 0 "off" "Turn FileVault on"
