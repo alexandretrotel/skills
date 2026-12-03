@@ -1,11 +1,11 @@
 {
   "name": "alexandretrotel",
-  "description": "Skills that make an agent think before it acts, check its facts, build to proven standards, and leave things cleaner than it found them.",
+  "description": "Agent skills to think before acting, check facts, build well and keep things clean.",
   "author": {
     "name": "Alexandre Trotel",
     "url": "https://github.com/alexandretrotel"
   },
   "homepage": "https://github.com/alexandretrotel/skills",
   "repository": "https://github.com/alexandretrotel/skills",
-  "keywords": ["first-principles", "evidence", "cli", "summarization", "writing-style", "postgres", "dependencies", "linting", "post-quantum"]
+  "keywords": ["first-principles", "evidence", "cli", "summarization", "writing-style", "dependencies", "linting", "postgres", "post-quantum"]
 }
