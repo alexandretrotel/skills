@@ -23,7 +23,7 @@ The primary source is whoever owns the fact: the one who sets it, publishes it, 
 
 ## Notes
 
-- **Date everything that can change.** "As of <today's date>, per <source>" for prices, rates, limits, versions.
+- **Date everything that can change.** `"As of <today's date>, per <source>"` for prices, rates, limits, versions.
 - **Jurisdiction and edition matter.** A rate or rule is true for a country, a year, an edition of a standard. State which.
 - **Today's date** is in your context; compare it to when the fact was last true. Anything after your training cutoff needs checking.
 - **Primary site blocks automated fetches** (403, Cloudflare check): don't try to get around the bot check. Look for the same fact in another official form: a PDF form or notice from that authority, its open-data API or dataset, a raw/plain-text version, or another official site of the same body. In one test, French tax rates came from the official VAT return form PDF when the HTML pages refused.
