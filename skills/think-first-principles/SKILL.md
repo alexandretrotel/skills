@@ -8,6 +8,7 @@ description: Reason about a problem from first principles instead of by analogy.
 Reasoning by analogy ("we do it like X does") is fast and usually fine. It fails when the copied solution carries constraints that no longer apply, or the goal changed. First principles strips a problem to what is actually true, then rebuilds.
 
 Two failure modes:
+
 - **Fake**: relabeling opinions or industry habits as "fundamentals", or decomposing a bit then rebuilding the same thing.
 - **Reckless**: tearing down a convention without learning why it exists (Chesterton's fence), or reinventing what analogy already solved well.
 
@@ -51,7 +52,7 @@ For the leading option: second-order effects? Why hasn't it been done (often the
 
 Open with a one-line answer. Keep it around 400–700 words: one line per table cell, only the 5–8 assumptions that carry the decision, numbers instead of adjectives. The structure makes the reasoning checkable; length doesn't.
 
-```
+```text
 **Short answer:** <the recommendation in one sentence>
 
 ## Goal

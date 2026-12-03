@@ -46,7 +46,7 @@ The script is the evidence, not the report. Then:
 2. **Do the manual checks** marked `m` there: the minor version against the current release (with `find-evidence`), RAM for memory settings, disk free, backups and whether a restore was ever tested (always ask), `EXPLAIN (ANALYZE, BUFFERS)` for the top queries, on a replica or with approval, since ANALYZE executes the query.
 3. **Connect the dots.** Findings explain each other: an idle-in-transaction session (K2) holds the horizon (M6), so autovacuum can't clean (M1), so the table bloats (T1) and the query slows (Q5). Report the root cause first and the symptoms under it.
 
-```
+```text
 ## Postgres diagnosis: <db> on <version> (<platform>, primary|replica), <date>
 Summary: N critical · N warning · N info. Since <last run>: N resolved, N new, N worse. Already good: <one line>
 
@@ -64,9 +64,13 @@ Summary: N critical · N warning · N info. Since <last run>: N resolved, N new,
 Propose each fix with its exact SQL, what it locks, how long it may take on this table's size, and how to undo it. Run it only after the user approves that statement. Prefer a maintenance window for anything heavy.
 
 - **Never block**: `CREATE INDEX CONCURRENTLY`, `DROP INDEX CONCURRENTLY`, `REINDEX … CONCURRENTLY` (none of them in a transaction block); plain `VACUUM`, not `VACUUM FULL`; `pg_repack` for bloat if installed. Run DDL with `SET lock_timeout = '5s'` so it fails rather than queues every query behind it.
+
 - **Settings**: `ALTER SYSTEM` + `SELECT pg_reload_conf()` for reloadable ones. Say which ones need a restart (`pending_restart`) and leave the restart to the user. On managed platforms, settings go through the platform's parameter groups, not `ALTER SYSTEM`.
+
 - **Dropping things** (an index, a slot, a role): check replicas and consumers first. An index unused on the primary may serve replica reads.
+
 - **Terminating sessions**: `pg_cancel_backend` before `pg_terminate_backend`, and only with approval; it rolls back their work.
+
 - **Log every applied fix** right after it succeeds, so the next comparison attributes the change:
 
   ```bash

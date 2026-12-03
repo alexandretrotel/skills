@@ -1,6 +1,6 @@
 # CLI guidelines (from clig.dev)
 
-A checkable paraphrase of https://clig.dev/, written 2026-11-30. IDs are for citing in review reports. The full guide is at https://clig.dev/llms.txt as Markdown: when a rule here seems off or a case isn't covered, read the matching section there (grep it, don't load it all). When a case isn't covered, prefer what is human-first, composable, consistent with existing tools, and robust.
+A checkable paraphrase of <https://clig.dev/>, written 2026-11-30. IDs are for citing in review reports. The full guide is at <https://clig.dev/llms.txt> as Markdown: when a rule here seems off or a case isn't covered, read the matching section there (grep it, don't load it all). When a case isn't covered, prefer what is human-first, composable, consistent with existing tools, and robust.
 
 ## Basics (B)
 

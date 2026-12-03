@@ -42,7 +42,7 @@ Show the plan as a table (`File type | Today | Proposed tool | Alternatives | Wh
 
 Run formatters, then autofixes, then the full check. Commit formatting separately from config so blame stays readable (`.git-blame-ignore-revs`). Report:
 
-```
+```text
 | File type | Tool | Result |
 ```
 

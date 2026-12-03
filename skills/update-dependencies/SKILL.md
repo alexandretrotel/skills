@@ -59,7 +59,7 @@ Bump existing pins to the latest, by command (`pnpm self-update` when `packageMa
 
 Per pinned runtime: every place it's pinned (flag disagreements), newest patch / minor / major, EOL and LTS ([endoflife.date](https://endoflife.date)), dependency and deploy-target support, held-back updates it unblocks. Ask once:
 
-```
+```text
 Runtimes (not changed — your call):
   node    20.18.0 → 20.19.5 (patch, recommend) · or 24 LTS (20 is EOL Apr 2026; unblocks vite 7, @types/node 24)
   python  3.11 → 3.13 (all wheels available) · recommend 3.13
@@ -75,7 +75,7 @@ For each `uses: owner/repo@ref` (skip `docker://` and `./`), find the newest rel
 
 Reinstall cleanly; run lint, typecheck, test, build. On a break, find the bump: fix it if small and clearly right, else revert that bump and report. Don't leave the project red. In the report, drop empty sections.
 
-```
+```text
 ## <project> — updated (pnpm 10.4.0 → 10.18.2)
 Updated: 23 in range, 2 majors (vitest 3→4, zod 3→4)
 Checks: lint ✓ typecheck ✓ test ✓ build ✓

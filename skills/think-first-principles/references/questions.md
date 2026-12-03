@@ -2,19 +2,22 @@
 
 ## Questions per step
 
-**Goal**
+### Goal
+
 - What would the user or customer notice if this were solved?
 - If we had this tomorrow, what would we do with it? (exposes the goal behind the goal)
 - What's the number that says we're done?
 - Example rewrite: "Hire a designer" becomes "ship screens users understand without a walkthrough".
 
-**Assumptions**
+### Assumptions
+
 - What are we taking as given that we never decided?
 - Which numbers here came from "that's how long it takes"?
 - What would a newcomer with no history find strange?
 - Which parts were designed for a context we're no longer in (scale, team size, tech, regulation)?
 
-**Sorting**
+### Sorting
+
 - What's the evidence, and is it from our situation or someone else's?
 - What breaks, concretely, if we drop this?
 - Is the limit in the world or in our process?
@@ -22,17 +25,20 @@
 - Who decided, and why?
 - What if the opposite were true?
 
-**Theoretical best**
+### Theoretical best
+
 - What are the irreducible inputs (materials, data, decisions, people) and what does each cost at market rate?
 - What would this take if every step ran at the speed of its slowest physical limit?
 - Ratio of today's cost to the floor? (Above ~3×, convention is probably doing the work.)
 
-**Rebuild**
+### Rebuild
+
 - If we started a company today to solve only this, what would it build?
 - What if one resource were free, and another 10× more expensive?
 - Can we remove a step entirely rather than speed it up? The best part is no part.
 
-**Reality check**
+### Reality check
+
 - Who has tried this, and what stopped them?
 - What does this make worse for someone else?
 - What's the smallest version we could run this week?

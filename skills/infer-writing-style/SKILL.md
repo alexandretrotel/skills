@@ -21,7 +21,7 @@ Run `python3 <skill-dir>/scripts/style.py list`. If the writer and register exis
 
 ## 2. Measure
 
-```
+```text
 python3 <skill-dir>/scripts/style.py measure <files or dirs> [--lang <code>]
 ```
 
@@ -33,7 +33,7 @@ Read the samples against `references/dimensions.md`: lexis, grammar, figures, co
 
 ## 4. Write the fingerprint
 
-```
+```text
 # <Writer> · <register> · <language>
 Summary: <5 lines a stranger could imitate from>
 Measured: <table of the 8-10 most distinctive metrics, with values>
@@ -49,7 +49,7 @@ Confidence: <words measured, registers covered, what's missing>
 
 Write a ~300-word passage on a topic the samples don't cover, following the fingerprint. Then:
 
-```
+```text
 python3 <skill-dir>/scripts/style.py compare <metrics.json or writer/register> <test passage>
 ```
 
@@ -59,7 +59,7 @@ Function-word similarity above 0.9 and few metrics off means the rules hold. Fix
 
 Show the fingerprint, then save it where the user agrees (default):
 
-```
+```text
 python3 <skill-dir>/scripts/style.py save "<writer>" <samples> --register <register> --fingerprint fingerprint.md --consent self|given|public-work
 ```
 

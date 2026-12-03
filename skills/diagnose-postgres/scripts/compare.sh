@@ -15,20 +15,41 @@ TXT
 JSON=0 BASE="" LIST=""
 while [ $# -gt 0 ]; do
   case $1 in
-    --json) JSON=1; shift ;;
-    --baseline) BASE=$2; shift 2 ;;
-    --list) LIST=$2; shift 2 ;;
-    -h|--help) usage; exit 0 ;;
-    -*) echo "compare.sh: unknown option '$1'" >&2; exit 2 ;;
+    --json)
+      JSON=1
+      shift
+      ;;
+    --baseline)
+      BASE=$2
+      shift 2
+      ;;
+    --list)
+      LIST=$2
+      shift 2
+      ;;
+    -h | --help)
+      usage
+      exit 0
+      ;;
+    -*)
+      echo "compare.sh: unknown option '$1'" >&2
+      exit 2
+      ;;
     *) break ;;
   esac
 done
-command -v jq >/dev/null || { echo "compare.sh: jq not found" >&2; exit 1; }
+command -v jq >/dev/null || {
+  echo "compare.sh: jq not found" >&2
+  exit 1
+}
 HERE=$(cd "$(dirname "$0")" && pwd)
 
 if [ -n "$LIST" ]; then
   for f in "$LIST"/*.json; do
-    [ -e "$f" ] || { echo "compare.sh: no snapshots in $LIST" >&2; exit 1; }
+    [ -e "$f" ] || {
+      echo "compare.sh: no snapshots in $LIST" >&2
+      exit 1
+    }
     jq -r --arg f "$(basename "$f")" '"\($f)\t\(.meta.now)\t\([.findings[] | select(.sev == "critical")] | length) critical\t\([.findings[] | select(.sev == "warning")] | length) warning"' "$f"
   done
   exit 0
@@ -36,24 +57,43 @@ fi
 
 case $# in
   1) NEW=$1 ;;
-  2) BASE=$1; NEW=$2 ;;
-  *) usage >&2; exit 2 ;;
+  2)
+    BASE=$1
+    NEW=$2
+    ;;
+  *)
+    usage >&2
+    exit 2
+    ;;
 esac
-[ -f "$NEW" ] || { echo "compare.sh: no such snapshot '$NEW'" >&2; exit 2; }
+[ -f "$NEW" ] || {
+  echo "compare.sh: no such snapshot '$NEW'" >&2
+  exit 2
+}
 DIR=$(cd "$(dirname "$NEW")" && pwd)
 if [ -z "$BASE" ]; then
-  BASE=$(ls "$DIR"/*.json 2>/dev/null | sort | awk -v n="$DIR/$(basename "$NEW")" '$0 == n { print prev; exit } { prev = $0 }')
+  BASE=$(find "$DIR" -maxdepth 1 -name '*.json' 2>/dev/null | sort | awk -v n="$DIR/$(basename "$NEW")" '$0 == n { print prev; exit } { prev = $0 }')
 fi
-[ -z "$BASE" ] || [ -f "$BASE" ] || { echo "compare.sh: no such snapshot '$BASE'" >&2; exit 2; }
+[ -z "$BASE" ] || [ -f "$BASE" ] || {
+  echo "compare.sh: no such snapshot '$BASE'" >&2
+  exit 2
+}
 
-TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
-if [ -f "$DIR/fixes.jsonl" ]; then jq -s . "$DIR/fixes.jsonl" > "$TMP/fixes.json"; else echo '[]' > "$TMP/fixes.json"; fi
-if [ -n "$BASE" ]; then cp "$BASE" "$TMP/old.json"; else echo 'null' > "$TMP/old.json"; fi
+TMP=$(mktemp -d)
+trap 'rm -rf "$TMP"' EXIT
+if [ -f "$DIR/fixes.jsonl" ]; then jq -s . "$DIR/fixes.jsonl" >"$TMP/fixes.json"; else echo '[]' >"$TMP/fixes.json"; fi
+if [ -n "$BASE" ]; then cp "$BASE" "$TMP/old.json"; else echo 'null' >"$TMP/old.json"; fi
 
-jq -n --slurpfile new "$NEW" --slurpfile old "$TMP/old.json" --slurpfile fixes "$TMP/fixes.json" -f "$HERE/compare.jq" > "$TMP/out.json" \
-  || { echo "compare.sh: comparison failed" >&2; exit 1; }
+jq -n --slurpfile new "$NEW" --slurpfile old "$TMP/old.json" --slurpfile fixes "$TMP/fixes.json" -f "$HERE/compare.jq" >"$TMP/out.json" ||
+  {
+    echo "compare.sh: comparison failed" >&2
+    exit 1
+  }
 
-if [ "$JSON" = 1 ]; then cat "$TMP/out.json"; exit 0; fi
+if [ "$JSON" = 1 ]; then
+  cat "$TMP/out.json"
+  exit 0
+fi
 
 jq -r '
   def line: "- \(.msg) [\(.object)] (\(.id))";

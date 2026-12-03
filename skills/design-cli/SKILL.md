@@ -42,7 +42,7 @@ It runs help, version, color and, unless `--no-bare`, bare invocation, an unknow
 
 Go through every guideline section; record each gap with evidence (probe output or `file:line`), a fix and its rule ID; every finding in the report ends with that ID in parentheses. Check whether any caller hides CLI failures.
 
-```
+```text
 ## CLI review: <name> (<language>/<parser>, used by: <CI/scripts/users>)
 Summary: N broken · N missing · N polish. Already good: <one line>
 
