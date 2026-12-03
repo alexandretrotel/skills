@@ -1,5 +1,0 @@
-[global]
-exclude = ["evals/**"]
-
-[MD013]
-enabled = false
