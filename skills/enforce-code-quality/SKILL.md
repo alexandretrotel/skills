@@ -11,11 +11,7 @@ Two failures. **Tool churn**: replacing a working setup because a newer tool exi
 
 ## 1. Detect
 
-```
-bash <skill-dir>/scripts/detect.sh [dir]
-```
-
-It lists file counts per language, existing lint/format/hook/CI configs, manifests and package.json scripts. Also read CI workflows and the hook config to see what actually runs.
+Count files per extension (`git ls-files | sed 's/.*\.//' | sort | uniq -c | sort -rn`), then list existing lint, format, hook and CI configs, manifests and package.json scripts. Read CI workflows and the hook config to see what actually runs.
 
 ## 2. Plan per file type
 

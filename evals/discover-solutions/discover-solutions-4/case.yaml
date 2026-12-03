@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: discover-solutions-4
-context:
-  scaffold_script: scaffold.sh

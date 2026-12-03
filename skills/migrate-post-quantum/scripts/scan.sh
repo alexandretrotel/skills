@@ -4,12 +4,11 @@ here="$(cd "$(dirname "$0")" && pwd)"
 
 usage() {
   cat >&2 <<'USAGE'
-usage: scan.sh machine [--probe-ssh-config] [--probe TARGET]... [--label TEXT]
-       scan.sh project DIR [--probe-endpoints] [--probe TARGET]... [--label TEXT]
+usage: scan.sh machine [--probe-ssh-config] [--probe TARGET]... [--json]
+       scan.sh project DIR [--probe-endpoints] [--probe TARGET]... [--json]
 
-Inventories cryptography for post-quantum readiness, saves a snapshot under
-${XDG_STATE_HOME:-~/.local/state}/post-quantum/<scope>/ and prints a summary.
-TARGET is host[:port] for TLS or ssh:host for SSH. Read-only.
+Inventories cryptography for post-quantum readiness and prints a summary.
+--json prints the raw items instead. TARGET is host[:port] for TLS or ssh:host for SSH. Read-only.
 USAGE
 }
 
@@ -28,10 +27,10 @@ elif [ "$kind" != machine ]; then
   exit 2
 fi
 
-label="" probe_cfg=0 probe_eps=0 targets=()
+json=0 probe_cfg=0 probe_eps=0 targets=()
 while [ $# -gt 0 ]; do
   case "$1" in
-    --label) label=$2; shift 2 ;;
+    --json) json=1; shift ;;
     --probe) targets+=("$2"); shift 2 ;;
     --probe-ssh-config) probe_cfg=1; shift ;;
     --probe-endpoints) probe_eps=1; shift ;;
@@ -52,12 +51,6 @@ else
 fi
 [ ${#targets[@]} -gt 0 ] && items="$items"$'\n'"$(bash "$here/probe.sh" "${targets[@]}")"
 
-out_dir="${XDG_STATE_HOME:-$HOME/.local/state}/post-quantum/$scope"
-mkdir -p "$out_dir"
-chmod 700 "${XDG_STATE_HOME:-$HOME/.local/state}/post-quantum"
-ts=$(date -u +%Y%m%dT%H%M%SZ)
-file="$out_dir/$ts.json"
-printf '%s\n' "$items" | grep '^{' | jq -s --arg kind "$kind" --arg scope "$scope" --arg dir "$dir" --arg label "$label" --arg ts "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
-  '{kind: $kind, scope: $scope, path: $dir, label: $label, taken_at: $ts, items: (unique_by(.id))}' >"$file"
-echo "$file"
-jq -r -f "$here/summary.jq" "$file"
+result=$(printf '%s\n' "$items" | grep '^{' | jq -s --arg kind "$kind" --arg scope "$scope" --arg dir "$dir" \
+  '{kind: $kind, scope: $scope, path: $dir, items: (unique_by(.id))}')
+if [ "$json" = 1 ]; then printf '%s\n' "$result"; else printf '%s\n' "$result" | jq -r -f "$here/summary.jq"; fi

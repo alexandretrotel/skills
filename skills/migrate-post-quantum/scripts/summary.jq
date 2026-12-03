@@ -5,7 +5,7 @@ def line: "  [\(.priority)] \(.name): \(.status) (\(.evidence))" + (if .fix != "
 | ($s.items | applicable) as $a
 | ($a | map(select(.control == "yours"))) as $mine
 | ($a | map(select(.control != "yours"))) as $theirs
-| "# Post-quantum readiness: \($s.scope), \($s.taken_at)\(if $s.label != "" then " (\($s.label))" else "" end)",
+| "# Post-quantum readiness: \($s.scope)",
   "Yours: \(pct($mine | map(select(.status == "pq")) | length; $mine | length)) ready (\($mine | map(select(.status == "pq")) | length)/\($mine | length)) · Third parties: \(pct($theirs | map(select(.status == "pq")) | length; $theirs | length)) (\($theirs | map(select(.status == "pq")) | length)/\($theirs | length))",
   "",
   "## To do, in your control (priority 1 = data in transit, 2 = data at rest, 3 = signatures)",

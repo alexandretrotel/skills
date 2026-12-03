@@ -18,11 +18,11 @@ Move everything to the latest version past the supply-chain cooldown, explain wh
 ```bash
 git fetch -p && git pull --ff-only    # pull only if clean and tracking; never merge/rebase/reset to make it work
 gh pr list --state open --json number,title,headRefName,files   # in-flight dependency PRs (Renovate, Dependabot, stacks)
-bash <skill-dir>/scripts/detect.sh
+git ls-files | grep -E 'package\.json|lock|Cargo\.toml|pyproject\.toml|go\.mod|Gemfile|composer\.json|tool-versions|mise\.toml|Dockerfile|\.github/workflows/'
 ```
 
 - An open PR already does this update: say so before changing anything. Dirty tree: say so; don't commit unless asked.
-- `detect.sh` lists manifests, lockfiles, package-manager and runtime pins, cutoff settings, workflow `uses:` and verification scripts; also check Dockerfiles and CI yourself. Cover every ecosystem present; name any you skip and why.
+- From that list and the user config, note manifests, lockfiles, package-manager and runtime pins, cutoff settings, workflow `uses:` and verification scripts. Cover every ecosystem present; name any you skip and why.
 - `references/managers.md` has each manager's cutoff setting and gotchas; for an unlisted one, read its `--help` and docs.
 
 ## 2. The cutoff is a hard constraint
@@ -96,4 +96,4 @@ GitHub Actions (not applied): actions/checkout v4 → v5 · pnpm/action-setup v4
 
 ## Next
 
-If branches or worktrees are messy, run `clean-git` first. Global and machine-wide tools are out of scope; `clean-my-mac` covers those. To add or modernize linters and formatters, `enforce-code-quality`.
+To add or modernize linters and formatters, `enforce-code-quality`.

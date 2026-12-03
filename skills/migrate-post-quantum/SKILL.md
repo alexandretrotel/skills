@@ -1,6 +1,6 @@
 ---
 name: migrate-post-quantum
-description: Move a machine and its projects to post-quantum cryptography and track the migration over time. Inventories every place cryptography is used (SSH client, server and keys, TLS libraries, curl, language runtimes, OS TLS, browsers, VPNs such as WireGuard, Tailscale, Mullvad, strongSwan and OpenVPN, GPG and age keys, chezmoi and sops secrets, disk encryption, commit signing; per project the Go, Node, Rust, Python and Java versions, base images, hard-coded TLS groups and SSH key exchange, classical key generation, JWT algorithms, database TLS and committed keys), probes the TLS and SSH endpoints it talks to, and separates what is in the user's control from third parties. Prioritizes by harvest-now-decrypt-later risk (data in transit, then at rest, then signatures), proposes hybrid ML-KEM fixes and applies them only with approval, saves a snapshot per run under $XDG_STATE_HOME/post-quantum and compares runs to show what migrated, what regressed and the NIST 2030/2035 deadlines. Use this whenever the user mentions post-quantum, PQC, quantum-safe or quantum-resistant crypto, ML-KEM, Kyber, X25519MLKEM768, "harvest now decrypt later", the OpenSSH post-quantum warning, or asks whether their SSH, VPN, TLS or encryption is ready for quantum computers. Use it even when they ask about only one of these areas.
+description: Move a machine and its projects to post-quantum cryptography. Inventories every place cryptography is used (SSH client, server and keys, TLS libraries, curl, language runtimes, OS TLS, browsers, VPNs such as WireGuard, Tailscale, Mullvad, strongSwan and OpenVPN, GPG and age keys, chezmoi and sops secrets, disk encryption, commit signing; per project the Go, Node, Rust, Python and Java versions, base images, hard-coded TLS groups and SSH key exchange, classical key generation, JWT algorithms, database TLS and committed keys), probes the TLS and SSH endpoints it talks to, and separates what is in the user's control from third parties. Prioritizes by harvest-now-decrypt-later risk (data in transit, then at rest, then signatures), proposes hybrid ML-KEM fixes and applies them only with approval Use this whenever the user mentions post-quantum, PQC, quantum-safe or quantum-resistant crypto, ML-KEM, Kyber, X25519MLKEM768, "harvest now decrypt later", the OpenSSH post-quantum warning, or asks whether their SSH, VPN, TLS or encryption is ready for quantum computers. Use it even when they ask about only one of these areas.
 ---
 
 # Migrate to post-quantum
@@ -16,11 +16,11 @@ The machine, a project, or both. For a project, also ask which endpoints matter 
 ## 2. Scan
 
 ```bash
-bash <skill-dir>/scripts/scan.sh machine --probe-ssh-config [--probe host[:port] | --probe ssh:host]... [--label "after age rotation"]
+bash <skill-dir>/scripts/scan.sh machine --probe-ssh-config [--probe host[:port] | --probe ssh:host]...
 bash <skill-dir>/scripts/scan.sh project <dir> --probe-endpoints [--probe ...]
 ```
 
-Read-only. Each item gets a status (`pq`, `pq-available`: supported but not on, `classical`, `no-pq-yet`: no standard to move to, `unknown`, `n/a`), a priority (1 transit, 2 at rest, 3 signatures, 0 not at risk), who controls it, the evidence and the fix. The snapshot is saved to `${XDG_STATE_HOME:-~/.local/state}/post-quantum/<scope>/<timestamp>.json` and a summary printed. Add what the scripts can't see from the conversation: messaging apps, password manager, backup tool, hosting and CDN, the VPN provider.
+Read-only. Each item gets a status (`pq`, `pq-available`: supported but not on, `classical`, `no-pq-yet`: no standard to move to, `unknown`, `n/a`), a priority (1 transit, 2 at rest, 3 signatures, 0 not at risk), who controls it, the evidence and the fix. A summary is printed; `--json` gives the raw items. Add what the scripts can't see from the conversation: messaging apps, password manager, backup tool, hosting and CDN, the VPN provider.
 
 ## 3. Report
 
@@ -40,16 +40,7 @@ One item at a time, highest priority first, in your control only:
 - Show the exact change, its blast radius and how to undo it; apply after a yes.
 - SSH server: `sshd -t`, reload, test from a **second** session before closing the current one.
 - Keys at rest: create the PQ key, re-encrypt, verify decryption, keep the old private key until nothing needs it.
-- After each fix: `bash <skill-dir>/scripts/log-fix.sh <snapshot> <item-id> "<what changed>"`.
-
-## 5. Compare over time
-
-```bash
-bash <skill-dir>/scripts/compare.sh <new-snapshot>          # vs the previous one in the same scope
-bash <skill-dir>/scripts/compare.sh --list [<scope-dir>]
-```
-
-It shows readiness before and after, what migrated, regressed, appeared or disappeared, the fixes logged, what's left, and days to NIST's 2030 deprecation and 2035 ban of classical RSA/ECC. Rerun monthly; third parties often migrate on their own.
+- After each fix, rerun the scan for that item to confirm it is now `pq`.
 
 ## Boundaries
 

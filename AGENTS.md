@@ -30,7 +30,8 @@ Restating a framework the model already knows does not count. How often a skill 
 7. Don't trust a model-drafted skill, `skill-creator` output included, until it is evaluated.
 8. Don't keep what the model has caught up on. Rerun the suite on each model release and drop whatever the baseline now passes.
 9. Date perishable facts (versions, tool picks, prices) with `Checked: YYYY-MM-DD`, and review them quarterly.
-10. Don't leave dangling names. When a skill is removed or merged, update the `Next` sections, the README and the evals.
+10. Don't ship a script that a one-line command can replace. A script earns its place with non-trivial logic, input too large for context, counting, or a safety sandbox. Each script gets a smoke test on a fixture in `check-skills.sh`.
+11. Don't leave dangling names. When a skill is removed or merged, update the `Next` sections, the README and the evals.
 
 ## Why these rules
 

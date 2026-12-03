@@ -25,7 +25,7 @@ Go down only as far as needed; higher rungs are cheaper and more accurate for *t
 
 **0. The owner's agent skill.** A tool's owner keeps its agent guidance current; your memory and copied notes don't. For each library, framework, CLI, SaaS app, file format or internal process the task touches, stop at the first official match:
 - Already loaded: the session's skills, and skills or loaders shipped by connected MCP servers (`get_*_skill`, `load_*_skill`); follow those first.
-- Shipped with the installed tool, so it matches the version: `bash <skill-dir>/scripts/find-shipped.sh` lists `SKILL.md` files inside installed dependencies (npm, Python, Rust, Go, Ruby, PHP).
+- Shipped with the installed tool, so it matches the version: `find node_modules .venv vendor -maxdepth 5 -name SKILL.md 2>/dev/null`, or the ecosystem's package directory.
 - The owner's channels: the harness's plugin catalog, the vendor's GitHub org (`npx skills add <org>/<repo> --list`), their AI/agent docs; your organization's catalog for internal tools.
 
 Official means the publisher owns the tool (org or domain matches) and it targets your major version; anything else is third-party, so label it. Load it one-shot (read its `SKILL.md`); install nothing without asking, and prefer auto-updating subscriptions (vendor plugin, package-shipped skill, `npx skills sync`) over copies. None exists: go to rung 1 silently.

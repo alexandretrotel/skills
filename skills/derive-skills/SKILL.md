@@ -65,4 +65,4 @@ Saves per month = runs per month × minutes per run × share automated. Rank by 
 
 ## Next
 
-To test a skill you built, `evaluate-skills`. If a candidate looks like a decision between tools, `discover-solutions` maps and ranks the options.
+To test a skill you built, `evaluate-skills`.
