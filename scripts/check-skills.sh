@@ -54,8 +54,6 @@ fi
   smoke design-cli bash skills/design-cli/scripts/probe.sh --no-bare -- python3 "$tmp/todo/todo.py"
 [ -d skills/infer-writing-style ] && printf 'This is a short sample. It has two sentences, and a comma.\n' >"$tmp/sample.txt" &&
   smoke infer-writing-style env XDG_DATA_HOME="$tmp/xdg" python3 skills/infer-writing-style/scripts/style.py measure "$tmp/sample.txt"
-[ -d skills/derive-skills ] && mkdir -p "$tmp/hist" &&
-  smoke derive-skills python3 skills/derive-skills/scripts/routines.py "$tmp/hist"
 [ -d skills/migrate-post-quantum ] && mkdir -p "$tmp/proj" && {
   bash skills/migrate-post-quantum/scripts/scan.sh project "$tmp/proj" --json 2>/dev/null | jq -e '.items' >/dev/null ||
     err "smoke migrate-post-quantum: scan.sh project --json is not valid"

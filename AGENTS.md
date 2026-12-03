@@ -1,10 +1,10 @@
 # AGENTS.md
 
-Agent skills live in `skills/<name>/` (`SKILL.md`, optional `references/` and `scripts/`). Their evals live in `evals/<name>/` and run with `claude plugin eval` (see `skills/evaluate-skills`).
+Agent skills live in `skills/<name>/` (`SKILL.md`, optional `references/` and `scripts/`). Their evals live in `evals/<name>/` and run with `claude plugin eval`.
 
 ## Workflow
 
-- Create and edit skills with Anthropic's `skill-creator` skill ([anthropics/skills](https://github.com/anthropics/skills)). Where it differs from this file, this file wins. Convert its evals into `evals/<name>/` with `evaluate-skills`.
+- Create and edit skills with Anthropic's `skill-creator` skill ([anthropics/skills](https://github.com/anthropics/skills)). Where it differs from this file, this file wins. Convert its evals into `evals/<name>/`.
 - Run `bash scripts/check-skills.sh` before committing. It must pass.
 
 ## What earns a skill its place
@@ -22,7 +22,7 @@ Restating a framework the model already knows does not count. How often a skill 
 ## Rules
 
 1. Don't write what the model already does. Run the task without the skill first.
-2. Don't ship without a measured Δ: at least 3 cases, run with and without the plugin, with `--runs 4` and pinned models. Δ must clear the noise formula in `evaluate-skills`.
+2. Don't ship without a measured Δ: at least 3 cases, run with and without the plugin, with `--runs 4` and pinned models. Δ must clear the 95% noise, about `2 × sqrt(2·p·(1−p)/n)` with `n` graded checks per version.
 3. Don't exceed 100 lines in `SKILL.md`; aim for 80. Move detail to `references/` or `scripts/`.
 4. Prefer "never" rules. Keep a "do X" only when the run without the plugin fails at X.
 5. Don't add a router skill, or a skill whose triggers overlap another one. Merge them instead.

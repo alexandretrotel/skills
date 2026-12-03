@@ -24,14 +24,12 @@ In Claude Code, plugin skills are namespaced (`/alexandretrotel:find-evidence`) 
 | Skill | What it does |
 |---|---|
 | [think-first-principles](skills/think-first-principles/) | Sorts assumptions into law, constraint or convention, estimates the theoretical best, and recommends one rebuilt option with the cheapest test. |
-| [derive-skills](skills/derive-skills/) | Finds what you do again and again from your agent history or a short interview, asks what you actually want gone, and picks the right form: rule, script, skill, hook, schedule or connector. |
 
 ### Check before trusting
 
 | Skill | What it does |
 |---|---|
 | [find-evidence](skills/find-evidence/) | Loads the agent skill each tool's owner publishes, then checks claims against the installed version, official docs and primary sources instead of memory. Cites what it checked; can audit your rules for guidance that duplicates official skills. |
-| [evaluate-skills](skills/evaluate-skills/) | Tests a skill, or a change to it, with `claude plugin eval`: fixes broken cases, runs with and without the plugin, and says whether a difference beats the noise. |
 
 ### Make it well
 
@@ -60,8 +58,6 @@ Skills that work better together. Run them in order; each one hands its output t
 | Build a CLI | `find-evidence` loads the stack's own skill → `design-cli` → `find-evidence` on the installed APIs |
 | Fix a slow or growing Postgres | `diagnose-postgres` snapshot → `find-evidence` loads the vendor's Postgres skill → apply approved fixes → `diagnose-postgres` again to compare |
 | Keep a repo healthy | `update-dependencies` → `enforce-code-quality` for any file type left unchecked → `find-evidence` (audit) on CLAUDE.md, rules and local skills |
-| Improve a skill | `summarize-content` tightens the SKILL.md → `evaluate-skills` compares before and after |
-| Automate what you repeat | `derive-skills` finds your routines and the form each needs → build the one you confirm → `evaluate-skills` tests it |
 
 ## Habits
 
@@ -70,4 +66,4 @@ Skills worth running on a schedule. If your harness can schedule tasks (Claude C
 | Every | Run |
 |---|---|
 | Week | `update-dependencies` on active repos; `diagnose-postgres` to compare with last week |
-| Month | `derive-skills` on the month's history; `find-evidence` audit of your rules and skills; `migrate-post-quantum` to compare with last month's snapshot |
+| Month | `find-evidence` audit of your rules and skills; `migrate-post-quantum` to compare with last month's snapshot |
