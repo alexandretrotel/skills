@@ -89,4 +89,4 @@ Removed (SHAs for anything unmerged), kept and why, still waiting on the user. U
 
 ## Next
 
-Once the branches reflect reality, `update-dependencies` is the usual next maintenance step. If you're not sure what to run, use `pick-skill`.
+Once the branches reflect reality, `update-dependencies` is the usual next maintenance step.

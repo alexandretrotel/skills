@@ -71,4 +71,4 @@ Then rerun the probe, tests and callers; report before vs after.
 
 ## Next
 
-Check the argument-parsing library and any API you build on against the installed version with the `find-evidence` skill. If you're unsure the tool should exist in this shape, run `think-first-principles` first. If you're not sure what to run, use `pick-skill`.
+Check the argument-parsing library and any API you build on against the installed version with the `find-evidence` skill. If you're unsure the tool should exist in this shape, run `think-first-principles` first.

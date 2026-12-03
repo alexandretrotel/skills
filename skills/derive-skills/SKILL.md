@@ -32,7 +32,7 @@ Drop what happened fewer than three times, unless it's long and periodic (a quar
 
 ## 3. Ask whether they want it gone
 
-For each candidate, run the short version of `define-goal`'s probes: "Do you like doing this? Would you miss it? Does doing it yourself keep you in touch with something?" Tasks done by hand for pleasure, craft or learning stay manual; offer only the part they dislike (gathering inputs, formatting). One question per task, all candidates in one message.
+For each candidate, ask: "Do you like doing this? Would you miss it? Does doing it yourself keep you in touch with something?" Tasks done by hand for pleasure, craft or learning stay manual; offer only the part they dislike (gathering inputs, formatting). One question per task, all candidates in one message.
 
 ## 4. Pick the form
 
@@ -48,7 +48,7 @@ Apply `think-first-principles`: what does the task actually need?
 | Needs data from an outside app | A connector or MCP server, plus one of the above |
 | Rare, or different every time | Nothing |
 
-Before proposing to build anything, check that an installed skill or the tool owner's official skill doesn't already cover it (`use-official-skills`).
+Before proposing to build anything, check that an installed skill or the tool owner's official skill doesn't already cover it (`find-evidence`, rung 0).
 
 ## 5. Rank and propose
 
@@ -65,4 +65,4 @@ Saves per month = runs per month × minutes per run × share automated. Rank by 
 
 ## Next
 
-To test a skill you built, `evaluate-skills`. If a candidate looks like a decision between tools, `discover-solutions` then `choose-solution`. If you're not sure what to run, use `pick-skill`.
+To test a skill you built, `evaluate-skills`. If a candidate looks like a decision between tools, `discover-solutions` maps and ranks the options.

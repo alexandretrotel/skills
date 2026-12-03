@@ -59,4 +59,4 @@ It shows readiness before and after, what migrated, regressed, appeared or disap
 
 ## Next
 
-For Postgres TLS and server settings, `diagnose-postgres`. To verify a vendor's PQ claim, `find-evidence`. If you're not sure what to run, use `pick-skill`.
+For Postgres TLS and server settings, `diagnose-postgres`. To verify a vendor's PQ claim, `find-evidence`.

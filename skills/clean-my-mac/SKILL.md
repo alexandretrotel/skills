@@ -34,30 +34,9 @@ OUT=$(mktemp -t mac-audit); bash <skill-dir>/scripts/audit.sh > "$OUT" 2>&1; ech
 
 ## 3. Report
 
-```
-# Mac cleanup report — <model>, macOS <ver>, <date>
+Open with a health table (memory, CPU, battery, disk, startup, updates: 🟢/🟡/🔴), then the 3–5 biggest wins with sizes, then every reclaimable item as `# | What | Size | Risk | How`, sorted by size, with the exact command or UI path. List DENIED paths under "Not measured". Sizes come from the audit, never estimates; skip rows under ~50 MB.
 
-## Health at a glance
-| Area | Status | Detail |     memory, CPU, battery, disk, startup, updates: 🟢/🟡/🔴
-
-## Biggest wins
-3–5 one-sentence bullets with sizes: "pnpm store prune: ~8 GB, zero risk."
-
-## Reclaimable space
-| # | What | Size | Risk | How |     sorted by size; exact command or UI path on every row
-
-## Performance & battery
-## Apps                      unused 90+ days (last used, size), leftovers, outdated
-## Not measured              DENIED paths and how to unlock them
-
-## Proposed plan
-🟢 Safe: regenerates, no data loss (caches, logs, stale build artifacts, brew cleanup)
-🟡 Review: your call (unused apps, old downloads, login items, old runtimes, simulators, AI models)
-🔴 Careful: irreversible or needs admin (iOS backups, personal files, Trash, sudo)
-"Which numbers should I run?" (accepts "all safe", "1-5, 8")
-```
-
-Sizes come from the audit, never estimates. Skip rows under ~50 MB unless they matter for another reason.
+Risk: 🟢 regenerates, no data loss (caches, logs, stale build artifacts) · 🟡 your call (unused apps, old downloads, login items, simulators, AI models) · 🔴 irreversible or needs admin (backups, personal files, Trash, sudo). End with "Which numbers should I run?" (accepts "all safe", "1-5, 8").
 
 ## 4. Clean (only what was approved)
 
@@ -71,9 +50,9 @@ A general "go ahead" covers 🟢 only; each 🟡/🔴 item needs a clear yes.
 - **sudo:** never silently; say which command and why.
 - One cleanup at a time; check each result, report failures and carry on.
 
-## 5. Verify and summarize
+## 5. Verify
 
-Re-measure (`df -h /System/Volumes/Data`, `du -sh` on cleaned paths). End with a before → after table, what was skipped, and what's left for the user (Full Disk Access, sudo, settings). For outdated global tools, recommend `brew install topgrade`, `topgrade --dry-run`, then `topgrade` over upgrading each manager by hand; it respects the managers' release-age settings. Suggest one or two habits that stop the problem returning.
+Re-measure (`df -h /System/Volumes/Data`, `du -sh` on cleaned paths) and give a before → after table, what was skipped and what's left for the user. For outdated global tools, recommend `topgrade` (`--dry-run` first) over upgrading each manager by hand.
 
 ## Never touch
 
@@ -81,4 +60,4 @@ Unless the user names the specific item: Photos library, Messages, Mail, iCloud 
 
 ## Next
 
-Project dependencies belong to `update-dependencies`, and stale local branches and worktrees to `clean-git`. If you're not sure what to run, use `pick-skill`.
+Project dependencies belong to `update-dependencies`, and stale local branches and worktrees to `clean-git`.

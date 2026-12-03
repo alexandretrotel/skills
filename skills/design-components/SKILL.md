@@ -82,4 +82,4 @@ Then rerun the audit, the typecheck and the tests, and re-render. Report before 
 
 ## Next
 
-Check the primitive library, Tailwind and React APIs you rely on against the installed versions with `find-evidence`. If the official skill for the stack exists (shadcn, a framework), load it with `use-official-skills`. If you're not sure the component should exist in this shape, run `think-first-principles` first. If you're not sure what to run, use `pick-skill`.
+Check the primitive library, Tailwind and React APIs you rely on against the installed versions with `find-evidence`. If the official skill for the stack exists (shadcn, a framework), load it with `find-evidence` (its rung 0). If you're not sure the component should exist in this shape, run `think-first-principles` first.

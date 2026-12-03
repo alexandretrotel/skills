@@ -77,4 +77,4 @@ Load `fingerprint.md`, follow its rules, then `compare` the draft against the sa
 
 ## Next
 
-To tighten a draft written in the style, `summarize-content`. To check a fact the writer states, `find-evidence`. If you're not sure what to run, use `pick-skill`.
+To tighten a draft written in the style, `summarize-content`. To check a fact the writer states, `find-evidence`.

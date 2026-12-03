@@ -21,11 +21,9 @@ gh pr list --state open --json number,title,headRefName,files   # in-flight depe
 bash <skill-dir>/scripts/detect.sh
 ```
 
-- An open PR already does this update: say so before changing anything (a second one duplicates it and conflicts the stack on the lockfile).
-- Dirty tree: say so; don't commit unless asked.
-- `detect.sh` lists manifests and lockfiles (nested and unrecognized too), package-manager and runtime pins, cutoff settings (project and user), workflow `uses:`, verification scripts. Also check Dockerfiles, CI and CONTRIBUTING yourself.
-- Cover every ecosystem present; name any you skip and why.
-- Read `references/managers.md` for each manager's cutoff setting and gotchas. Unlisted manager: get its outdated / in-range update commands and cutoff from `--help` and docs.
+- An open PR already does this update: say so before changing anything. Dirty tree: say so; don't commit unless asked.
+- `detect.sh` lists manifests, lockfiles, package-manager and runtime pins, cutoff settings, workflow `uses:` and verification scripts; also check Dockerfiles and CI yourself. Cover every ecosystem present; name any you skip and why.
+- `references/managers.md` has each manager's cutoff setting and gotchas; for an unlisted one, read its `--help` and docs.
 
 ## 2. The cutoff is a hard constraint
 
@@ -80,7 +78,7 @@ For each `uses: owner/repo@ref` (skip `docker://` and `./`), find the newest rel
 
 ## 7. Verify and report
 
-Reinstall cleanly; run lint, typecheck, test, build. On a break, find the bump: fix it if small and clearly right, else revert that bump and report. Don't leave the project red.
+Reinstall cleanly; run lint, typecheck, test, build. On a break, find the bump: fix it if small and clearly right, else revert that bump and report. Don't leave the project red. In the report, drop empty sections.
 
 ```
 ## <project> — updated (pnpm 10.4.0 → 10.18.2)
@@ -96,8 +94,6 @@ Waiting on cutoff: vite 7.3.1 (Dec 2)
 GitHub Actions (not applied): actions/checkout v4 → v5 · pnpm/action-setup v4.1.0 → v4.2.0
 ```
 
-Drop empty sections.
-
 ## Next
 
-If branches or worktrees are messy, run `clean-git` first. Global and machine-wide tools are out of scope; `clean-my-mac` covers those. To add or modernize linters and formatters, `enforce-code-quality`. If you're not sure what to run, use `pick-skill`.
+If branches or worktrees are messy, run `clean-git` first. Global and machine-wide tools are out of scope; `clean-my-mac` covers those. To add or modernize linters and formatters, `enforce-code-quality`.

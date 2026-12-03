@@ -64,4 +64,4 @@ Don't call a change an improvement unless it clears the noise, and don't weaken 
 
 ## Next
 
-To change a skill's wording after reading the results, use `summarize-content` on its SKILL.md, then run this again. To find which skills are worth writing in the first place, `derive-skills`. If you're not sure what to run, use `pick-skill`.
+To change a skill's wording after reading the results, use `summarize-content` on its SKILL.md, then run this again. To find which skills are worth writing in the first place, `derive-skills`.

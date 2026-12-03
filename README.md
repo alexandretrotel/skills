@@ -1,6 +1,6 @@
 # Skills
 
-Skills that make an agent think before it acts, check its facts, build to proven standards, and leave things cleaner than it found them. Not sure which one fits? Run `pick-skill` and describe your situation.
+Skills that make an agent think before it acts, check its facts, build to proven standards, and leave things cleaner than it found them.
 
 ## Install
 
@@ -23,9 +23,7 @@ In Claude Code, plugin skills are namespaced (`/alexandretrotel:find-evidence`) 
 
 | Skill | What it does |
 |---|---|
-| [define-goal](skills/define-goal/) | Finds what you or your company actually want through short guided introspection, then writes it as a SMART goal with measures, constraints and non-goals. |
-| [discover-solutions](skills/discover-solutions/) | Maps every known way to solve a problem from experts, big players, people who had it, books and research, sorted by evidence. Maps, doesn't pick. |
-| [choose-solution](skills/choose-solution/) | Ranks the top 3 solutions for your profile: filters on real constraints, verifies the facts each rests on, shows the weights. |
+| [discover-solutions](skills/discover-solutions/) | Maps every known way to solve a problem from experts, big players, people who had it, books and research, sorted by evidence. Asked to choose, it ranks the top 3 for your profile: real constraints only, deciding facts verified, weights shown. |
 | [think-first-principles](skills/think-first-principles/) | Sorts assumptions into law, constraint or convention, estimates the theoretical best, and recommends one rebuilt option with the cheapest test. |
 
 ### Act on it
@@ -39,8 +37,7 @@ In Claude Code, plugin skills are namespaced (`/alexandretrotel:find-evidence`) 
 
 | Skill | What it does |
 |---|---|
-| [find-evidence](skills/find-evidence/) | Checks claims against the installed version, then official docs, then primary sources, instead of memory. Cites what it checked. |
-| [use-official-skills](skills/use-official-skills/) | Loads the agent skill each tool's owner maintains. Audit mode proposes replacing local guidance that duplicates it. |
+| [find-evidence](skills/find-evidence/) | Loads the agent skill each tool's owner publishes, then checks claims against the installed version, official docs and primary sources instead of memory. Cites what it checked; can audit your rules for guidance that duplicates official skills. |
 | [evaluate-skills](skills/evaluate-skills/) | Tests a skill, or a change to it, with `claude plugin eval`: fixes broken cases, runs with and without the plugin, and says whether a difference beats the noise. |
 
 ### Make it well
@@ -63,24 +60,18 @@ In Claude Code, plugin skills are namespaced (`/alexandretrotel:find-evidence`) 
 | [migrate-post-quantum](skills/migrate-post-quantum/) | Inventories post-quantum readiness on your machine and in a project (SSH, TLS, runtimes, VPNs, GPG and age keys, endpoints), splits what you control from what you don't, fixes with approval, and tracks progress run over run. |
 | [clean-my-mac](skills/clean-my-mac/) | Audits memory, CPU, battery, disk, caches, apps and background processes, then cleans only what you approve. |
 
-### Find the right one
-
-| Skill | What it does |
-|---|---|
-| [pick-skill](skills/pick-skill/) | Recommends one skill or workflow for your situation and names the next step. Discovers skills itself, so it stays current. |
-
 ## Workflows
 
 Skills that work better together. Run them in order; each one hands its output to the next.
 
 | Goal | Steps |
 |---|---|
-| Make a costly decision | `define-goal` → `discover-solutions` maps the options → `choose-solution` ranks the top 3 for you → `find-evidence` on what's still unverified |
-| Get unstuck | `define-goal` finds what you actually want → `build-agency` turns it into a step done today, then follows up each session |
+| Make a costly decision | `think-first-principles` states the real goal → `discover-solutions` maps the options and ranks the top 3 for you → `find-evidence` on what's still unverified |
+| Get unstuck | `build-agency` turns what you keep postponing into a step done today, then follows up each session |
 | Challenge how it's always done | `think-first-principles` rebuilds the options → `find-evidence` checks the 2–3 facts the pick rests on |
-| Build a CLI or UI kit | `use-official-skills` loads the stack's own guidance → `design-cli` or `design-components` → `find-evidence` on the installed APIs |
-| Fix a slow or growing Postgres | `diagnose-postgres` snapshot → `use-official-skills` for the vendor's Postgres skill → apply approved fixes → `diagnose-postgres` again to compare |
-| Keep a repo healthy | `clean-git` → `update-dependencies` → `enforce-code-quality` for any file type left unchecked → `use-official-skills` (audit) on CLAUDE.md, rules and local skills |
+| Build a CLI or UI kit | `find-evidence` loads the stack's own skill → `design-cli` or `design-components` → `find-evidence` on the installed APIs |
+| Fix a slow or growing Postgres | `diagnose-postgres` snapshot → `find-evidence` loads the vendor's Postgres skill → apply approved fixes → `diagnose-postgres` again to compare |
+| Keep a repo healthy | `clean-git` → `update-dependencies` → `enforce-code-quality` for any file type left unchecked → `find-evidence` (audit) on CLAUDE.md, rules and local skills |
 | Improve a skill | `summarize-content` tightens the SKILL.md → `evaluate-skills` compares before and after |
 | Automate what you repeat | `derive-skills` finds your routines and the form each needs → build the one you confirm → `evaluate-skills` tests it |
 
@@ -92,7 +83,4 @@ Skills worth running on a schedule. If your harness can schedule tasks (Claude C
 |---|---|
 | Day | `build-agency`: follow up yesterday's step, do today's |
 | Week | `clean-git` and `update-dependencies` on active repos; `diagnose-postgres` to compare with last week; `clean-my-mac` |
-| Month | `derive-skills` on the month's history; `use-official-skills` audit of your rules and skills; `migrate-post-quantum` to compare with last month's snapshot |
-| Year | `define-goal` to revisit what you're aiming for |
-
-Not sure where to start? `pick-skill` picks the skill or workflow for your situation.
+| Month | `derive-skills` on the month's history; `find-evidence` audit of your rules and skills; `migrate-post-quantum` to compare with last month's snapshot |

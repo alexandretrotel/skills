@@ -1,6 +1,6 @@
 ---
 name: find-evidence
-description: Check claims against ground truth before relying on them instead of answering from memory. For code, the truth is what is installed here (lockfile, the package's own files and types, `--help`), then the official docs for that exact version, read in their cheapest form (llms.txt, .md pages, grep on raw text, not full HTML). For anything else (laws, tax rates, prices, specs, standards, release dates, company facts) the truth is the primary source that owns the fact. It cites what it checked, says what it could not verify, and spends as few tokens as possible doing it. Use this whenever you are about to write code against a library, CLI, SDK, API or config format whose details may have changed or that you are not certain of, when the project's installed version may differ from what you remember, when the user asks "check the docs", "verify", "is this still true", "what's the current…", "make sure it's the right API", "don't hallucinate", "source?", "according to the official docs", or when a fact is recent, numeric, versioned or costly to get wrong. Use it even if the user does not ask for sources, whenever a wrong detail would break their code or mislead them.
+description: Check claims against ground truth before relying on them instead of answering from memory. Before working with a tool, it loads the agent skill the tool's owner publishes (already loaded, shipped in the installed package, the vendor's or org's catalog) instead of improvising. For code, the truth is what is installed here (lockfile, the package's own files and types, `--help`), then the official docs for that exact version, read in their cheapest form (llms.txt, .md pages, grep on raw text, not full HTML). For anything else (laws, tax rates, prices, specs, standards, release dates, company facts) the truth is the primary source that owns the fact. It cites what it checked, says what it could not verify, and spends as few tokens as possible doing it. Use this whenever you are about to write code against a library, CLI, SDK, API or config format whose details may have changed or that you are not certain of, when the project's installed version may differ from what you remember, when the user asks "check the docs", "verify", "is this still true", "what's the current…", "make sure it's the right API", "don't hallucinate", "source?", "according to the official docs", "is there a skill for X", "the official way", asks to audit CLAUDE.md, AGENTS.md, rules or local skills for guidance that duplicates official skills, or when a fact is recent, numeric, versioned or costly to get wrong. Use it even if the user does not ask for sources, whenever a wrong detail would break their code or mislead them.
 ---
 
 # Evidence
@@ -17,12 +17,18 @@ Check when any holds:
 - An exact detail: name, signature, flag, default, unit, limit, price, rate, date, legal threshold.
 - Being wrong costs more than a lookup: code that won't compile, a broken config, a user decision.
 - The user asked for sources or a check.
-
-Skip stable fundamentals (language syntax, POSIX, long-stable stdlib) and say nothing about it.
+- Never for stable fundamentals (language syntax, POSIX, long-stable stdlib); say nothing about those.
 
 ## Source ladder
 
 Go down only as far as needed; higher rungs are cheaper and more accurate for *this* user.
+
+**0. The owner's agent skill.** A tool's owner keeps its agent guidance current; your memory and copied notes don't. For each library, framework, CLI, SaaS app, file format or internal process the task touches, stop at the first official match:
+- Already loaded: the session's skills, and skills or loaders shipped by connected MCP servers (`get_*_skill`, `load_*_skill`); follow those first.
+- Shipped with the installed tool, so it matches the version: `bash <skill-dir>/scripts/find-shipped.sh` lists `SKILL.md` files inside installed dependencies (npm, Python, Rust, Go, Ruby, PHP).
+- The owner's channels: the harness's plugin catalog, the vendor's GitHub org (`npx skills add <org>/<repo> --list`), their AI/agent docs; your organization's catalog for internal tools.
+
+Official means the publisher owns the tool (org or domain matches) and it targets your major version; anything else is third-party, so label it. Load it one-shot (read its `SKILL.md`); install nothing without asking, and prefer auto-updating subscriptions (vendor plugin, package-shipped skill, `npx skills sync`) over copies. None exists: go to rung 1 silently.
 
 **1. What is installed here (code).** It is what runs, so it beats any doc.
 - Resolved version: from the lockfile or installed package manifest, not the manifest range (`^3.0.0` says little).
@@ -30,12 +36,7 @@ Go down only as far as needed; higher rungs are cheaper and more accurate for *t
 - CLIs: `tool --version`, then `tool <subcommand> --help` or `man`. Help text is the spec of this machine's binary.
 - Project config and existing usage are strong evidence of what works here.
 
-Types say what exists; docs say intended use; for behavior (defaults, errors, undocumented options, deprecations, env vars) installed source is the best ground truth. Reading it:
-- Resolve the copy that runs first (`require.resolve`, `x.__file__`): workspaces, transitive deps and globals can leave several versions on disk.
-- Don't read whole files: entry point, grep, ~30 lines around the hit, one call deeper only if needed. Shipped tests and examples show real usage.
-- Only minified/compiled output installed: read the same version's source at its tag in the repo, not the default branch.
-
-Read `references/installed.md` for per-ecosystem commands: resolved version, which copy runs, entry points, source maps, grep patterns, traps.
+For behavior (defaults, errors, undocumented options, env vars) installed source beats types and docs. Resolve the copy that actually runs first, then grep and read ~30 lines around the hit, never whole files. `references/installed.md` has the per-ecosystem commands (resolved version, which copy runs, entry points, source maps, minified-only installs).
 
 **2. Official docs for that version**: the project's own site, repo or registry page, never a blog or Q&A answer for facts.
 - Versioned docs: open the installed major's page. Docs only cover latest and the install is older: say so and lean on rung 1 or the changelog.
@@ -74,13 +75,12 @@ bash <skill-dir>/scripts/doc.sh get  https://docs.example.com/page 'minimumRelea
 | Installed vs docs | Installed wins for code you write now. Tell the user if the docs show a newer API they might want (needs an upgrade). |
 | Source vs docs on behavior (same version) | Source decides what the project does today. Mention the gap (docs bug or upcoming change). |
 | Your memory vs a source | The source wins. Don't blend the two. |
-| Sources disagree | Prefer the more primary, then the more recent; mention the conflict in one line. |
-| Recent feature | The changelog gives the minimum version; say it if the user might be older. |
+| Sources disagree | Prefer the more primary, then the more recent; mention the conflict in one line. For a recent feature, give the minimum version from the changelog. |
 | Couldn't verify (offline, paywalled, blocked, no primary source) | Say so and mark the claim as from memory. Never present an unchecked detail as checked. |
 
 ## Report
 
-One short line per checked fact, after the answer or inline with the code:
+One short line per checked fact, after the answer or inline with the code; skip the block when nothing needed checking.
 
 ```
 <answer or code>
@@ -91,8 +91,10 @@ Checked:
 Not verified: <claim> (from memory; <why it couldn't be checked>)
 ```
 
-When nothing needed checking, skip the block entirely.
+## Audit guidance against official skills
+
+When asked to audit CLAUDE.md, AGENTS.md, rules files or local skills (user, project, org): for each piece naming an outside tool, find its official skill (rung 0) and classify it. **Duplicate** or **copy** of what the owner maintains: propose replacing it with the official skill. **Override** ("we use TanStack Router, not the App Router"): keep as one line with its reason, or the official skill will quietly win. **Own** (internal processes, preferences): keep. **Stale**: propose removal. Propose per file; apply only what the user approves.
 
 ## Next
 
-If the facts feed a decision, take them back to `think-first-principles`. If you're vetting a dependency upgrade, `update-dependencies` does the whole upgrade. If you're not sure what to run, use `pick-skill`.
+If the facts feed a decision, take them back to `think-first-principles`. If you're vetting a dependency upgrade, `update-dependencies` does the whole upgrade.

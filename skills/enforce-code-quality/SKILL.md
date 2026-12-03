@@ -26,7 +26,7 @@ For each language or file type present, from `references/tools.md`:
 - **Present but slow, unmaintained or deprecated** (ESLint → oxlint, Prettier → oxfmt, knip → fallow, taplo → tombi, gitleaks → betterleaks, markdownlint → rumdl, flake8/black/isort → ruff): propose the migration with the tool's own migrator; do it only when the user agrees.
 - **Young tools** (marked Watch): mention, don't install.
 
-Show the plan as a table (`File type | Today | Proposed tool | Alternatives | Why`) and **ask the user to pick before installing anything**: the default first, the alternatives from the reference (e.g. oxfmt or Prettier or Biome, ty or pyright, prek or lefthook). Install nothing until they answer. Check versions and flags with `find-evidence`; load the tool's official agent skill if it ships one (`use-official-skills`; react-doctor and fallow do).
+Show the plan as a table (`File type | Today | Proposed tool | Alternatives | Why`) and **ask the user to pick before installing anything**: the default first, the alternatives from the reference (e.g. oxfmt or Prettier or Biome, ty or pyright, prek or lefthook). Install nothing until they answer. Check versions and flags with `find-evidence`; load the tool's official agent skill if it ships one (`find-evidence`, rung 0; react-doctor and fallow do).
 
 ## 3. Configure
 
@@ -60,4 +60,4 @@ Then what was baselined, what needs a human decision, and anything not covered.
 
 ## Next
 
-To bump the tools later, `update-dependencies`. If a tool's behavior or flag is unclear, `find-evidence`. If you're not sure what to run, use `pick-skill`.
+To bump the tools later, `update-dependencies`. If a tool's behavior or flag is unclear, `find-evidence`.

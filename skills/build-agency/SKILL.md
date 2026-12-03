@@ -11,7 +11,7 @@ Two failures. **Inspiration without action**: a good talk, a nice plan, nothing 
 
 ## 1. Profile, short
 
-Read what exists first: the harness's user memory, CLAUDE.md, a `define-goal` output. Ask only for gaps, at most two rounds of three questions, picked from `references/exercises.md`:
+Read what exists first: the harness's user memory and CLAUDE.md. Ask only for gaps, at most two rounds of three questions, picked from `references/exercises.md`:
 
 - "What have you been postponing, and for how long?"
 - "What would you do if you weren't afraid?" / "What would a version of you with 10× the agency do this week?"
@@ -67,4 +67,4 @@ At the next session, read the profile and the last commitment and ask what happe
 
 ## Next
 
-If they don't know what they're aiming for, run `define-goal` first. If the action needs a choice between options, `discover-solutions` then `choose-solution`. If they're told something is impossible, `think-first-principles` separates physics from convention. If you're not sure what to run, use `pick-skill`.
+If they don't know what they're aiming for, ask why until you reach an end in itself. If the action needs a choice between options, `discover-solutions` maps and ranks them. If they're told something is impossible, `think-first-principles` separates physics from convention.
