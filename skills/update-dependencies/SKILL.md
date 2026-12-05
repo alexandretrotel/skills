@@ -91,4 +91,3 @@ GitHub Actions (not applied): actions/checkout v4 → v5 · pnpm/action-setup v4
 
 ## Next
 
-To add or modernize linters and formatters, `enforce-code-quality`.

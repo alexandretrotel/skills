@@ -7,5 +7,5 @@
   },
   "homepage": "https://github.com/alexandretrotel/skills",
   "repository": "https://github.com/alexandretrotel/skills",
-  "keywords": ["first-principles", "evidence", "cli", "summarization", "writing-style", "dependencies", "linting", "postgres", "post-quantum"]
+  "keywords": ["first-principles", "evidence", "summarization", "writing-style", "dependencies", "postgres"]
 }
