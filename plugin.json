@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "alexandretrotel",
-  "description": "Agent skills to reason from first principles and summarize for the reader.",
+  "description": "Agent skills that reason from first principles before deciding and summarize any content for its reader.",
   "author": {
     "name": "Alexandre Trotel",
     "url": "https://github.com/alexandretrotel"

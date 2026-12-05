@@ -1,6 +1,6 @@
 # Skills
 
-Agent skills to reason from first principles and summarize for the reader.
+Agent skills that reason from first principles before deciding and summarize any content for its reader.
 
 ## Install
 
