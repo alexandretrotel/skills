@@ -1,6 +1,6 @@
 # Skills
 
-Agent skills that reason from first principles before deciding and summarize any content for its reader.
+A small set of agent skills that change how an agent reasons and works.
 
 ## Install
 
@@ -20,4 +20,3 @@ Pick one method per harness, or every skill shows up twice.
 | Skill | What it does |
 |---|---|
 | [think-first-principles](skills/think-first-principles/) | Rebuilds a problem from what is actually true and recommends one option with the cheapest test. |
-| [summarize-content](skills/summarize-content/) | Condenses any content for its reader, bottom line first. |

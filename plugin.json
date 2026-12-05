@@ -1,12 +1,12 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "alexandretrotel",
-  "description": "Agent skills that reason from first principles before deciding and summarize any content for its reader.",
+  "description": "A small set of agent skills that change how an agent reasons and works.",
   "author": {
     "name": "Alexandre Trotel",
     "url": "https://github.com/alexandretrotel"
   },
   "homepage": "https://github.com/alexandretrotel/skills",
   "repository": "https://github.com/alexandretrotel/skills",
-  "keywords": ["first-principles", "summarization"]
+  "keywords": ["first-principles"]
 }

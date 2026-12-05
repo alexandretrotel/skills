@@ -1,5 +1,5 @@
 {
   "name": "alexandretrotel",
-  "description": "Agent skills that reason from first principles before deciding and summarize any content for its reader.",
+  "description": "A small set of agent skills that change how an agent reasons and works.",
   "version": "1.0.0"
 }
