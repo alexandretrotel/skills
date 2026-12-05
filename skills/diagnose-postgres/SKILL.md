@@ -43,7 +43,7 @@ It prints findings by severity and, when there's an earlier snapshot, **Since la
 The script is the evidence, not the report. Then:
 
 1. **Read every finding against `references/checks.md`**: its threshold, fix and cost. Drop false positives with a reason (an "unused" index that backs a rare monthly report, a dead-tuple ratio on a 10k-row table nobody queries).
-2. **Do the manual checks** marked `m` there: the minor version against the current release (with `find-evidence`), RAM for memory settings, disk free, backups and whether a restore was ever tested (always ask), `EXPLAIN (ANALYZE, BUFFERS)` for the top queries, on a replica or with approval, since ANALYZE executes the query.
+2. **Do the manual checks** marked `m` there: the minor version against the current release on postgresql.org, RAM for memory settings, disk free, backups and whether a restore was ever tested (always ask), `EXPLAIN (ANALYZE, BUFFERS)` for the top queries, on a replica or with approval, since ANALYZE executes the query.
 3. **Connect the dots.** Findings explain each other: an idle-in-transaction session (K2) holds the horizon (M6), so autovacuum can't clean (M1), so the table bloats (T1) and the query slows (Q5). Report the root cause first and the symptoms under it.
 
 ```text
@@ -87,4 +87,4 @@ Then collect again with a label (`--label after-fix`), compare it against the ru
 
 ## Next
 
-Check version-specific behavior, a catalog column or a platform limitation against the server's actual version with `find-evidence`. For fixing schemas and queries, load the vendor's Postgres skill if one exists (e.g. Supabase's `supabase-postgres-best-practices`) with `find-evidence` (its rung 0). If the real question is whether to change architecture (partitioning, a read replica, a different datastore), run `think-first-principles`.
+Check version-specific behavior, a catalog column or a platform limitation against the docs for the server's actual version. For fixing schemas and queries, load the vendor's Postgres skill if one exists (e.g. Supabase's `supabase-postgres-best-practices`). If the real question is whether to change architecture (partitioning, a read replica, a different datastore), run `think-first-principles`.

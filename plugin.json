@@ -1,12 +1,12 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "alexandretrotel",
-  "description": "Agent skills to think before acting, check facts, build well and keep things clean.",
+  "description": "Agent skills to reason from first principles, summarize for the reader, write in a measured style and check Postgres health.",
   "author": {
     "name": "Alexandre Trotel",
     "url": "https://github.com/alexandretrotel"
   },
   "homepage": "https://github.com/alexandretrotel/skills",
   "repository": "https://github.com/alexandretrotel/skills",
-  "keywords": ["first-principles", "evidence", "summarization", "writing-style", "dependencies", "postgres"]
+  "keywords": ["first-principles", "summarization", "writing-style", "postgres"]
 }

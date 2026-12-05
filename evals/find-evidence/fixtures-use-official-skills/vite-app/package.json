@@ -1,6 +1,0 @@
-{
-  "name": "vite-app",
-  "private": true,
-  "dependencies": { "react": "19.2.0", "react-dom": "19.2.0", "@tanstack/react-router": "1.139.0" },
-  "devDependencies": { "vite": "7.2.2", "typescript": "5.9.3" }
-}

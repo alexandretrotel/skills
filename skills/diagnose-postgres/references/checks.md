@@ -2,7 +2,7 @@
 
 IDs are for citing in reports and in `log-fix.sh`. "Auto" checks are computed by `scripts/findings.jq` from a snapshot; "manual" ones need a question, a plan, or access the snapshot doesn't have. Thresholds are starting points: a 2% dead-tuple table can matter more than a 40% one if it's the hot path. Before running a fix, read the **Cost** column and say it out loud.
 
-Fix guidance for schemas and queries: if the Supabase `supabase-postgres-best-practices` skill is available (it covers Postgres anywhere), load it with `find-evidence` (its rung 0) rather than improvising. Check version-specific syntax and catalog columns against the server's major version with `find-evidence`.
+Fix guidance for schemas and queries: if the Supabase `supabase-postgres-best-practices` skill is available (it covers Postgres anywhere), load it rather than improvising. Check version-specific syntax and catalog columns against the docs for the server's major version.
 
 ## Server and versions (V)
 

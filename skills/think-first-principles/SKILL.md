@@ -84,4 +84,4 @@ When stuck on a step or the domain is unfamiliar, read `references/questions.md`
 
 ## Next
 
-Before acting on the recommendation, check the two or three facts it rests on with the `find-evidence` skill.
+Before acting on the recommendation, check the two or three facts it rests on against primary sources.

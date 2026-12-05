@@ -9,7 +9,7 @@
     {
       "name": "alexandretrotel",
       "source": "./",
-      "description": "Agent skills to think before acting, check facts, build well and keep things clean."
+      "description": "Agent skills to reason from first principles, summarize for the reader, write in a measured style and check Postgres health."
     }
   ]
 }

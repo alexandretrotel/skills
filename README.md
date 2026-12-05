@@ -1,6 +1,6 @@
 # Skills
 
-Agent skills to think before acting, check facts, build well and keep things clean.
+Agent skills to reason from first principles, summarize for the reader, write in a measured style and check Postgres health.
 
 ## Install
 
@@ -20,8 +20,6 @@ Pick one method per harness, or every skill shows up twice.
 | Skill | What it does |
 |---|---|
 | [think-first-principles](skills/think-first-principles/) | Rebuilds a problem from what is actually true and recommends one option with the cheapest test. |
-| [find-evidence](skills/find-evidence/) | Checks claims against the installed version, official docs and primary sources instead of memory. |
 | [summarize-content](skills/summarize-content/) | Condenses any content for its reader, bottom line first. |
 | [infer-writing-style](skills/infer-writing-style/) | Measures how someone writes and saves the style for reuse. |
-| [update-dependencies](skills/update-dependencies/) | Updates dependencies in any ecosystem, respecting release-age cutoffs. |
 | [diagnose-postgres](skills/diagnose-postgres/) | Read-only Postgres health check that tracks progress between runs. |
