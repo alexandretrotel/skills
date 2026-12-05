@@ -1,3 +1,0 @@
-{"at":"2026-11-28T19:11:22+00:00","check":"I2","object":"public.orders_customer_idx2","sql":"DROP INDEX CONCURRENTLY orders_customer_idx2"}
-{"at":"2026-11-28T19:11:22+00:00","check":"I4","object":"public.order_items (order_id)","sql":"CREATE INDEX CONCURRENTLY order_items_order_id_idx ON order_items (order_id)"}
-{"at":"2026-11-28T19:11:22+00:00","check":"M1","object":"public.orders","sql":"VACUUM (ANALYZE) orders"}

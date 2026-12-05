@@ -1,5 +1,5 @@
 {
   "name": "alexandretrotel",
-  "description": "Agent skills to reason from first principles, summarize for the reader, write in a measured style and check Postgres health.",
+  "description": "Agent skills to reason from first principles and summarize for the reader.",
   "version": "1.0.0"
 }

@@ -1,11 +1,11 @@
 {
   "name": "alexandretrotel",
-  "description": "Agent skills to reason from first principles, summarize for the reader, write in a measured style and check Postgres health.",
+  "description": "Agent skills to reason from first principles and summarize for the reader.",
   "author": {
     "name": "Alexandre Trotel",
     "url": "https://github.com/alexandretrotel"
   },
   "homepage": "https://github.com/alexandretrotel/skills",
   "repository": "https://github.com/alexandretrotel/skills",
-  "keywords": ["first-principles", "summarization", "writing-style", "postgres"]
+  "keywords": ["first-principles", "summarization"]
 }
