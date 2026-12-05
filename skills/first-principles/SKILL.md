@@ -1,5 +1,5 @@
 ---
-name: think-first-principles
+name: first-principles
 description: Rebuild a problem from what is actually true instead of copying how it is usually done, then recommend one option and the cheapest test. Run it when the user asks for first principles, to rethink something, or to question assumptions.
 disable-model-invocation: true
 ---

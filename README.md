@@ -12,4 +12,4 @@ npx skills add alexandretrotel/skills
 
 | Skill | What it does |
 |---|---|
-| [think-first-principles](skills/think-first-principles/) | Rebuilds a problem from what is actually true and recommends one option with the cheapest test. |
+| [first-principles](skills/first-principles/) | Rebuilds a problem from what is actually true and recommends one option with the cheapest test. |
