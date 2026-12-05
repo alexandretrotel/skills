@@ -26,20 +26,25 @@ Strip the problem to what is true, then rebuild. If the usual solution survives,
 
 ## Output
 
-Open with a one-line answer, then about 400 to 700 words: one line per table cell, numbers over adjectives.
+At most 500 words, one line per table cell, numbers over adjectives.
 
 ```text
 **Short answer:** <recommendation in one sentence>
+**Test first:** <cheapest experiment, runnable in days>
 
-## Goal
-## Assumptions
-| Assumption | Type | Evidence / why it exists | Verdict |
-## What's actually true
-## Theoretical best
-## Options rebuilt from scratch
-## Recommendation
-Test first: <cheapest experiment>
-Would change my mind: <fact>
+Goal: <outcome without the current means, and how it is measured>
+
+| Assumption | Type | Why it exists | Verdict |
+(conventions first, then constraints, then laws)
+
+Best possible: <number> vs today <number>, gap <x>, <arithmetic in one line>
+(If the gap is under about 2x, write "Today's approach is near-optimal." and stop here.)
+
+| Option | Drops | Cost / effort | Main risk |
+(2 or 3 rows, plus the baseline if it survived)
+
+**Pick:** <option>, because <the one fact that decides it>
+**Would change my mind:** <fact>
 ```
 
 For a narrow question ("challenge this one assumption"), skip the template and answer in under 300 words: verdict, what the thing provides, which part is convention, a cheaper replacement, the cheapest test.
