@@ -1,6 +1,0 @@
-Port 22
-PermitRootLogin no
-PasswordAuthentication no
-KexAlgorithms curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,diffie-hellman-group14-sha256
-Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com
-HostKey /etc/ssh/ssh_host_ed25519_key

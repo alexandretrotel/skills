@@ -1,3 +1,0 @@
-# Ingest
-
-Fetches data.

@@ -1,2 +1,0 @@
-Host *
-  KexAlgorithms curve25519-sha256
