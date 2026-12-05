@@ -1,4 +1,2 @@
 .workspaces/
 .DS_Store
-evals/results/
-evals/*/results/
